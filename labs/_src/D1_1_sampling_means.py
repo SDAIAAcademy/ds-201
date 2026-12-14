@@ -3,7 +3,7 @@
 #
 # Day 1 · Session 1 (A sample is one draw of many) · 25 min.
 #
-# The head of customer operations asks what an average household at Zulal uses in a day. You hold what no real analyst holds: the whole population of 80,000 households. You compute the true answer, then pretend you can only afford to read 50 meters, and watch how far one sample of 50 lands from the truth, and how 1,000 such samples scatter.
+# The head of customer operations at a regional water utility (the case organisation) asks what an average household uses in a day. You hold what no real analyst holds: the whole population of 80,000 households. You compute the true answer, then pretend you can only afford to read 50 meters, and watch how far one sample of 50 lands from the truth, and how 1,000 such samples scatter.
 #
 # **AI policy.** Steps 1 to 3 are the day's first core computation: no assistant (AI-off). From step 4 on, the tutor instruction `tutor_instruction.md` may give hints, never the code (AI-tutor).
 #
@@ -29,13 +29,13 @@ if IN_COLAB:
     os.chdir("/content/ds-201/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("zulal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import zulal as U
+import water as U
 np.set_printoptions(precision=3, suppress=True)
 print("mode:", U.MODE)
 

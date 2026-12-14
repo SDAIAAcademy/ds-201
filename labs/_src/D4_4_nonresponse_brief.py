@@ -3,7 +3,7 @@
 #
 # Day 4 · Session 4 (Non-response and self-selection) · 25 min.
 #
-# After each repair, Zulal asks the household for a satisfaction score from 1 to 10. This quarter the analyst ran an audit survey: 300 repairs drawn from the repairs that **missed** the 24-hour standard and 300 from those that **met** it. Not everyone answered, and 40 non-respondents in each group were phoned again. The head of customer operations asks: "How satisfied are households with our repairs?" You correct the estimate step by step, check each step against the truth on file, write the paragraph of the brief, and choose your capstone question.
+# After each repair, the case organisation, a regional water utility, asks the household for a satisfaction score from 1 to 10. This quarter the analyst ran an audit survey: 300 repairs drawn from the repairs that **missed** the 24-hour standard and 300 from those that **met** it. Not everyone answered, and 40 non-respondents in each group were phoned again. The head of customer operations asks: "How satisfied are households with our repairs?" You correct the estimate step by step, check each step against the truth on file, write the paragraph of the brief, and choose your capstone question.
 #
 # **AI policy.** AI-tutor for the computation. Write the paragraph yourself: the capstone is defended live, and this is the rehearsal.
 #
@@ -29,13 +29,13 @@ if IN_COLAB:
     os.chdir("/content/ds-201/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("zulal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import zulal as U
+import water as U
 np.set_printoptions(precision=3, suppress=True)
 print("mode:", U.MODE)
 

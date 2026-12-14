@@ -10,7 +10,7 @@
   <div class="kicker">Review of Day 1</div>
   <h2>Which number shrinks when you read more meters?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">From 100 households: mean 490 litres, standard deviation 200, standard error 20. Zulal reads 400 households next time. What do you expect?</p>
+    <p class="lead">From 100 households: mean 490 litres, standard deviation 200, standard error 20. The case organisation, a regional water utility, reads 400 households next time. What do you expect?</p>
     <div class="opts">
       <div class="opt" data-why="Lets the spread of households shrink with the sample: households differ as much as before">Standard deviation about 100, standard error about 20</div>
       <div class="opt" data-ok>Standard deviation about 200, standard error about 10</div>
@@ -146,7 +146,7 @@ np.median(one)        # 6.40 hours</code></pre>
     <li>The bootstrap cannot repair a sample that landed low. It can tell you how far samples land.</li>
     <li>That is exactly what an interval needs.</li>
   </ul>
-  <aside class="notes"><p>The comparison on the left is the Zulal privilege again: no real analyst can compute 0.513. The agreement, within 8%, is the evidence that the trick works for this statistic at this sample size.</p></aside>
+  <aside class="notes"><p>The comparison on the left is the privilege of a population on file again: no real analyst can compute 0.513. The agreement, within 8%, is the evidence that the trick works for this statistic at this sample size.</p></aside>
 </section>
 
 <section class="slide" id="b-is-not-n" data-lo="LO2" data-label="B is not n">
@@ -192,7 +192,7 @@ np.median(one)        # 6.40 hours</code></pre>
     <div class="card c-teal"><h4>The promise</h4><p class="small mb0">"Use this method on many studies and about 95 in 100 of the intervals it produces will contain the true value." That share is the <b>coverage</b>.</p></div>
     <div class="card c-coral"><h4>Not the promise</h4><p class="small mb0">"There is a 95% chance that the truth is between 5.0 and 7.5." The truth is a fixed number. This one interval contains it or it does not.</p></div>
   </div>
-  <div class="callout tip mt"><b>At Zulal the promise can be checked:</b> 500 studies, 500 intervals, a count.</div>
+  <div class="callout tip mt"><b>At the utility the promise can be checked:</b> 500 studies, 500 intervals, a count.</div>
   <aside class="notes"><p>The distinction sounds pedantic until the next slides, where the same method delivers 93%, 81% or 62% depending on the data. A promise about a method can be broken; this session counts when.</p></aside>
 </section>
 
@@ -446,7 +446,7 @@ boot = dm.to_numpy()[idx].mean(axis=1)</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>What is the unit to resample?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">To estimate mean water pressure, Zulal picks 25 streets at random and measures the pressure at 8 houses on each: 200 readings. Which bootstrap gives an honest interval for the mean?</p>
+    <p class="lead">To estimate mean water pressure, the utility picks 25 streets at random and measures the pressure at 8 houses on each: 200 readings. Which bootstrap gives an honest interval for the mean?</p>
     <div class="opts">
       <div class="opt" data-why="Treats 200 readings as independent although houses on one street share a main: the interval comes out too narrow">Resample the 200 readings</div>
       <div class="opt" data-why="Keeps every street in every resample, so the variation between streets, the largest part, is never imitated">Resample 8 readings within each street</div>
@@ -482,7 +482,7 @@ boot = dm.to_numpy()[idx].mean(axis=1)</code></pre>
       <tr class="hl"><td>ratio B / A</td><td class="num">1.15</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Study of lab 2.4, tickets closed on time. Jobs go to the two contractors by rota at Zulal, so neither gets the harder jobs; that is what makes the comparison fair. In real data that has to be argued.</p></aside>
+  <aside class="notes"><p>Study of lab 2.4, tickets closed on time. Jobs go to the two contractors by rota at the utility, so neither gets the harder jobs; that is what makes the comparison fair. In real data that has to be argued.</p></aside>
 </section>
 
 <section class="slide" id="resample-each-group" data-lo="LO2" data-label="Two groups">

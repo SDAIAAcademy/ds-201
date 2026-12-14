@@ -29,13 +29,13 @@ if IN_COLAB:
     os.chdir("/content/ds-201/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("zulal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import zulal as U
+import water as U
 np.set_printoptions(precision=3, suppress=True)
 print("mode:", U.MODE)
 
@@ -159,7 +159,7 @@ U.check(int(tab["n"].sum()) == 300 and set(tab.index) == {"A", "B"}, "both contr
 # %%
 def my_description():
     # BEGIN SOLUTION
-    return (f"We looked at 300 leak repairs drawn at random from Zulal's 12,000 repairs of the year. "
+    return (f"We looked at 300 leak repairs drawn at random from the utility's 12,000 repairs of the year. "
             f"The median repair took {five['median']:.1f} hours; the middle half took between {five['q1']:.1f} and {five['q3']:.1f} hours. "
             f"{int((sample['status'] != 'closed').sum())} ticket in the sample was closed in the system weeks late and is reported separately; "
             f"the longest regular repair took {sample.loc[sample['status'] == 'closed', 'repair_hours'].max():.1f} hours. "
@@ -179,7 +179,7 @@ U.brief_check(text, {"count": "300", "median": f"{five['median']:.1f}", "first q
 # %% [markdown]
 # ## ✱ Stretch · A district table that protects small counts
 #
-# Zulal reports results by district only, and withholds a district's number when it rests on fewer than 20 repairs. Build the table of medians by district for the sample and blank the small ones.
+# The case organisation, a regional water utility, reports results by district only, and withholds a district's number when it rests on fewer than 20 repairs. Build the table of medians by district for the sample and blank the small ones.
 
 # %%
 def stretch():
@@ -210,7 +210,7 @@ U.note(f"Checked against the truth: the sample median {five['median']:.1f} h aga
 #    <details><summary>Answer</summary>The SD exceeds the mean, so the range runs below zero, and one late-entry ticket inflates both. Median and quartiles describe the data as it is.</details>
 # 2. What must a histogram's caption say?
 #    <details><summary>Answer</summary>The bin width, the axis (plain or log), the count, and what is not shown.</details>
-# 3. Why does Zulal withhold districts with fewer than 20 repairs?
+# 3. Why does the utility withhold districts with fewer than 20 repairs?
 #    <details><summary>Answer</summary>A number resting on a handful of tickets is unstable, and in a small district it can point at single households.</details>
 #
 # ## Carry forward

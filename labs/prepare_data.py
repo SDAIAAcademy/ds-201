@@ -1,8 +1,8 @@
-"""Write the synthetic population of Zulal Water Utility into labs/data/.
+"""Write the synthetic population of the case organisation, a regional water utility, into labs/data/.
 
     uv run python prepare_data.py
 
-Fixed seed, the same bytes on every run. Zulal is fictional: no real utility, household,
+Fixed seed, the same bytes on every run. The utility is fictional: no real utility, household,
 contractor or district is described. The files are committed; run this only to rebuild them.
 
 What is planted, and which lab finds it, is listed in solutions/answer_key.md.

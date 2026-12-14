@@ -3,7 +3,7 @@
 #
 # Day 4 · Session 3 (Residuals and confounding) · 25 min.
 #
-# A new housing scheme for large families is planned in a mild coastal district, and the head of customer operations asks: "How much more water for each additional person?" A line through 2,000 metered households says about 98 litres a day. But Zulal's districts differ in summer temperature, and hot districts use more water for cooling and gardens. You look at what the line left unexplained, add temperature, and find that part of the "98 litres per person" was never about people.
+# A new housing scheme for large families is planned in a mild coastal district, and the head of customer operations asks: "How much more water for each additional person?" A line through 2,000 metered households says about 98 litres a day. But the districts of the case organisation, a regional water utility, differ in summer temperature, and hot districts use more water for cooling and gardens. You look at what the line left unexplained, add temperature, and find that part of the "98 litres per person" was never about people.
 #
 # **AI policy.** AI-tutor: hints one step at a time, never the code.
 #
@@ -30,13 +30,13 @@ if IN_COLAB:
     os.chdir("/content/ds-201/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("zulal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import zulal as U
+import water as U
 import statsmodels.formula.api as smf
 np.set_printoptions(precision=3, suppress=True)
 print("mode:", U.MODE)
@@ -246,7 +246,7 @@ U.note(f"Checked against the truth: in all 80,000 households the two-variable sl
 #
 # 1. The slope fell from 98 to 86 when temperature was added. Which number answers "how much more water for a family of 6 than of 4 in the coastal scheme"?
 #    <details><summary>Answer</summary>86 per person: the scheme is in one area, so temperature is held fixed. About 172 litres a day.</details>
-# 2. And "how much more water do Zulal's large households use than its small ones, wherever they live"?
+# 2. And "how much more water do the utility's large households use than its small ones, wherever they live"?
 #    <details><summary>Answer</summary>98 per person: that comparison includes the fact that large households live in hotter areas. Both slopes are right for their question.</details>
 # 3. The residuals fan out with household size. Which part of the regression output does that put in doubt?
 #    <details><summary>Answer</summary>The reported standard errors, not the slopes. Use a robust standard error or a bootstrap.</details>

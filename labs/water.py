@@ -1,6 +1,6 @@
-"""Helpers for the DS-201 labs: the population of Zulal Water Utility, checks and safety nets.
+"""Helpers for the DS-201 labs: the population of the case organisation (a regional water utility), checks and safety nets.
 
-    import zulal as U
+    import water as U
 
 Plain NumPy, pandas and the standard library. Nothing calls a model.
 
@@ -36,7 +36,7 @@ WRITE_REF = os.environ.get("DS201_WRITE_REF", "0") == "1"
 MODE = "quick" if QUICK else "full"
 SEED = 201
 
-THRESHOLD = 0.5  # points on the 10-point scale: the difference Zulal's contract clause calls material
+THRESHOLD = 0.5  # points on the 10-point scale: the difference the utility's contract clause calls material
 SERVICE_STANDARD_HOURS = 24.0
 
 

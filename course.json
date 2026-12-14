@@ -57,7 +57,7 @@
     },
     {
       "id": "LO5",
-      "text": "Analyse comparisons that are easy to get wrong: paired readings with a paired test, changes in groups of unequal size in absolute and relative terms with their expected value, a regression slope moved by a confounder, and a survey estimate weighted for non-response, given Zulal's meter, repair, household and survey data",
+      "text": "Analyse comparisons that are easy to get wrong: paired readings with a paired test, changes in groups of unequal size in absolute and relative terms with their expected value, a regression slope moved by a confounder, and a survey estimate weighted for non-response, given the utility's meter, repair, household and survey data",
       "level": "Applied",
       "evidence": "a paired test, a funnel of district rates with an expected value, a two-sentence regression interpretation and a weighted estimate, each checked against the truth"
     },
@@ -69,8 +69,8 @@
     }
   ],
   "case_study": {
-    "name": "Zulal Water Utility",
-    "summary": "Zulal Water Utility (مرفق زلال للمياه) is a fictional regional water utility whose whole population is on file: 80,000 metered households, 12,000 leak repairs by two contractors, 9,000 survey responses and 30 districts of unequal size, all synthetic and generated with a fixed seed. Because the truth is known, every interval and test in the labs is checked against it: repair times are skewed and hold twelve tickets left open for weeks, the survey has a district effect, five districts truly differ in repair time, and larger households live in hotter districts. Participants work as a junior analyst answering questions from the head of customer operations; household keys are pseudonyms and results are reported by district only."
+    "name": "A regional water utility",
+    "summary": "The case organisation is a fictional regional water utility whose whole population is on file: 80,000 metered households, 12,000 leak repairs by two contractors, 9,000 survey responses and 30 districts of unequal size, all synthetic and generated with a fixed seed. Because the truth is known, every interval and test in the labs is checked against it: repair times are skewed and hold twelve tickets left open for weeks, the survey has a district effect, five districts truly differ in repair time, and larger households live in hotter districts. Participants work as a junior analyst answering questions from the head of customer operations; household keys are pseudonyms and results are reported by district only."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -504,7 +504,7 @@
             "id": "3.2",
             "title": "Mark eight report sentences",
             "minutes": 25,
-            "summary": "Mark eight sentences from Zulal's district report right or wrong with a reason each, then check two of them by counting over 4,000 simulated studies whose truth is known.",
+            "summary": "Mark eight sentences from the utility's district report right or wrong with a reason each, then check two of them by counting over 4,000 simulated studies whose truth is known.",
             "href": "D3_2_report_sentences.ipynb",
             "steps": [
               {

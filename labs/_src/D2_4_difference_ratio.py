@@ -29,13 +29,13 @@ if IN_COLAB:
     os.chdir("/content/ds-201/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("zulal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import zulal as U
+import water as U
 np.set_printoptions(precision=3, suppress=True)
 print("mode:", U.MODE)
 
@@ -199,7 +199,7 @@ except NotImplementedError:
 
 # %%
 U.note(f"Checked against the truth: difference {TRUE_DIFF:.2f} h and ratio {TRUE_RATIO:.3f}; ratio coverage {cov:.0%} over {STUDIES} studies.",
-       "Not checked: whether B gets the harder jobs. Jobs are assigned by rota at Zulal, which is why the comparison is fair; in real data that must be argued, not assumed.")
+       "Not checked: whether B gets the harder jobs. Jobs are assigned by rota at the utility, which is why the comparison is fair; in real data that must be argued, not assumed.")
 
 # %% [markdown]
 # ## Checkpoint

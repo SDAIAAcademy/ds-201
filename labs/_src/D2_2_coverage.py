@@ -3,7 +3,7 @@
 #
 # Day 2 · Session 2 (Coverage is a testable claim) · 25 min.
 #
-# "95% confidence" is a promise about a method: used again and again, it should catch the truth in about 95 studies of 100. At Zulal the truth is on file, so you can count. You run 500 studies of 40 repairs, build two intervals for the mean in each, and count how often each one contains the true mean. Then you change the sample size, and then you leave the late-entry tickets in.
+# "95% confidence" is a promise about a method: used again and again, it should catch the truth in about 95 studies of 100. At the case organisation, a regional water utility, the truth is on file, so you can count. You run 500 studies of 40 repairs, build two intervals for the mean in each, and count how often each one contains the true mean. Then you change the sample size, and then you leave the late-entry tickets in.
 #
 # **AI policy.** AI-tutor: hints one step at a time, never the simulation.
 #
@@ -29,13 +29,13 @@ if IN_COLAB:
     os.chdir("/content/ds-201/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("zulal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import zulal as U
+import water as U
 from scipy import stats
 np.set_printoptions(precision=3, suppress=True)
 print("mode:", U.MODE)

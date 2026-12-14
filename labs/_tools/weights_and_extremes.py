@@ -1,4 +1,4 @@
-"""Numbers quoted on two slide segments, computed from the Zulal population with fixed seeds.
+"""Numbers quoted on two slide segments, computed from the utility's population with fixed seeds.
 
     uv run python _tools/weights_and_extremes.py      (from labs/)
 
@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import zulal as U  # noqa: E402
+import water as U  # noqa: E402
 
 REPS = 1000
 

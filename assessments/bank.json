@@ -1555,7 +1555,7 @@
     {
       "id": "q-weights-01",
       "type": "single",
-      "prompt": "Zulal surveys customer satisfaction. To report on its 200 commercial customers it phones 100 of them, and it phones 300 of its 40,000 residential customers at random. Commercial customers score 5.0 on average in the sample, residential 7.0. What estimate of mean satisfaction over all 40,200 customers follows from the design?",
+      "prompt": "A water utility surveys customer satisfaction. To report on its 200 commercial customers it phones 100 of them, and it phones 300 of its 40,000 residential customers at random. Commercial customers score 5.0 on average in the sample, residential 7.0. What estimate of mean satisfaction over all 40,200 customers follows from the design?",
       "options": [
         "6.5, the mean of all 400 responses",
         "6.0, the mean of the two group means",

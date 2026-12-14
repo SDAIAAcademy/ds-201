@@ -3,7 +3,7 @@
 #
 # Before Day 1 · about two hours with the reading at the end.
 #
-# The course assumes you can filter and group a table, draw a random sample with a seed and plot a histogram. This notebook lets you check that on the data of the course: Zulal Water Utility, a fictional utility with a synthetic population. If a part is hard, that is the part to practise before the supervised entry quiz, which is held without an assistant.
+# The course assumes you can filter and group a table, draw a random sample with a seed and plot a histogram. This notebook lets you check that on the data of the course: the case organisation, a fictional regional water utility with a synthetic population. If a part is hard, that is the part to practise before the supervised entry quiz, which is held without an assistant.
 #
 # **Tasks**
 # - [ ] 1 · Filter and group a table (20')
@@ -25,13 +25,13 @@ if IN_COLAB:
     os.chdir("/content/ds-201/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("zulal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import zulal as U
+import water as U
 np.set_printoptions(precision=3, suppress=True)
 print("mode:", U.MODE)
 

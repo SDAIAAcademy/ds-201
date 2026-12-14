@@ -3,7 +3,7 @@
 #
 # Day 4 · Session 1 (Paired designs and the paired t-test) · 25 min.
 #
-# Zulal is deciding whether to replace its mechanical meters with ultrasonic ones. The new meter is said to miss less of the slow flows, so it should record a little more water. To check, the metering team fits a new meter in series with the old one in 60 households chosen at random, and reads both after a month. Each household gives **two readings of the same water**. The head of customer operations asks: "Does the new meter record more, and by how much?"
+# A regional water utility (the case organisation) is deciding whether to replace its mechanical meters with ultrasonic ones. The new meter is said to miss less of the slow flows, so it should record a little more water. To check, the metering team fits a new meter in series with the old one in 60 households chosen at random, and reads both after a month. Each household gives **two readings of the same water**. The head of customer operations asks: "Does the new meter record more, and by how much?"
 #
 # **AI policy.** AI-off for steps 1 to 3: the day's first core computation. AI-tutor for steps 4 and 5: hints one step at a time, never the code.
 #
@@ -29,14 +29,14 @@ if IN_COLAB:
     os.chdir("/content/ds-201/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("zulal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
 from scipy import stats
-import zulal as U
+import water as U
 np.set_printoptions(precision=3, suppress=True)
 print("mode:", U.MODE)
 

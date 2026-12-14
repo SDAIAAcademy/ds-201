@@ -3,7 +3,7 @@
 #
 # Day 2 · Session 1 (The bootstrap idea) · 25 min.
 #
-# The maintenance contracts lead wants the typical repair time with an honest range around it. The median has no σ/√n. You hold one sample of 150 repairs and nothing else, resample it with replacement 2,000 times, and read an interval off the resampled medians. Then, because this is Zulal, you open the population and see whether the interval caught the truth.
+# The maintenance contracts lead wants the typical repair time with an honest range around it. The median has no σ/√n. You hold one sample of 150 repairs and nothing else, resample it with replacement 2,000 times, and read an interval off the resampled medians. Then, because the case organisation (a regional water utility) keeps its whole population on file, you open the population and see whether the interval caught the truth.
 #
 # **AI policy.** Steps 1 to 3 are the day's first core computation: no assistant (AI-off). From step 4 on, the tutor may give hints (AI-tutor).
 #
@@ -29,13 +29,13 @@ if IN_COLAB:
     os.chdir("/content/ds-201/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("zulal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import zulal as U
+import water as U
 np.set_printoptions(precision=3, suppress=True)
 print("mode:", U.MODE)
 

@@ -1,6 +1,6 @@
 # Statistical Inference by Simulation: labs
 
-Hands-on notebooks for the SDAIA Academy course **DS-201 Statistical Inference by Simulation (الاستدلال الإحصائي بالمحاكاة)**. Every lab works on **Zulal Water Utility (مرفق زلال للمياه)**, a fictional regional water utility whose whole population is on file, so every interval and every test is checked against the truth. Each lab starts from supplied files and draws its own seeded sample, so none depends on an earlier one, and each ends with a short verification note: what was checked against the truth and what was not.
+Hands-on notebooks for the SDAIA Academy course **DS-201 Statistical Inference by Simulation (الاستدلال الإحصائي بالمحاكاة)**. Every lab works on **a regional water utility (مرفق مياه إقليمي)**, the case organisation: a fictional utility whose whole population is on file, so every interval and every test is checked against the truth. Each lab starts from supplied files and draws its own seeded sample, so none depends on an earlier one, and each ends with a short verification note: what was checked against the truth and what was not.
 
 **Nothing calls or downloads a model.** A laptop processor or a Colab CPU runtime is enough. The optional hint-only tutor is an instruction file, `tutor_instruction.md`, that you paste into an assistant your Academy has approved.
 
@@ -48,7 +48,7 @@ Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until y
 
 **Assistant policy.** Quizzes and each day's first core computation (labs 1.1, 2.1, 3.1 and 4.1, and the marking in lab 3.2) are done without an assistant. In the other steps and the stretch items the tutor instruction may hint one step at a time; it never writes the simulation. The capstone is open to an assistant and is defended live.
 
-## The case study: Zulal Water Utility
+## The case study: a regional water utility
 
 Synthetic and deterministic (seed 201), written by `prepare_data.py`. No real utility, household, contractor or district is described.
 
@@ -60,7 +60,7 @@ Synthetic and deterministic (seed 201), written by `prepare_data.py`. No real ut
 | Survey (the population) | `data/survey.csv` | 9,000 responses: pseudonymised keys, district, contractor of the last repair, satisfaction 1 to 10 |
 | One study | `data/study_satisfaction.csv` | 400 responses for each contractor (labs 3.1 and 3.3) |
 | One study | `data/metered_2000.csv` | 2,000 households drawn at random (lab 4.3) |
-| Built in the labs | `zulal.py` | the two-meter trial (lab 4.1), last year's repairs by district (lab 4.2), each repair's satisfaction score, the follow-up survey and the opt-in ratings (lab 4.4), each from a fixed seed |
+| Built in the labs | `water.py` | the two-meter trial (lab 4.1), last year's repairs by district (lab 4.2), each repair's satisfaction score, the follow-up survey and the opt-in ratings (lab 4.4), each from a fixed seed |
 | Report sentences | `data/report_sentences.json`, `data/report_sentences_key.json` | the eight sentences of lab 3.2 and their key |
 | Planted districts | `data/planted_districts.json` | the five districts whose repair time truly differs (opened in lab 3.4, step 2) |
 | Reference results | `data/reference/` | what each exercise returns in the solution run, for the safety nets (full and quick mode) |

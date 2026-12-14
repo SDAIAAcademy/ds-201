@@ -9,10 +9,11 @@ Catalog alignment: Day 4 teaches comparisons that the rest of the track does not
 - Removed: Day 4 sessions "A line through 2,000 households" and "An interval for the slope" with labs `D4_1_fit_line` and `D4_2_slope_interval`; lab `D4_4_brief_paragraph`. The pairs bootstrap, the intercept and the coverage count of a slope go with them.
 - Removed: regression to the mean, `worst-five-recover`, `extremes-need-a-control` and stretch 2 of lab 3.4, now taught in DS-205; `small-districts-funnel` (day 3), whose idea moves to day 4, session 2. Part 2 of `labs/_tools/weights_and_extremes.py` is removed.
 - Changed: LO5 now covers paired readings, absolute and relative change with expected value, a confounded slope and a survey weighted for non-response. The capstone criterion "Regression and limits" becomes "Comparison and limits" (same weight).
-- Added: `zulal.py` builds the meter trial, last year's repairs, satisfaction scores, the follow-up survey and the opt-in ratings; `labs/_tools/day4_figures.py` computes the numbers and the funnel figure on the new slides.
+- Added: `water.py` builds the meter trial, last year's repairs, satisfaction scores, the follow-up survey and the opt-in ratings; `labs/_tools/day4_figures.py` computes the numbers and the funnel figure on the new slides.
 - Added: 20 exam-style practice questions, one or more per session, with two "choose two" items. Removed `q-line-02`, `q-slope-se-01`, `q-slope-se-03`, `q-brief-02` and `q-extremes-01` with their slides; retargeted seven questions to the new slides.
 - Tightened: every teaching day is now at most 2,600 words on screen; checkpoints, cards and bullets were shortened on days 1 to 3.
 - Fixed: notebooks of labs 2.2 and 2.4 regenerated from their sources, which had changed since the notebooks were written.
+- Changed: the case organisation is described rather than named (a regional water utility); the lab helper module is now `labs/water.py` and the tutor instruction has no name.
 
 ## 2027.2.0 (2026-11-24)
 

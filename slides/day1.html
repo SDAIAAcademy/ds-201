@@ -8,7 +8,7 @@
 
 <section class="slide" id="the-utility" data-label="The case">
   <div class="kicker">The case study</div>
-  <h2>Zulal Water Utility: a population you can see whole</h2>
+  <h2>A regional water utility: a population you can see whole</h2>
   <div class="cols cols-4">
     <div class="stat"><div class="big">80,000</div><div class="lbl">metered households</div></div>
     <div class="stat"><div class="big">12,000</div><div class="lbl">leak repairs, two contractors</div></div>
@@ -16,7 +16,7 @@
     <div class="stat"><div class="big">30</div><div class="lbl">districts, from 700 to 10,079 households</div></div>
   </div>
   <p class="small mt">You work as a <b>junior analyst</b>. The <b>head of customer operations</b> asks the questions. The maintenance contracts lead owns the repair contracts; the district performance analyst writes the district report. Everything is fictional and generated with a fixed seed.</p>
-  <aside class="notes"><p>Say it once and clearly: no real utility, no real households. The reason for a synthetic population is the method of the course, on the next slide: a real analyst sees one sample and never the truth; here the truth is on file, so every interval and every test can be marked right or wrong.</p></aside>
+  <aside class="notes"><p>Say it once and clearly: the regional water utility is the case organisation, and it is fictional: no real utility, no real households. The reason for a synthetic population is the method of the course, on the next slide: a real analyst sees one sample and never the truth; here the truth is on file, so every interval and every test can be marked right or wrong.</p></aside>
 </section>
 
 <section class="slide" id="method" data-label="How the course works">
@@ -187,7 +187,7 @@ means = np.array([sample_mean(x, 50, gen)
     <li>The population did not change. Only the precision of the estimate did.</li>
     <li>The ratio is 2.00: session 2 gives the rule behind it.</li>
   </ul>
-  <aside class="notes"><p>From the stretch of lab 1.1. Ask what it would cost Zulal to read 200 meters by hand instead of 50, and whether halving the uncertainty is worth four times the visits. That trade-off is the manager's, and it needs this number.</p></aside>
+  <aside class="notes"><p>From the stretch of lab 1.1. Ask what it would cost the utility to read 200 meters by hand instead of 50, and whether halving the uncertainty is worth four times the visits. That trade-off is the manager's, and it needs this number.</p></aside>
 </section>
 
 <section class="slide" id="check-sampling-distribution" data-lo="LO1">
@@ -414,7 +414,7 @@ means = np.array([sample_mean(x, 50, gen)
     </table>
     <ul class="bullets">
       <li>The crew finished in an afternoon. Nobody closed the ticket.</li>
-      <li>Twelve such tickets sit among Zulal's 12,000 repairs, from 598 to 2,090 hours.</li>
+      <li>Twelve such tickets sit among the utility's 12,000 repairs, from 598 to 2,090 hours.</li>
       <li>In the whole population they lift the mean from 8.86 to 9.86 hours and leave the median at 6.5.</li>
     </ul>
   </div>
@@ -539,7 +539,7 @@ means = np.array([sample_mean(x, 50, gen)
   <h2>By district only, and not when the count is small</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Zulal reports by district or contractor, never by household.</li>
+      <li>The utility reports by district or contractor, never by household.</li>
       <li>A district's number is withheld when it rests on fewer than 20 repairs.</li>
       <li>In the sample of 300, that withholds 24 of the 29 districts that appear.</li>
     </ul>
@@ -551,7 +551,7 @@ means = np.array([sample_mean(x, 50, gen)
 <section class="slide" id="honest-description" data-lo="LO1 LO6" data-label="An honest description">
   <div class="kicker">Lab 1.4, step 5</div>
   <h2>An honest description can be checked line by line</h2>
-  <div class="card tint c-navy"><p class="mb0">"We looked at <b>300</b> leak repairs drawn at random from Zulal's <b>12,000</b> repairs of the year. The median repair took <b>6.2</b> hours; the middle half took between <b>3.7</b> and <b>10.4</b> hours. <b>One</b> ticket in the sample was closed in the system weeks late and is reported separately; the longest regular repair took 42.8 hours. These numbers describe the 300 sampled repairs, by contractor and never by household."</p></div>
+  <div class="card tint c-navy"><p class="mb0">"We looked at <b>300</b> leak repairs drawn at random from the utility's <b>12,000</b> repairs of the year. The median repair took <b>6.2</b> hours; the middle half took between <b>3.7</b> and <b>10.4</b> hours. <b>One</b> ticket in the sample was closed in the system weeks late and is reported separately; the longest regular repair took 42.8 hours. These numbers describe the 300 sampled repairs, by contractor and never by household."</p></div>
   <div class="cols cols-4 mt">
     <div class="card flat c-teal"><h4>Count</h4><p class="small mb0">300 of 12,000</p></div>
     <div class="card flat c-cyan"><h4>Middle and spread</h4><p class="small mb0">median, quartiles</p></div>
@@ -581,7 +581,7 @@ means = np.array([sample_mean(x, 50, gen)
       <div class="opt" data-why="Uses mean and SD on skewed data: the range starts below zero hours and is driven by one ticket">Repairs took 10.4 ± 38.4 hours on average</div>
       <div class="opt" data-ok>Of 300 sampled repairs the median was 6.2 hours (quartiles 3.7 and 10.4); one late-entry ticket is listed apart</div>
       <div class="opt" data-why="Gives a number with no count, no spread and no population: the reader cannot judge how much it rests on">Repairs typically take about six hours</div>
-      <div class="opt" data-why="States a sample result as a fact about every repair: a description of 300 tickets says nothing certain about all 12,000">All of Zulal's repairs have a median of exactly 6.2 hours</div>
+      <div class="opt" data-why="States a sample result as a fact about every repair: a description of 300 tickets says nothing certain about all 12,000">All of the utility's repairs have a median of exactly 6.2 hours</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Count, middle, spread and the exclusion are there, and nothing beyond the 300 is claimed.</div>
   </div>

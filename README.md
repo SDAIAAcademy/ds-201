@@ -39,7 +39,7 @@ Participants learn inference by computing it. On synthetic data from a fictional
 
 ## Case study
 
-**Zulal Water Utility (مرفق زلال للمياه).** Zulal Water Utility (مرفق زلال للمياه) is a fictional regional water utility whose whole population is on file: 80,000 metered households, 12,000 leak repairs by two contractors, 9,000 survey responses and 30 districts of unequal size, all synthetic and generated with a fixed seed. Because the truth is known, every interval and test in the labs is checked against it: repair times are skewed and hold twelve tickets left open for weeks, the survey has a district effect, five districts truly differ in repair time, and larger households live in hotter districts. Participants work as a junior analyst answering questions from the head of customer operations; household keys are pseudonyms and results are reported by district only.
+**The case organisation: a regional water utility (مرفق مياه إقليمي).** The utility is fictional, and its whole population is on file: 80,000 metered households, 12,000 leak repairs by two contractors, 9,000 survey responses and 30 districts of unequal size, all synthetic and generated with a fixed seed. Because the truth is known, every interval and test in the labs is checked against it: repair times are skewed and hold twelve tickets left open for weeks, the survey has a district effect, five districts truly differ in repair time, and larger households live in hotter districts. Participants work as a junior analyst answering questions from the head of customer operations; household keys are pseudonyms and results are reported by district only.
 
 | Planted in the data | Found in |
 |---|---|

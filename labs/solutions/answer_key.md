@@ -15,12 +15,12 @@ The population truths are also in `truth.json`.
 | Contractor B is slower: median 7.3 hours against 5.9 for A (ratio 1.237 on closed tickets) | `repairs.csv` | Lab 2.4 |
 | Contractor A is rated higher: true difference in mean satisfaction 0.462 points; the threshold that matters is 0.5 | `survey.csv` | Labs 3.1 and 3.3 |
 | Five districts with a real difference in repair time: D05 (0.87), D29 (0.85) faster; D16 (1.22), D19 (1.22), D21 (1.20) slower. The other 25 do not differ | `planted_districts.json` | Lab 3.4 |
-| The new meter reads +3.73 litres a day more than the old on average (0.8%); the two readings of one household correlate at 0.9986 | `zulal.meter_population()` | Lab 4.1 |
-| Every district has the same leak-repair rate, 0.15 per household a year, in both years; last year's counts are drawn from it (11,817 in all) | `zulal.repairs_by_district()` | Lab 4.2 |
+| The new meter reads +3.73 litres a day more than the old on average (0.8%); the two readings of one household correlate at 0.9986 | `water.meter_population()` | Lab 4.1 |
+| Every district has the same leak-repair rate, 0.15 per household a year, in both years; last year's counts are drawn from it (11,817 in all) | `water.repairs_by_district()` | Lab 4.2 |
 | Spread around the regression line grows with household size | `metered_2000.csv` | Lab 4.3 |
 | Hot districts have larger households, and heat raises consumption: the generator uses 85 litres per person and 20 per degree | `households.csv`, `metered_2000.csv` | Lab 4.3 |
 | Eight report sentences, some correct and some misread | `report_sentences.json`, key in `report_sentences_key.json` | Lab 3.2 |
-| Satisfaction with repairs falls with repair time (mean 7.25 over all 12,000; 5.47 for repairs that missed the 24-hour standard, 7.34 for the rest), and unhappy households answer a survey more often | `zulal.repair_satisfaction()`, `zulal.followup_survey()` | Lab 4.4 |
+| Satisfaction with repairs falls with repair time (mean 7.25 over all 12,000; 5.47 for repairs that missed the 24-hour standard, 7.34 for the rest), and unhappy households answer a survey more often | `water.repair_satisfaction()`, `water.followup_survey()` | Lab 4.4 |
 
 ## Expected results, full-size solution runs
 

@@ -29,13 +29,13 @@ if IN_COLAB:
     os.chdir("/content/ds-201/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("zulal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import zulal as U
+import water as U
 np.set_printoptions(precision=3, suppress=True)
 print("mode:", U.MODE)
 
@@ -154,7 +154,7 @@ U.check(len(out3) == 0, "no district falls outside the 3-standard-error limits: 
 # %% [markdown]
 # ## 4 · The expected value of the programme (6')
 #
-# A supplier's trial reports that pressure management cuts leak repairs by **20%**, a relative change. It costs **SAR 30 per household a year**; one repair costs Zulal **SAR 1,100** in crew time and lost water. The expected value per household a year is:
+# A supplier's trial reports that pressure management cuts leak repairs by **20%**, a relative change. It costs **SAR 30 per household a year**; one repair costs the case organisation, a regional water utility, **SAR 1,100** in crew time and lost water. The expected value per household a year is:
 #
 # `value = 0.20 × (repairs per household a year) × 1,100 − 30`
 #
@@ -245,7 +245,7 @@ except NotImplementedError:
 # %%
 U.note("Checked against the truth: every district has the same rate (0.15 repairs per household a year) in both years; the districts outside the 95% limits are chance.",
        f"Checked: the programme's expected value at the two-year network rate is SAR {ev_all:+.2f} per household a year; break-even is {be:.1f} per 1,000.",
-       "Not checked: the supplier's 20% comes from another network; its own interval, and whether it transfers to Zulal's pipes, decide how sure the expected value is.")
+       "Not checked: the supplier's 20% comes from another network; its own interval, and whether it transfers to the utility's pipes, decide how sure the expected value is.")
 
 # %% [markdown]
 # ## Checkpoint

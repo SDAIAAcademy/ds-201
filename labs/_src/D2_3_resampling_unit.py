@@ -3,7 +3,7 @@
 #
 # Day 2 · Session 3 (Resample the right unit) · 25 min.
 #
-# To save travel, Zulal's survey team did not phone households all over the region. It picked 6 districts and phoned 60 households in each. The head of customer operations wants mean satisfaction with an interval. You bootstrap the 360 responses the obvious way, then the right way, and count which of the two keeps the 95% promise.
+# To save travel, the survey team of a regional water utility (the case organisation) did not phone households all over the region. It picked 6 districts and phoned 60 households in each. The head of customer operations wants mean satisfaction with an interval. You bootstrap the 360 responses the obvious way, then the right way, and count which of the two keeps the 95% promise.
 #
 # **AI policy.** AI-tutor: hints one step at a time, never the simulation.
 #
@@ -30,13 +30,13 @@ if IN_COLAB:
     os.chdir("/content/ds-201/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("zulal.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import zulal as U
+import water as U
 np.set_printoptions(precision=3, suppress=True)
 print("mode:", U.MODE)
 

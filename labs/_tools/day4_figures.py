@@ -1,10 +1,10 @@
-"""Numbers and the funnel figure quoted on the Day 4 slides, computed from the Zulal population.
+"""Numbers and the funnel figure quoted on the Day 4 slides, computed from the utility's population.
 
     uv run python _tools/day4_figures.py        (from labs/)
 
 1. `funnel-limits`: this year's repair rate of the 30 districts against their size, with limits at
    1.96 and 3 standard errors around the utility-wide rate. Prints the SVG between FIG markers.
-2. `self-selection`: the "rate your repair" link (zulal.optin_ratings) against the truth.
+2. `self-selection`: the "rate your repair" link (water.optin_ratings) against the truth.
 3. `audit-survey` and `weights-for-respondents`: the follow-up survey of lab 4.4, stratum by stratum.
 
 The labs compute the same numbers with the same seeds; this script only gathers them for the slides.
@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import zulal as U  # noqa: E402
+import water as U  # noqa: E402
 
 X0, X1, Y0, Y1 = 64, 700, 18, 356
 NMIN, NMAX, RMIN, RMAX = 600, 12000, 100, 200
