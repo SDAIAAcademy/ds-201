@@ -153,7 +153,7 @@ Lab 4.1 · 25 min
 
 Fit daily consumption on household size for 2,000 metered households, state the slope in litres a day and cubic metres a month, and compare the line with the one the whole population gives.
 
-[D4_1_fit_line.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D4_1_fit_line.ipynb)
+[D4_1_fit_line.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_1_fit_line.ipynb)
 
 - [ ] Scatter and mean consumption by household size (5 min)
 - [ ] Fit the line by least squares (6 min)
@@ -265,7 +265,7 @@ Lab 4.2 · 25 min
 
 Bootstrap the slope of consumption on household size 2,000 times, compare its standard error and interval with the ones the regression summary reports, and find out from the residual spread why they differ.
 
-[D4_2_slope_interval.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D4_2_slope_interval.ipynb)
+[D4_2_slope_interval.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_2_slope_interval.ipynb)
 
 - [ ] Read the reported standard error of the slope (4 min)
 - [ ] Bootstrap the pairs: 2,000 slopes (8 min)
@@ -368,7 +368,7 @@ Lab 4.3 · 25 min
 
 Plot the residuals of the one-variable fit against temperature, add temperature to the model, plot the residuals again and explain why the slope on household size moved.
 
-[D4_3_residuals_confounding.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D4_3_residuals_confounding.ipynb)
+[D4_3_residuals_confounding.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_3_residuals_confounding.ipynb)
 
 - [ ] Residuals of the one-variable fit against temperature (5 min)
 - [ ] Add temperature and refit (6 min)
@@ -494,7 +494,7 @@ Lab 4.4 · 25 min
 
 Answer a new question, the share of repairs finished inside the 24-hour standard, with an estimate, an interval and a contractor comparison, draft the paragraph with its limits, then choose a capstone question and write its estimand.
 
-[D4_4_brief_paragraph.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D4_4_brief_paragraph.ipynb)
+[D4_4_brief_paragraph.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_4_brief_paragraph.ipynb)
 
 - [ ] A new question: the share inside the 24-hour standard (5 min)
 - [ ] An interval and a contractor comparison (7 min)

@@ -189,7 +189,7 @@ Lab 1.1 · 25 min
 
 Draw one sample of 50 households, then 1,000 of them, and plot the 1,000 mean consumptions around the population mean you can compute.
 
-[D1_1_sampling_means.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D1_1_sampling_means.ipynb)
+[D1_1_sampling_means.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D1_1_sampling_means.ipynb)
 
 - [ ] Load the population and compute the parameter (4 min)
 - [ ] One sample of 50: the statistic and its miss (5 min)
@@ -300,7 +300,7 @@ Lab 1.2 · 25 min
 
 Measure the standard error of mean consumption by simulation at 25, 100 and 400 households, then get nearly the same numbers from the formula and from a single sample.
 
-[D1_2_standard_error.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D1_2_standard_error.ipynb)
+[D1_2_standard_error.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D1_2_standard_error.ipynb)
 
 - [ ] Simulated standard error at n = 25, 100 and 400 (8 min)
 - [ ] The formula with the population standard deviation (4 min)
@@ -401,7 +401,7 @@ Lab 1.3 · 25 min
 
 Add one repair ticket left open for weeks to a sample of 200 repairs and measure how far the mean, the median and a trimmed mean move.
 
-[D1_3_extreme_repair.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D1_3_extreme_repair.ipynb)
+[D1_3_extreme_repair.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D1_3_extreme_repair.ipynb)
 
 - [ ] Look at the skew: mean against median (5 min)
 - [ ] Add one ticket left open and recompute (6 min)
@@ -506,7 +506,7 @@ Lab 1.4 · 25 min
 
 Summarise 300 repair times in five numbers, draw the histogram on a plain and a log axis, split by contractor with counts, and write the description a reader can check.
 
-[D1_4_five_numbers.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D1_4_five_numbers.ipynb)
+[D1_4_five_numbers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D1_4_five_numbers.ipynb)
 
 - [ ] Five numbers and the interquartile range (6 min)
 - [ ] A histogram with a stated bin width (5 min)
@@ -663,7 +663,7 @@ Lab 2.1 · 25 min
 
 Bootstrap the median repair time from one sample of 150 repairs, read the percentile interval, and compare both the interval and the bootstrap spread with the truth.
 
-[D2_1_bootstrap_median.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D2_1_bootstrap_median.ipynb)
+[D2_1_bootstrap_median.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D2_1_bootstrap_median.ipynb)
 
 - [ ] One sample of 150 repairs and its median (4 min)
 - [ ] One resample, by hand (4 min)
@@ -766,7 +766,7 @@ Lab 2.2 · 25 min
 
 Run 500 studies of 40 repairs, count how often a t interval and a percentile bootstrap interval for the mean contain the true mean, then repeat with 200 repairs and with the late-entry tickets left in.
 
-[D2_2_coverage.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D2_2_coverage.ipynb)
+[D2_2_coverage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D2_2_coverage.ipynb)
 
 - [ ] Two intervals for the mean from one study of 40 (6 min)
 - [ ] 500 studies: count the coverage of each method (8 min)
@@ -911,7 +911,7 @@ Lab 2.3 · 25 min
 
 Bootstrap mean satisfaction from a two-stage survey sample by household and by district, then count the coverage of both over 300 studies and explain the difference.
 
-[D2_3_resampling_unit.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D2_3_resampling_unit.ipynb)
+[D2_3_resampling_unit.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D2_3_resampling_unit.ipynb)
 
 - [ ] Draw the two-stage sample and estimate (4 min)
 - [ ] Bootstrap by household (5 min)
@@ -1021,7 +1021,7 @@ Lab 2.4 · 25 min
 
 Build bootstrap intervals for the difference and the ratio of the two contractors' median repair times, compare them with the truth and count the coverage of the ratio interval.
 
-[D2_4_difference_ratio.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D2_4_difference_ratio.ipynb)
+[D2_4_difference_ratio.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D2_4_difference_ratio.ipynb)
 
 - [ ] Sample 200 repairs for each contractor (4 min)
 - [ ] Bootstrap the difference of medians (7 min)
@@ -1178,7 +1178,7 @@ Lab 3.1 · 25 min
 
 Test the difference in mean satisfaction between the two contractors by shuffling their labels 5,000 times, then run Welch's t-test on the same study and compare the two p-values.
 
-[D3_1_permutation_test.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D3_1_permutation_test.ipynb)
+[D3_1_permutation_test.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_1_permutation_test.ipynb)
 
 - [ ] The observed difference in mean satisfaction (4 min)
 - [ ] One shuffle of the contractor labels (4 min)
@@ -1278,7 +1278,7 @@ Lab 3.2 · 25 min
 
 Mark eight sentences from Zulal's district report right or wrong with a reason each, then check two of them by counting over 4,000 simulated studies whose truth is known.
 
-[D3_2_report_sentences.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D3_2_report_sentences.ipynb)
+[D3_2_report_sentences.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_2_report_sentences.ipynb)
 
 - [ ] Mark the eight sentences with reasons, assistant off (10 min)
 - [ ] Simulate 4,000 studies with the truth known (5 min)
@@ -1390,7 +1390,7 @@ Lab 3.3 · 25 min
 
 Report the contractors' satisfaction gap as a raw and a standardised effect with a bootstrap interval, place it against the contract's threshold of 0.5 points, and measure the power of a study this size.
 
-[D3_3_effect_threshold.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D3_3_effect_threshold.ipynb)
+[D3_3_effect_threshold.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_3_effect_threshold.ipynb)
 
 - [ ] Raw effect and standardised effect (5 min)
 - [ ] Bootstrap interval for the difference (6 min)
@@ -1536,7 +1536,7 @@ Lab 3.4 · 25 min
 
 Test each of 30 districts against the others on an audit sample of repairs, count true and false discoveries with no correction, Holm and Benjamini-Hochberg over 200 audits, and plot the estimates against district size.
 
-[D3_4_thirty_districts.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D3_4_thirty_districts.ipynb)
+[D3_4_thirty_districts.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_4_thirty_districts.ipynb)
 
 - [ ] One audit sample: test each district against the others (6 min)
 - [ ] Count discoveries at 0.05, then open the planted five (4 min)
@@ -1704,7 +1704,7 @@ Lab 4.1 · 25 min
 
 Fit daily consumption on household size for 2,000 metered households, state the slope in litres a day and cubic metres a month, and compare the line with the one the whole population gives.
 
-[D4_1_fit_line.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D4_1_fit_line.ipynb)
+[D4_1_fit_line.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_1_fit_line.ipynb)
 
 - [ ] Scatter and mean consumption by household size (5 min)
 - [ ] Fit the line by least squares (6 min)
@@ -1816,7 +1816,7 @@ Lab 4.2 · 25 min
 
 Bootstrap the slope of consumption on household size 2,000 times, compare its standard error and interval with the ones the regression summary reports, and find out from the residual spread why they differ.
 
-[D4_2_slope_interval.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D4_2_slope_interval.ipynb)
+[D4_2_slope_interval.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_2_slope_interval.ipynb)
 
 - [ ] Read the reported standard error of the slope (4 min)
 - [ ] Bootstrap the pairs: 2,000 slopes (8 min)
@@ -1919,7 +1919,7 @@ Lab 4.3 · 25 min
 
 Plot the residuals of the one-variable fit against temperature, add temperature to the model, plot the residuals again and explain why the slope on household size moved.
 
-[D4_3_residuals_confounding.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D4_3_residuals_confounding.ipynb)
+[D4_3_residuals_confounding.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_3_residuals_confounding.ipynb)
 
 - [ ] Residuals of the one-variable fit against temperature (5 min)
 - [ ] Add temperature and refit (6 min)
@@ -2045,7 +2045,7 @@ Lab 4.4 · 25 min
 
 Answer a new question, the share of repairs finished inside the 24-hour standard, with an estimate, an interval and a contractor comparison, draft the paragraph with its limits, then choose a capstone question and write its estimand.
 
-[D4_4_brief_paragraph.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D4_4_brief_paragraph.ipynb)
+[D4_4_brief_paragraph.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_4_brief_paragraph.ipynb)
 
 - [ ] A new question: the share inside the 24-hour standard (5 min)
 - [ ] An interval and a contractor comparison (7 min)

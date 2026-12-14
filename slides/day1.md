@@ -173,7 +173,7 @@ Lab 1.1 · 25 min
 
 Draw one sample of 50 households, then 1,000 of them, and plot the 1,000 mean consumptions around the population mean you can compute.
 
-[D1_1_sampling_means.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D1_1_sampling_means.ipynb)
+[D1_1_sampling_means.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D1_1_sampling_means.ipynb)
 
 - [ ] Load the population and compute the parameter (4 min)
 - [ ] One sample of 50: the statistic and its miss (5 min)
@@ -284,7 +284,7 @@ Lab 1.2 · 25 min
 
 Measure the standard error of mean consumption by simulation at 25, 100 and 400 households, then get nearly the same numbers from the formula and from a single sample.
 
-[D1_2_standard_error.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D1_2_standard_error.ipynb)
+[D1_2_standard_error.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D1_2_standard_error.ipynb)
 
 - [ ] Simulated standard error at n = 25, 100 and 400 (8 min)
 - [ ] The formula with the population standard deviation (4 min)
@@ -385,7 +385,7 @@ Lab 1.3 · 25 min
 
 Add one repair ticket left open for weeks to a sample of 200 repairs and measure how far the mean, the median and a trimmed mean move.
 
-[D1_3_extreme_repair.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D1_3_extreme_repair.ipynb)
+[D1_3_extreme_repair.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D1_3_extreme_repair.ipynb)
 
 - [ ] Look at the skew: mean against median (5 min)
 - [ ] Add one ticket left open and recompute (6 min)
@@ -490,7 +490,7 @@ Lab 1.4 · 25 min
 
 Summarise 300 repair times in five numbers, draw the histogram on a plain and a log axis, split by contractor with counts, and write the description a reader can check.
 
-[D1_4_five_numbers.ipynb](https://sdaiaacademy.github.io/ds-201/labs/D1_4_five_numbers.ipynb)
+[D1_4_five_numbers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D1_4_five_numbers.ipynb)
 
 - [ ] Five numbers and the interquartile range (6 min)
 - [ ] A histogram with a stated bin width (5 min)
