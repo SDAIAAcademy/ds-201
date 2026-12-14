@@ -3,14 +3,14 @@
   "engine": "1",
   "id": "ds-201",
   "code": "DS-201",
-  "version": "2027.2.0",
+  "version": "2027.3.0",
   "lang": "en",
   "title": {
     "en": "Statistical Inference by Simulation",
     "ar": "الاستدلال الإحصائي بالمحاكاة"
   },
   "tagline": "Answer a manager's question with an estimate, an interval, a test and an effect size, each computed by simulation and checked against a known truth",
-  "description": "Participants learn inference by computing it. On synthetic data from a fictional water utility whose true population is known, they draw repeated samples, build bootstrap intervals, run permutation tests beside classical ones, and report effect sizes with intervals instead of bare p-values. They see how testing 30 districts at once produces false findings and correct for it, then fit and read a first linear regression.",
+  "description": "Participants learn inference by computing it. On synthetic data from a fictional water utility whose true population is known, they draw repeated samples, build bootstrap intervals, run permutation tests beside classical ones, and report effect sizes with intervals instead of bare p-values. They see how testing 30 districts at once produces false findings and correct for it. On the last day they analyse paired measurements, state changes in absolute and relative terms with their expected value, read a confounder in a regression, and correct a survey for non-response by weighting.",
   "track": "data-science",
   "level": 200,
   "badge": {
@@ -57,9 +57,9 @@
     },
     {
       "id": "LO5",
-      "text": "Analyse a linear regression of water consumption on household size and temperature, with slope intervals and residual checks, given 2,000 synthetic metered households",
+      "text": "Analyse comparisons that are easy to get wrong: paired readings with a paired test, changes in groups of unequal size in absolute and relative terms with their expected value, a regression slope moved by a confounder, and a survey estimate weighted for non-response, given Zulal's meter, repair, household and survey data",
       "level": "Applied",
-      "evidence": "a regression summary, a residual plot and a two-sentence interpretation"
+      "evidence": "a paired test, a funnel of district rates with an expected value, a two-sentence regression interpretation and a weighted estimate, each checked against the truth"
     },
     {
       "id": "LO6",
@@ -575,11 +575,11 @@
         },
         {
           "title": "Thirty districts, many false alarms",
-          "summary": "Test 30 districts and some will cross 0.05 by chance: family-wise error, false discovery rate and where small districts land",
+          "summary": "Test 30 districts and some will cross 0.05 by chance: family-wise error, false discovery rate and the cost that decides between them",
           "outcomes": [
             "Measure the false findings of 30 uncorrected tests",
             "Apply the Holm and Benjamini-Hochberg corrections",
-            "Explain why the smallest districts give the most extreme estimates"
+            "Choose a correction from the cost of a false flag"
           ],
           "lo": [
             "LO4"
@@ -621,101 +621,101 @@
     {
       "id": "day4",
       "kind": "day",
-      "title": "Regression and reporting",
+      "title": "Fair comparisons",
       "deck": "slides/day4.html",
       "sessions": [
         {
-          "title": "Least squares as a summary",
-          "summary": "A fitted line is a summary of group averages, and its slope is a number in the manager's units",
+          "title": "Paired designs and the paired t-test",
+          "summary": "Two readings of one unit form a pair: analyse the differences, and shuffle by flipping signs",
           "outcomes": [
-            "Fit a line by least squares and read its slope and intercept",
-            "Translate a slope into the units a manager uses",
-            "Separate a description of a pattern from a claim about cause"
+            "Recognise a paired design and the comparison it supports",
+            "Compute a paired t-test and an interval from the within-pair differences",
+            "Explain why analysing pairs as two groups hides a real difference"
           ],
           "lo": [
-            "LO5"
+            "LO5",
+            "LO3"
           ],
           "lab": {
             "id": "4.1",
-            "title": "Consumption on household size",
+            "title": "Two meters on one pipe",
             "minutes": 25,
-            "summary": "Fit daily consumption on household size for 2,000 metered households, state the slope in litres a day and cubic metres a month, and compare the line with the one the whole population gives.",
-            "href": "D4_1_fit_line.ipynb",
+            "summary": "Analyse 60 households that had an old and a new meter fitted in series, first wrongly as two groups, then as pairs with a paired t-test and a sign-flip test, and check the interval against the population.",
+            "href": "D4_1_paired_meters.ipynb",
             "steps": [
               {
-                "text": "Scatter and mean consumption by household size",
-                "minutes": 5
-              },
-              {
-                "text": "Fit the line by least squares",
-                "minutes": 6
-              },
-              {
-                "text": "The slope in litres a day and cubic metres a month",
-                "minutes": 5
-              },
-              {
-                "text": "Predict for 2 and 6 people; read the intercept",
+                "text": "Look at the pairs: spread between households and within them",
                 "minutes": 4
               },
               {
-                "text": "Compare with the population line",
+                "text": "The wrong analysis: two independent groups",
+                "minutes": 4
+              },
+              {
+                "text": "The differences: estimate, standard error, interval and paired t-test",
+                "minutes": 6
+              },
+              {
+                "text": "The paired shuffle: flip the sign of each difference",
+                "minutes": 6
+              },
+              {
+                "text": "Against the truth, and what the pairing bought",
                 "minutes": 5
               }
             ],
-            "stretch": "Fit the same line with a statistics library and find the slope in its summary"
+            "stretch": "Count the coverage of the paired interval over 500 trials"
           }
         },
         {
-          "title": "Slopes with intervals",
-          "summary": "A slope is a statistic: it has a sampling distribution, a bootstrap interval and a reported standard error that rests on an assumption",
+          "title": "Relative change and small groups",
+          "summary": "A percentage needs its base before it can be priced, and small groups reach both ends of a ranking by chance",
           "outcomes": [
-            "Bootstrap a regression slope by resampling households",
-            "Compare a bootstrap standard error with the one a library reports",
-            "Explain which assumption makes the two differ"
+            "State a change in absolute and relative terms and say which one a decision needs",
+            "Compute the expected value of a decision from an absolute change and its costs",
+            "Explain why the smallest groups reach both ends of a ranking, using limits that narrow with the square root of the size"
           ],
           "lo": [
-            "LO2",
             "LO5"
           ],
           "lab": {
             "id": "4.2",
-            "title": "An interval for the slope",
+            "title": "Up 18%, in a district of 700",
             "minutes": 25,
-            "summary": "Bootstrap the slope of consumption on household size 2,000 times, compare its standard error and interval with the ones the regression summary reports, and find out from the residual spread why they differ.",
-            "href": "D4_2_slope_interval.ipynb",
+            "summary": "Turn two years of repairs in 30 districts into rates and changes, draw limits that narrow with the square root of the size, and price a programme by its expected value.",
+            "href": "D4_2_rates_and_extremes.ipynb",
             "steps": [
               {
-                "text": "Read the reported standard error of the slope",
+                "text": "Rates per 1,000 households, and the change in two units",
                 "minutes": 4
               },
               {
-                "text": "Bootstrap the pairs: 2,000 slopes",
-                "minutes": 8
+                "text": "The largest relative changes and their district sizes",
+                "minutes": 4
               },
               {
-                "text": "Compare the two standard errors and intervals",
+                "text": "Limits that narrow with the square root of the size",
+                "minutes": 6
+              },
+              {
+                "text": "The expected value of the programme",
+                "minutes": 6
+              },
+              {
+                "text": "Two sentences for the head of customer operations",
                 "minutes": 5
-              },
-              {
-                "text": "Why they differ: the spread by household size",
-                "minutes": 4
-              },
-              {
-                "text": "Coverage of both intervals over 300 samples",
-                "minutes": 4
               }
             ],
-            "stretch": "Ask the library for a robust standard error and compare"
+            "stretch": "Simulate 1,000 years for a district of 700 and one of 10,079"
           }
         },
         {
           "title": "Residuals and confounding",
-          "summary": "Residuals show what the line missed; a second variable can move the first slope, and that is confounding",
+          "summary": "A slope in units with a robust interval, its residuals, and a second variable that moves it",
           "outcomes": [
-            "Read a residual plot for curvature and unequal spread",
-            "Add a second variable and explain why the first slope moved",
-            "State what a regression on observed data cannot settle"
+            "State a slope in the reader's units with an interval that does not assume equal spread",
+            "Read a residual plot for a trend and for unequal spread",
+            "Add a second variable, explain why the first slope moved, and state what a regression on observed data cannot settle"
           ],
           "lo": [
             "LO5"
@@ -724,24 +724,28 @@
             "id": "4.3",
             "title": "Add temperature",
             "minutes": 25,
-            "summary": "Plot the residuals of the one-variable fit against temperature, add temperature to the model, plot the residuals again and explain why the slope on household size moved.",
+            "summary": "State the slope of consumption on household size in units with a robust interval, plot its residuals against temperature, add temperature to the model and explain why the slope on household size moved.",
             "href": "D4_3_residuals_confounding.ipynb",
             "steps": [
               {
+                "text": "The one-variable line: the slope in units, with a robust interval",
+                "minutes": 4
+              },
+              {
                 "text": "Residuals of the one-variable fit against temperature",
-                "minutes": 5
+                "minutes": 4
               },
               {
                 "text": "Add temperature and refit",
-                "minutes": 6
+                "minutes": 5
               },
               {
                 "text": "The residual plot of the new model",
-                "minutes": 5
+                "minutes": 4
               },
               {
                 "text": "Why the slope moved: size and temperature travel together",
-                "minutes": 5
+                "minutes": 4
               },
               {
                 "text": "The two-sentence interpretation",
@@ -752,49 +756,50 @@
           }
         },
         {
-          "title": "Writing an inference brief",
-          "summary": "The brief a manager can act on: the question, the estimate, the interval, the test, the effect size and the limits",
+          "title": "Non-response and self-selection",
+          "summary": "Weight a stratified survey for who answered, see what weights cannot fix, and write the brief's paragraph",
           "outcomes": [
-            "Turn a manager's question into an estimand",
-            "Write an estimate, an interval and the limits in one paragraph",
-            "State the population a conclusion applies to"
+            "Reweight a stratified sample with non-response to the population on file",
+            "Explain what weighting fixes and what only data on the non-respondents can fix",
+            "Write an estimate, an interval, the response and the limits in one paragraph for a named population"
           ],
           "lo": [
+            "LO5",
             "LO6"
           ],
           "lab": {
             "id": "4.4",
-            "title": "One paragraph of a brief",
+            "title": "Who answered the survey?",
             "minutes": 25,
-            "summary": "Answer a new question, the share of repairs finished inside the 24-hour standard, with an estimate, an interval and a contractor comparison, draft the paragraph with its limits, then choose a capstone question and write its estimand.",
-            "href": "D4_4_brief_paragraph.ipynb",
+            "summary": "Correct a stratified satisfaction survey for its design and non-response, check the correction against the truth, write the brief's paragraph and choose a capstone question.",
+            "href": "D4_4_nonresponse_brief.ipynb",
             "steps": [
               {
-                "text": "A new question: the share inside the 24-hour standard",
-                "minutes": 5
+                "text": "Who answered: response by stratum and the plain mean",
+                "minutes": 4
               },
               {
-                "text": "An interval and a contractor comparison",
-                "minutes": 7
-              },
-              {
-                "text": "Draft the estimate, interval and limits paragraph",
+                "text": "Weight the respondents back to the repairs on file",
                 "minutes": 6
               },
               {
-                "text": "Check the paragraph against the numbers",
-                "minutes": 3
+                "text": "What the call-back adds, against the truth",
+                "minutes": 5
+              },
+              {
+                "text": "Write and check the paragraph of the brief",
+                "minutes": 6
               },
               {
                 "text": "Choose the capstone question and write its estimand",
                 "minutes": 4
               }
             ],
-            "stretch": "Count the coverage of your interval method over 500 studies"
+            "stretch": "The opt-in rating link: what self-selection does to a mean and to a share"
           }
         }
       ],
-      "subtitle": "A line summarises how one quantity moves with another; its slope needs an interval, its residuals a look, and its reader a brief"
+      "subtitle": "Pair what can be paired, state a change in both units, name what travels with the variable you study, and ask who answered"
     },
     {
       "id": "capstone",
@@ -822,7 +827,7 @@
         "weight": 25
       },
       {
-        "criterion": "Regression and limits",
+        "criterion": "Comparison and limits",
         "weight": 20
       },
       {

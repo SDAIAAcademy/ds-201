@@ -17,7 +17,7 @@
       <div class="opt" data-ok>6.3 to 7.0, because districts were the unit drawn at random</div>
       <div class="opt" data-why="Averages two methods of which one does not match how the data were collected">Something in between, to be safe</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Resample the unit that was sampled. In lab 2.3 the row bootstrap covered the truth in 72% of surveys, the district bootstrap in 94%.</div>
+    <div class="callout tip why"><b>Why.</b> Resample the unit that was sampled: in lab 2.3, rows covered 72% and districts 94%.</div>
   </div>
   <aside class="notes"><p>Answer: C. The same rule governs today's shuffles: what you shuffle must be what could have been assigned differently.</p></aside>
 </section>
@@ -36,8 +36,7 @@
       <tr class="hl"><td>difference A - B</td><td></td><td class="num">+0.295</td></tr>
     </table>
     <ul class="bullets">
-      <li>Two samples of 400 never give exactly equal means, even from identical contractors.</li>
-      <li>So 0.295 could be a real gap, or the noise of sampling.</li>
+      <li>Two samples of 400 never give equal means, even from identical contractors.</li>
       <li>A test asks one narrow question: <b>how surprising is 0.295 if there is no gap at all?</b></li>
     </ul>
   </div>
@@ -56,7 +55,7 @@
     <div class="arrow">→</div>
     <div class="step c-coral"><b>4 · Repeat</b>5,000 times and see where 0.295 falls</div>
   </div>
-  <div class="callout tip mt"><b>The null hypothesis is a rule for generating data.</b> Here the rule is: shuffle the labels. No formula is needed to state it.</div>
+  <div class="callout tip mt"><b>The null hypothesis is a rule for generating data:</b> here, shuffle the labels.</div>
   <aside class="notes"><p>This is the central slide of the day. A null hypothesis is usually written as an equation between two population means, which hides what it does. As a shuffling rule it is a machine you can run. Every test in the course is this machine with a different rule.</p></aside>
 </section>
 
@@ -117,8 +116,7 @@
     </div>
     <ul class="bullets">
       <li>Centred on zero, spread 0.135.</li>
-      <li>The largest shuffled gap in 5,000: 0.525.</li>
-      <li>Gaps of 0.295 or more, in either direction: about 31 in every 1,000 shuffles.</li>
+            <li>Gaps of 0.295 or more, in either direction: about 31 in every 1,000 shuffles.</li>
       <li>That share is the <b>p-value</b>: 0.031.</li>
     </ul>
   </div>
@@ -166,7 +164,7 @@
   </div>
   <ul class="bullets mt">
     <li>Rejecting "no difference" was the right call: the true gap is not zero.</li>
-    <li>The study's estimate is well below the truth. The p-value gave no hint of that.</li>
+    <li>The estimate is well below the truth, and the p-value gave no hint.</li>
   </ul>
   <aside class="notes"><p>A test answers yes or no to a question nobody much cares about: is the gap exactly zero? Session 3 asks the question the contract cares about. Keep the 0.462 in mind: it sits just under the contract's threshold of 0.5.</p></aside>
 </section>
@@ -246,10 +244,9 @@
   <div class="cols cols-2">
     <div class="stat"><div class="big">13%</div><div class="lbl">of the 248 studies with p between 0.02 and 0.04 had two identical groups</div></div>
     <ul class="bullets">
-      <li>The share depends on what the p-value cannot know: how many tested hypotheses are true to begin with (here half), and how well the study detects a real gap.</li>
+      <li>The share depends on what the p-value cannot know: how many tested nulls are true (here half), and the study's power.</li>
       <li>If only one hypothesis in ten were false, the share would be far higher.</li>
-      <li>A p-value alone can never be "the chance that the null is true".</li>
-    </ul>
+          </ul>
   </div>
   <aside class="notes"><p>This is the cleanest refutation of the most common misreading: count it. Ask the room to predict the number before revealing it. Change the mix to nine true nulls for each false one and most small p-values come from true nulls.</p></aside>
 </section>
@@ -260,10 +257,10 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>The 2,000 p-values under a true null fall evenly between 0 and 1: about 200 in each tenth.</li>
-      <li>So 5% fall below 0.05, by construction. That is all "significant at 0.05" guarantees.</li>
+      <li>So 5% fall below 0.05 by construction: all that "significant at 0.05" guarantees.</li>
       <li>In batches of 30 such tests: 1.38 flagged on average; at least one flag in 80% of batches.</li>
     </ul>
-    <div class="card c-coral"><h4>Sentence 7, counted</h4><p class="small mb0">"30 districts tested, two significant, each with a 5% chance of being a false alarm." In batches where nothing differs, two or more flags appeared 41% of the time, and every one of them was false.</p></div>
+    <div class="card c-coral"><h4>Sentence 7, counted</h4><p class="small mb0">"30 districts tested, two significant, each with a 5% chance of being a false alarm." Where nothing differs, two or more flags appeared in 41% of batches, all false.</p></div>
   </div>
   <aside class="notes"><p>The counts in ten equal bins in the solution run were between 182 and 227. This slide is the bridge to session 4. The threshold 0.05 is a convention about how many false alarms to tolerate per test; it says nothing about a set of tests.</p></aside>
 </section>
@@ -275,7 +272,7 @@
     <div class="card c-coral"><h4>Before</h4><p class="small mb0">"The difference between the contractors gave p = 0.03, so there is a 3% chance that the two contractors are really the same."</p></div>
     <div class="card c-teal"><h4>After</h4><p class="small mb0">"Contractor A was rated 0.29 points higher (95% interval 0.03 to 0.55). If the contractors were the same, a gap this large would turn up in about 3 studies in 100."</p></div>
   </div>
-  <div class="callout tip mt"><b>Order of information:</b> the estimate, its interval, then the test. The p-value is the last thing a manager needs, not the first.</div>
+  <div class="callout tip mt"><b>Order:</b> the estimate, its interval, then the test.</div>
   <aside class="notes"><p>The "after" sentence is the rewrite of lab 3.2, step 5, with the interval of lab 3.3 added. If participants brought sentences from their own reports, rewrite one of them on the whiteboard in this form.</p></aside>
 </section>
 
@@ -290,7 +287,7 @@
       <div class="opt" data-why="Treats the observed fall as established although such a fall is common when nothing changed">The schedule cut bursts by 10%</div>
       <div class="opt" data-ok>The trial does not show an effect; a fall of this size is common by chance at this sample size</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A large p-value says the data are compatible with no effect. It does not say the effect is zero; the interval shows what remains possible.</div>
+    <div class="callout tip why"><b>Why.</b> Compatible with no effect is not the same as no effect; the interval shows what remains possible.</div>
   </div>
   <aside class="notes"><p>Answer: D. Ask what one more number would make the report useful: the interval for the fall, which shows whether a worthwhile effect has been ruled out or simply not detected.</p></aside>
 </section>
@@ -307,7 +304,7 @@
   <h2>The useful question is how big, and whether that matters</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The test said the contractors differ. The repair contract says a gap of <b>0.5 points or more</b> is material and triggers a review.</li>
+      <li>The repair contract says a gap of <b>0.5 points or more</b> triggers a review.</li>
       <li>So the decision hangs on the size of the gap, with its uncertainty.</li>
       <li>An <b>effect size</b> is the gap in units someone can judge.</li>
     </ul>
@@ -321,11 +318,10 @@
   <h2>Report the raw effect for the decision, the standardised one for comparison</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Raw effect: 0.295 points</h4><p class="small mb0">In the units of the scale. This is what the contract's 0.5 is written in.</p></div>
-    <div class="card c-cyan"><h4>Standardised effect: d = 0.154</h4><p class="small mb0">The gap divided by the standard deviation of the scores, 1.91. "About a sixth of the spread of single households' scores."</p></div>
+    <div class="card c-cyan"><h4>Standardised effect: d = 0.154</h4><p class="small mb0">The gap divided by the standard deviation of the scores, 1.91.</p></div>
   </div>
   <ul class="bullets mt">
-    <li>d = 0.15 means the two score distributions overlap almost completely.</li>
-    <li>d helps compare across scales and studies. It does not say whether the gap matters.</li>
+        <li>d helps compare across scales and studies. It does not say whether the gap matters.</li>
   </ul>
   <aside class="notes"><p>The standardised effect is known as Cohen's d. Its conventional labels, small, medium and large, are a last resort for when no practical threshold exists. Here one exists, so the raw effect decides.</p></aside>
 </section>
@@ -367,8 +363,7 @@
     <ul class="bullets">
       <li>Excludes 0: the gap is real.</li>
       <li>Includes 0.5: material or not is <b>not settled</b>.</li>
-      <li>The estimate, 0.29, is below the threshold.</li>
-    </ul>
+          </ul>
   </div>
   <aside class="notes"><p>The honest answer to the contracts lead: "A is rated higher. Whether the gap reaches your threshold, this study cannot say; the best estimate is below it." The truth, 0.462, is inside the interval and below the threshold.</p></aside>
 </section>
@@ -412,7 +407,7 @@
     <tr><td class="num">1,600</td><td class="num">100.0%</td><td class="num">7.6%</td></tr>
   </table>
   <ul class="bullets mt">
-    <li>The true gap, 0.46, sits just under the threshold. Detecting it is easy; placing it on one side of 0.5 is very hard.</li>
+    <li>The true gap, 0.46, sits just under the threshold: easy to detect, very hard to place on one side of 0.5.</li>
     <li>For an interval narrower than 0.3 points: about 1,170 responses per contractor (stretch).</li>
   </ul>
   <aside class="notes"><p>2,000 simulated studies at each size, drawn from the survey. The right-hand column is the question the contract asks, and no affordable survey answers it. That is a finding to report to the contracts lead, not a failure of the analyst: when the truth lies near a threshold, data rarely settle which side.</p></aside>
@@ -421,7 +416,7 @@
 <section class="slide" id="three-sentence-report" data-lo="LO3 LO6" data-label="The report">
   <div class="kicker">Lab 3.3, step 5</div>
   <h2>Three sentences: the estimate, the test, what is settled</h2>
-  <div class="card tint c-navy"><p class="mb0">"In a study of 400 responses per contractor, households rated contractor A <b>0.29</b> points higher than contractor B on the 10-point scale (95% interval <b>0.03 to 0.55</b>). A gap of this size would be unusual if the contractors were the same, so we conclude that A is rated higher. Whether the gap reaches the contract's threshold of <b>0.5</b> points is <b>not settled</b>: the interval includes 0.5, the estimate is below it, and the study covers surveyed households of this year only."</p></div>
+  <div class="card tint c-navy"><p class="mb0">"In a study of 400 responses per contractor, households rated contractor A <b>0.29</b> points higher than contractor B on the 10-point scale (95% interval <b>0.03 to 0.55</b>). A gap of this size would be unusual if the contractors were the same, so we conclude that A is rated higher. Whether the gap reaches the contract's threshold of <b>0.5</b> points is <b>not settled</b>: the interval includes it. The study covers surveyed households of this year only."</p></div>
   <aside class="notes"><p>The solution's wording. The last clause is a limits statement: the population the conclusion applies to. Tomorrow's brief adds a description and, where needed, a regression around this core.</p></aside>
 </section>
 
@@ -453,11 +448,11 @@
   <h2>The analyst tests all 30 districts every quarter</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>An audit sample of 4,000 repairs. For each district: is its repair time different from the others?</li>
+      <li>An audit sample of 4,000 repairs: is each district's repair time different from the others?</li>
       <li>Repair times are skewed, so the test compares log hours: the estimate is a <b>ratio</b> of typical repair times.</li>
       <li>Districts flagged at p &lt; 0.05 get an inspection visit.</li>
     </ul>
-    <div class="card c-coral"><h4>The truth, on file</h4><p class="small mb0">Five districts truly differ: three slower by about 20%, two faster by about 14%. Twenty-five do not. You open the list after testing, not before.</p></div>
+    <div class="card c-coral"><h4>The truth, on file</h4><p class="small mb0">Five districts truly differ: three slower by about 20%, two faster by about 14%. You open the list after testing.</p></div>
   </div>
   <aside class="notes"><p>The planted districts are D05 (ratio 0.87), D16 (1.22), D19 (1.22), D21 (1.20) and D29 (0.85), of very different sizes. Do not show the list before step 2 of the lab.</p></aside>
 </section>
@@ -478,11 +473,11 @@
     </table>
     <ul class="bullets">
       <li>4 true discoveries, 3 false, and one planted district (D16) missed.</li>
-      <li>With 25 districts that do not differ and a 5% threshold, 1.25 false flags per audit are expected.</li>
-      <li>Each test is working exactly as designed. Thirty of them are the problem.</li>
+      <li>25 districts that do not differ × 5% = 1.25 false flags per audit.</li>
+      <li>Each test works as designed; thirty of them are the problem.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Solution run of lab 3.4, one seeded audit. The inspectors would visit D23, D04 and D28 for nothing. Note the sizes: two of the three false alarms are among the smallest districts in the audit, with estimated ratios as extreme as the real ones.</p></aside>
+  <aside class="notes"><p>Solution run of lab 3.4, one seeded audit. The inspectors would visit D23, D04 and D28 for nothing. Note the sizes: two of the three false alarms are among the smallest districts in the audit, with estimated ratios as extreme as the real ones. Day 4 returns to why small groups reach both ends of a ranking.</p></aside>
 </section>
 
 <section class="slide" id="forking-paths" data-lo="LO4" data-label="Forking paths">
@@ -493,7 +488,7 @@
       <li>Mean or median? All tickets or closed ones? This quarter or the last two? Districts or zones?</li>
       <li>An analyst who tries a few and reports the one that "works" has run many tests and shown one.</li>
     </ul>
-    <div class="card c-teal"><h4>The remedy: a plan before the data</h4><p class="small mb0">Write down the question, the estimand, the unit, the test and the list of comparisons first. Report every comparison on the list, and mark anything added later as exploration.</p></div>
+    <div class="card c-teal"><h4>The remedy: a plan before the data</h4><p class="small mb0">Write the question, estimand, unit, test and list of comparisons first. Report them all; mark later additions as exploration.</p></div>
   </div>
   <aside class="notes"><p>Gelman and Loken call this the garden of forking paths. The capstone rubric asks for the count of comparisons run, including those not reported; lab 4.4 has participants write their estimand and unit before they open the capstone data. Sources: Gelman and Loken (2013).</p></aside>
 </section>
@@ -526,110 +521,6 @@ reject = multipletests(p, alpha=0.05, method="holm")[0]      # or method="fdr_bh
   <aside class="notes"><p>This table is the evidence for the fourth course outcome. Without correction, one flag in five sends inspectors to a district where nothing is wrong, and two audits in three contain such a flag. Which correction fits is not a statistical question: it depends on the cost of a wasted visit against the cost of a missed slow district. That choice is the contracts lead's and is written into the plan before the audit.</p></aside>
 </section>
 
-<section class="slide" id="small-districts-funnel" data-lo="LO4" data-label="Small districts">
-  <div class="kicker">Lab 3.4, step 5</div>
-  <h2>The smallest districts give the most extreme estimates by chance</h2>
-  <div class="cols cols-32">
-    <div class="figure">
-<!--FIG:funnel-->
-<svg viewBox="0 0 720 400" role="img" aria-label="Scatter of 30 districts in one audit: estimated ratio of repair time against number of audited repairs on a log axis; estimates fan out from about 0.95 to 1.05 for large districts to between 0.75 and 1.45 for the smallest; the five planted districts are marked">
-<rect x="64" y="18" width="636" height="338" fill="none" stroke="var(--line)"/>
-<line x1="64" x2="700" y1="296.4" y2="296.4" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="56" y="301.4" text-anchor="end" font-size="14" fill="var(--muted)">0.8</text>
-<line x1="64" x2="700" y1="216.8" y2="216.8" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="56" y="221.8" text-anchor="end" font-size="14" fill="var(--muted)">1.0</text>
-<line x1="64" x2="700" y1="137.3" y2="137.3" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="56" y="142.3" text-anchor="end" font-size="14" fill="var(--muted)">1.2</text>
-<line x1="64" x2="700" y1="57.8" y2="57.8" stroke="var(--line)" stroke-dasharray="3 4"/>
-<text x="56" y="62.8" text-anchor="end" font-size="14" fill="var(--muted)">1.4</text>
-<line x1="111.6" x2="111.6" y1="356" y2="361" stroke="var(--muted)"/>
-<text x="111.6" y="378" text-anchor="middle" font-size="14" fill="var(--muted)">20</text>
-<line x1="263.3" x2="263.3" y1="356" y2="361" stroke="var(--muted)"/>
-<text x="263.3" y="378" text-anchor="middle" font-size="14" fill="var(--muted)">50</text>
-<line x1="378.0" x2="378.0" y1="356" y2="361" stroke="var(--muted)"/>
-<text x="378.0" y="378" text-anchor="middle" font-size="14" fill="var(--muted)">100</text>
-<line x1="492.7" x2="492.7" y1="356" y2="361" stroke="var(--muted)"/>
-<text x="492.7" y="378" text-anchor="middle" font-size="14" fill="var(--muted)">200</text>
-<line x1="644.3" x2="644.3" y1="356" y2="361" stroke="var(--muted)"/>
-<text x="644.3" y="378" text-anchor="middle" font-size="14" fill="var(--muted)">500</text>
-<line x1="64" x2="700" y1="216.8" y2="216.8" stroke="var(--ink, currentColor)" stroke-width="2" stroke-dasharray="0"/>
-<circle cx="626.1" cy="216.7" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="287.8" cy="228.4" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="194.5" cy="171.9" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="269.7" cy="91.0" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="425.2" cy="227.7" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="316.6" cy="159.4" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="378.0" cy="220.6" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="409.5" cy="234.4" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="506.9" cy="173.2" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="395.2" cy="257.1" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="558.7" cy="224.3" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="287.8" cy="201.4" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="345.1" cy="234.4" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="306.7" cy="207.2" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="649.5" cy="209.2" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="213.4" cy="229.6" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="272.9" cy="224.7" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="418.8" cy="200.8" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="242.1" cy="314.1" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="364.2" cy="225.2" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="234.4" cy="197.9" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="155.0" cy="241.5" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="276.0" cy="161.4" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="448.3" cy="266.8" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="398.2" cy="201.5" r="6" fill="var(--cyan)" fill-opacity="0.8"/>
-<circle cx="617.8" cy="274.6" r="8" fill="var(--coral)" fill-opacity="1"/>
-<circle cx="372.9" cy="162.7" r="8" fill="var(--coral)" fill-opacity="1"/>
-<circle cx="213.4" cy="44.2" r="8" fill="var(--coral)" fill-opacity="1"/>
-<circle cx="526.3" cy="115.7" r="8" fill="var(--coral)" fill-opacity="1"/>
-<circle cx="362.4" cy="319.4" r="8" fill="var(--coral)" fill-opacity="1"/>
-<text x="382" y="396" text-anchor="middle" font-size="14" fill="var(--muted)">audited repairs in the district (log axis); coral: the five planted districts</text>
-</svg>
-<!--/FIG:funnel-->
-      <div class="caption">One audit: estimated ratio of repair time, district against the others.</div>
-    </div>
-    <ul class="bullets">
-      <li>Districts with no true difference and under 60 audited repairs are off by 11% on average; those with 150 or more by 6%.</li>
-      <li>A league table sorted by estimate puts small districts at both ends, different ones each quarter.</li>
-      <li>Before ranking units of unequal size, plot the estimate against the size.</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>The funnel is the responsible-use point of the course: a "worst district" list built on raw estimates mostly names small districts, and in a small district a number is close to pointing at households. The smallest planted district sits among the noise and cannot be told apart at this sample size.</p></aside>
-</section>
-
-<section class="slide" id="worst-five-recover" data-lo="LO4" data-label="Regression to the mean">
-  <div class="kicker">The lowest five, measured again</div>
-  <h2>Pick the worst districts and they improve next time, with nothing done</h2>
-  <div class="cols cols-32">
-    <table class="t small">
-      <tr><th>district</th><th class="num">wave 1</th><th class="num">wave 2</th><th class="num">all responses</th></tr>
-      <tr><td>D25 (13 replies)</td><td class="num">5.08</td><td class="num">6.57</td><td class="num">5.73</td></tr>
-      <tr><td>D03 (12)</td><td class="num">5.33</td><td class="num">5.67</td><td class="num">6.43</td></tr>
-      <tr><td>D01 (160)</td><td class="num">5.73</td><td class="num">5.71</td><td class="num">5.79</td></tr>
-      <tr><td>D09 (47)</td><td class="num">5.74</td><td class="num">6.49</td><td class="num">6.29</td></tr>
-      <tr><td>D19 (14)</td><td class="num">5.79</td><td class="num">6.75</td><td class="num">6.35</td></tr>
-      <tr><td><b>average</b></td><td class="num"><b>5.53</b></td><td class="num"><b>6.24</b></td><td class="num"></td></tr>
-    </table>
-    <ul class="bullets">
-      <li>Two survey waves of 1,500 replies each, drawn from the same 9,000. Nothing changed between them.</li>
-      <li>The five lowest in wave 1 rose by 0.70 points. Over 1,000 pairs of waves they rise by 0.37 on average, in 92% of pairs.</li>
-      <li>D01 is large and truly low, and stays put. The small ones were low partly by luck, and luck does not repeat.</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>Computed by labs/_tools/weights_and_extremes.py on the survey (seed offsets 221 and 222). This is regression to the mean: units chosen because they are extreme are partly extreme by chance, so a second measurement pulls them back towards the rest. Read the table row by row: which district moved, and which did not? Stretch 2 of lab 3.4 shows the same with repair audits.</p></aside>
-</section>
-
-<section class="slide" id="extremes-need-a-control" data-lo="LO4" data-label="The comparison">
-  <div class="kicker">Designing the comparison</div>
-  <h2>Among equally extreme districts, treat half by lot and compare the changes</h2>
-  <div class="cols cols-2">
-    <div class="card c-coral"><h4>Before and after on the treated five</h4><p class="mb0">A call-back programme with a true effect of +0.30 points reads as <b>+0.53</b>: the rise of the mean is credited to the programme.</p></div>
-    <div class="card c-teal"><h4>The ten lowest, five treated by lot</h4><p class="mb0">Change in the treated five minus change in the other five: <b>+0.29</b> on average. Both halves regress alike, so the rise cancels.</p></div>
-  </div>
-  <div class="callout tip mt"><b>If a lot is impossible,</b> measure the baseline again before starting, on a fresh sample, and judge the change from that second baseline.</div>
-  <aside class="notes"><p>Same script, 1,000 pairs of waves with the effect planted at +0.30. The randomised estimate is noisy in one study (sd 0.35 with five districts per arm) but centred on the truth; the before-and-after estimate is centred on the wrong number however many studies are run.</p></aside>
-</section>
-
 <section class="slide" id="which-correction" data-lo="LO4" data-label="Which one">
   <div class="kicker">Choosing</div>
   <h2>The cost of a false flag decides the correction</h2>
@@ -654,7 +545,7 @@ reject = multipletests(p, alpha=0.05, method="holm")[0]      # or method="fdr_bh
       <div class="opt" data-ok>Holm at 5%</div>
       <div class="opt" data-why="Chooses the tests after seeing the data, which is the forking-paths problem in its plainest form">Test only the stations that look abnormal on the chart</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A false flag here is costly for a whole district, so the chance of even one per month should stay small: family-wise control.</div>
+    <div class="callout tip why"><b>Why.</b> A false flag is costly for a whole district: keep the chance of even one small.</div>
   </div>
   <aside class="notes"><p>Answer: C. If someone argues for B on the grounds that missing a failing pump is also costly, that is the right argument to have: the choice is a judgement about two costs and belongs in the plan, with its reason.</p></aside>
 </section>
@@ -667,20 +558,19 @@ reject = multipletests(p, alpha=0.05, method="holm")[0]      # or method="fdr_bh
   <div class="kicker">Day 3 in three lines</div>
   <h2>What to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>A test is a shuffling rule</h4><p class="small mb0">The p-value is the share of null worlds at least as extreme as yours. It starts with "if".</p></div>
-    <div class="card c-cyan"><h4>Size against a threshold</h4><p class="small mb0">Report the effect with its interval and place it against zero and against what matters.</p></div>
-    <div class="card c-coral"><h4>Count your tests</h4><p class="small mb0">Thirty tests give one false flag per audit. Plan the comparisons, then correct for their number.</p></div>
+    <div class="card c-teal"><h4>A test is a shuffling rule</h4><p class="small mb0">The p-value is the share of null worlds at least as extreme as yours.</p></div>
+    <div class="card c-cyan"><h4>Size against a threshold</h4><p class="small mb0">Place the effect's interval against zero and against what matters.</p></div>
+    <div class="card c-coral"><h4>Count your tests</h4><p class="small mb0">Plan the comparisons, then correct for their number.</p></div>
   </div>
   <aside class="notes"><p>Return to the sentences from participants' own reports on the whiteboard and mark them together.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
-  <h1>Day 4: Regression and reporting</h1>
-  <p class="lead">How consumption moves with household size, what a slope means, and the paragraph a manager can act on.</p>
+  <h1>Day 4: Fair comparisons</h1>
+  <p class="lead">Paired readings, changes in groups of unequal size, a slope with a confounder, a survey with non-response, and the paragraph a manager can act on.</p>
   <ul class="bullets">
     <li>Tomorrow's last lab ends with your choice of capstone question. Read the three questions in <code>labs/capstone/README.md</code> tonight.</li>
-    <li>The supervised exit check follows the teaching days: items like today's marked sheet, without an assistant.</li>
-  </ul>
+      </ul>
   <aside class="notes"><p>The exit check is scheduled by the Academy; its items are not in the course repository. The practice page has questions of the same style for every outcome.</p></aside>
 </section>

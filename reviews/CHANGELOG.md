@@ -1,5 +1,19 @@
 # Changes
 
+## 2027.3.0 (2026-12-15)
+
+Catalog alignment: Day 4 teaches comparisons that the rest of the track does not, and regression is cut to one session.
+
+- Changed: Day 4 is now "Fair comparisons". Session 1 "Paired designs and the paired t-test" (new lab 4.1, two meters on one pipe: Welch against paired t-test and a sign-flip test, checked against the population). Session 2 "Relative change and small groups" (new lab 4.2: absolute and relative change, the expected value of a pressure-management programme, a funnel whose limits narrow with the square root of the size). Session 4 "Non-response and self-selection" (new lab 4.4: a stratified satisfaction survey weighted for non-response, a call-back, an opt-in link, then the brief's paragraph and the capstone choice).
+- Changed: session 3 "Residuals and confounding" is the one regression session. It starts from the least-squares line of FN-103 and adds the slope in units with a robust interval (lab 4.3 gains step 1).
+- Removed: Day 4 sessions "A line through 2,000 households" and "An interval for the slope" with labs `D4_1_fit_line` and `D4_2_slope_interval`; lab `D4_4_brief_paragraph`. The pairs bootstrap, the intercept and the coverage count of a slope go with them.
+- Removed: regression to the mean, `worst-five-recover`, `extremes-need-a-control` and stretch 2 of lab 3.4, now taught in DS-205; `small-districts-funnel` (day 3), whose idea moves to day 4, session 2. Part 2 of `labs/_tools/weights_and_extremes.py` is removed.
+- Changed: LO5 now covers paired readings, absolute and relative change with expected value, a confounded slope and a survey weighted for non-response. The capstone criterion "Regression and limits" becomes "Comparison and limits" (same weight).
+- Added: `zulal.py` builds the meter trial, last year's repairs, satisfaction scores, the follow-up survey and the opt-in ratings; `labs/_tools/day4_figures.py` computes the numbers and the funnel figure on the new slides.
+- Added: 20 exam-style practice questions, one or more per session, with two "choose two" items. Removed `q-line-02`, `q-slope-se-01`, `q-slope-se-03`, `q-brief-02` and `q-extremes-01` with their slides; retargeted seven questions to the new slides.
+- Tightened: every teaching day is now at most 2,600 words on screen; checkpoints, cards and bullets were shortened on days 1 to 3.
+- Fixed: notebooks of labs 2.2 and 2.4 regenerated from their sources, which had changed since the notebooks were written.
+
 ## 2027.2.0 (2026-11-24)
 
 - Added: oversampling a rare group and restoring the population mean with design weights, `oversample-rare-group` and `design-weights` (day 2, session 3); stretch 2 of lab 2.3 oversamples the six smallest districts of the survey and weights them back.

@@ -30,8 +30,7 @@
   <h2>A real analyst has one sample and no population to resample</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Yesterday's sampling distributions came from drawing 1,000 samples from the population.</li>
-      <li>In real work you can afford one sample. The other 999 do not exist.</li>
+            <li>In real work you can afford one sample. The other 999 do not exist.</li>
       <li>For a mean, a formula fills the gap: s / √n. For a median, a ratio or a slope there is often none.</li>
     </ul>
     <div class="card c-teal"><h4>The contracts lead's question</h4><p class="small mb0">"What is the typical repair time, with an honest range around it?" You hold 150 tickets. Median 6.15 hours. How far could that be from the truth?</p></div>
@@ -174,7 +173,7 @@ np.median(one)        # 6.40 hours</code></pre>
       <div class="opt" data-why="Goes back to the population, which a real analyst does not have">Draw 80 new scores from all customers and take their median</div>
       <div class="opt" data-ok>Draw 80 scores from the 80 with replacement and take their median</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Same size as the sample, from the sample, with replacement: that imitates drawing a new sample of 80 from the population.</div>
+    <div class="callout tip why"><b>Why.</b> Same size, from the sample, with replacement: it imitates drawing a new sample of 80.</div>
   </div>
   <aside class="notes"><p>Answer: D. Option A is the instructive one: ask what the 2,000 medians would look like. All equal. Shuffling without replacement returns on Day 3, where it is the right tool for a different job.</p></aside>
 </section>
@@ -193,7 +192,7 @@ np.median(one)        # 6.40 hours</code></pre>
     <div class="card c-teal"><h4>The promise</h4><p class="small mb0">"Use this method on many studies and about 95 in 100 of the intervals it produces will contain the true value." That share is the <b>coverage</b>.</p></div>
     <div class="card c-coral"><h4>Not the promise</h4><p class="small mb0">"There is a 95% chance that the truth is between 5.0 and 7.5." The truth is a fixed number. This one interval contains it or it does not.</p></div>
   </div>
-  <div class="callout tip mt"><b>At Zulal the promise can be checked.</b> Draw 500 studies, build 500 intervals, count how many contain the truth.</div>
+  <div class="callout tip mt"><b>At Zulal the promise can be checked:</b> 500 studies, 500 intervals, a count.</div>
   <aside class="notes"><p>The distinction sounds pedantic until the next slides, where the same method delivers 93%, 81% or 62% depending on the data. A promise about a method can be broken; this session counts when.</p></aside>
 </section>
 
@@ -204,7 +203,7 @@ np.median(one)        # 6.40 hours</code></pre>
     <div class="card c-cyan"><h4>The t interval</h4><p class="small">mean ± t × s / √n, with t about 2.02 for 40 tickets. Symmetric by construction.</p><p class="small mb0">One study of 40: <b>5.83 to 10.76</b> hours.</p></div>
     <div class="card c-teal"><h4>The bootstrap interval</h4><p class="small">Percentiles of 1,000 resampled means. Follows the skew of the sample.</p><p class="small mb0">The same study: <b>6.16 to 10.91</b> hours.</p></div>
   </div>
-  <p class="small mt">Mean of the 40 tickets: 8.29 hours. True mean of tickets closed on time: 8.86 hours. Both intervals contain it, in this study.</p>
+  <p class="small mt">Mean of the 40 tickets: 8.29 hours; true mean of tickets closed on time: 8.86. Both intervals contain it.</p>
   <aside class="notes"><p>Solution run of lab 2.2. "In this study" is the phrase to lean on. One hit proves nothing about a method. The t interval is the classical one from any textbook; t rather than 2 allows for the fact that s is itself estimated.</p></aside>
 </section>
 
@@ -276,7 +275,7 @@ coverage = hits / 500</code></pre>
       <div class="opt" data-why="Puts the probability on the fixed true value: this one interval contains it or does not">The true median has a 95% chance of lying between 5.0 and 7.5 hours</div>
       <div class="opt" data-why="Treats sample medians as if they would fall inside this one interval: other samples have other intervals">In 95% of future samples the median will be between 5.0 and 7.5 hours</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Coverage belongs to the method over repeated studies. And as lab 2.2 shows, even that figure has to be earned by the data.</div>
+    <div class="callout tip why"><b>Why.</b> Coverage belongs to the method over repeated studies.</div>
   </div>
   <aside class="notes"><p>Answer: A. C is what almost everyone says in conversation, and in a brief for a manager the looser wording does little harm. B is the harmful one: it is sentence 5 of tomorrow's marked sheet.</p></aside>
 </section>
@@ -422,8 +421,8 @@ boot = dm.to_numpy()[idx].mean(axis=1)</code></pre>
   </table>
   <p class="small">N: households on file. n: households drawn. N / n: the design weight. Mean: sample mean consumption, litres a day.</p>
   <ul class="bullets">
-    <li>Planners need a figure for the largest households, which are 2.3% of the region: a plain random 400 would hold about 9 of them.</li>
-    <li>So the design draws 150 of them on purpose. Good design for the group; a trap for the regional mean.</li>
+    <li>The largest households are 2.3% of the region: a plain random 400 would hold about 9.</li>
+    <li>So the design draws 150 on purpose: good for the group, a trap for the regional mean.</li>
   </ul>
   <aside class="notes"><p>Computed by labs/_tools/weights_and_extremes.py on the 80,000 households (seed offset 211). Ask the room: what is the regional mean consumption from these 400 rows? Let them say "the mean of the 400" before the next slide. The design weight is the number of households on file that each drawn household stands for.</p></aside>
 </section>
@@ -439,7 +438,7 @@ boot = dm.to_numpy()[idx].mean(axis=1)</code></pre>
     </div>
     <div class="card c-navy"><h4>The weighted mean</h4><p class="small mb0">(12.1 × 150 × 970.5 + 312.8 × 250 × 460.7) ÷ (12.1 × 150 + 312.8 × 250): each group counts as many households as it has on file.</p><p class="small mb0">Over 1,000 such samples the plain mean averages 653.6 and the weighted 470.1.</p></div>
   </div>
-  <div class="callout warn mt"><b>Not more data, a different question.</b> The plain mean answers "the average of the rows I happened to draw"; the weighted mean answers the regional question. Weights go with every row into every resample.</div>
+  <div class="callout warn mt"><b>Not more data, a different question.</b> The plain mean averages the rows drawn; the weighted mean answers the regional question. Weights go with every row into every resample.</div>
   <aside class="notes"><p>Same script, 1,000 samples (seed offset 212). The bias of the plain mean, 183 litres, does not shrink with more data: it is built into the design. Stretch 2 of lab 2.3 does the same with the survey and the six smallest districts. A bootstrap of such a sample resamples within each group and carries the weights.</p></aside>
 </section>
 
@@ -570,7 +569,7 @@ ratio_boot = mb / ma      # ratio</code></pre>
       <div class="opt" data-why="Reads the estimate as exact and drops the interval that says how uncertain it is">North is slower by exactly 30%</div>
       <div class="opt" data-why="Turns a ratio into a difference in hours without knowing either median">North takes between 1.08 and 1.57 hours longer than South</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The interval lies wholly above 1, the value of no gap for a ratio, and its ends give the range in percent.</div>
+    <div class="callout tip why"><b>Why.</b> The interval lies wholly above 1, the ratio's value of no gap.</div>
   </div>
   <aside class="notes"><p>Answer: B. Option D is frequent in reports: a ratio read as an amount. Ask what unit a ratio has.</p></aside>
 </section>

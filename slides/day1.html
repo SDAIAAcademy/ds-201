@@ -15,7 +15,7 @@
     <div class="stat"><div class="big">9,000</div><div class="lbl">survey responses, scored 1 to 10</div></div>
     <div class="stat"><div class="big">30</div><div class="lbl">districts, from 700 to 10,079 households</div></div>
   </div>
-  <p class="small mt">You work as a <b>junior analyst</b>. The <b>head of customer operations</b> asks the questions. The maintenance contracts lead owns the two repair contracts, the district performance analyst writes the district report, and the data protection officer guards the data. The utility, its people and every record are fictional and generated with a fixed seed.</p>
+  <p class="small mt">You work as a <b>junior analyst</b>. The <b>head of customer operations</b> asks the questions. The maintenance contracts lead owns the repair contracts; the district performance analyst writes the district report. Everything is fictional and generated with a fixed seed.</p>
   <aside class="notes"><p>Say it once and clearly: no real utility, no real households. The reason for a synthetic population is the method of the course, on the next slide: a real analyst sees one sample and never the truth; here the truth is on file, so every interval and every test can be marked right or wrong.</p></aside>
 </section>
 
@@ -42,7 +42,7 @@
   <div class="kicker">Before the first lab</div>
   <h2>One check proves the setup; two rules govern the data</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Setup check</h4><p class="small">Open <code>00_setup_check.ipynb</code> in Colab or locally and run all cells. It imports the libraries, reads the four population files and prints their row counts.</p><pre class="code s"><code class="language-text">uv sync
+    <div class="card c-teal"><h4>Setup check</h4><p class="small">Open <code>00_setup_check.ipynb</code> in Colab or locally and run all cells.</p><pre class="code s"><code class="language-text">uv sync
 uv run jupyter lab</code></pre></div>
     <div class="card c-coral"><h4>Treated as personal data</h4><p class="small mb0">The survey is synthetic, and the course still handles it as personal data under the Personal Data Protection Law:</p><ul class="bullets tight small"><li>households appear only as pseudonymised keys</li><li>results are reported by district or contractor, never by household</li><li>every conclusion names the population it applies to</li></ul></div>
   </div>
@@ -148,8 +148,8 @@ uv run jupyter lab</code></pre></div>
   <h2>Three distributions carry three different spreads</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>The population</h4><p class="small mb0">80,000 households, from 30 to 1,536 litres a day. Standard deviation 206 litres. Skewed to the right.</p></div>
-    <div class="card c-cyan"><h4>One sample</h4><p class="small mb0">50 households. Looks like a rough copy of the population. Its standard deviation is near 206 too.</p></div>
-    <div class="card c-coral"><h4>The sampling distribution</h4><p class="small mb0">Means of many samples. Standard deviation 29.6 litres. Bell-shaped. You never see it in real work.</p></div>
+    <div class="card c-cyan"><h4>One sample</h4><p class="small mb0">50 households, a rough copy of the population. Standard deviation near 206 too.</p></div>
+    <div class="card c-coral"><h4>The sampling distribution</h4><p class="small mb0">Means of many samples. Standard deviation 29.6 litres. Never seen in real work.</p></div>
   </div>
   <div class="callout warn mt"><b>What goes wrong.</b> A report quotes the narrow third spread as if it described households, or the wide first one as if it described the estimate.</div>
   <aside class="notes"><p>Draw the three on the whiteboard one under another on the same axis. The third exists only because we can resample the population here. Tomorrow's bootstrap is a way to get an imitation of the third from the second alone.</p></aside>
@@ -201,7 +201,7 @@ means = np.array([sample_mean(x, 50, gen)
       <div class="opt" data-ok>Means of samples of 50 scatter by about 30 litres around the truth</div>
       <div class="opt" data-why="Treats variation between samples as a fault: every correctly drawn sample of 50 misses by a different amount">Some of the monthly samples were drawn incorrectly</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Twelve sample means are twelve draws from the sampling distribution, whose spread for n = 50 is about 30 litres. A range of 430 to 515 needs no other explanation.</div>
+    <div class="callout tip why"><b>Why.</b> Twelve means are twelve draws from the sampling distribution, whose spread for n = 50 is about 30 litres.</div>
   </div>
   <aside class="notes"><p>Answer: C. If the room splits between B and C, say that B could also be true, and that the data cannot tell the two apart until the size of sampling variation is known. That is the argument for a standard error.</p></aside>
 </section>
@@ -219,10 +219,9 @@ means = np.array([sample_mean(x, 50, gen)
   <div class="cols cols-2">
     <ul class="bullets">
       <li>It is the spread of the sampling distribution: 29.6 litres for the mean of 50 households.</li>
-      <li>It says how far an estimate typically lands from the truth.</li>
-      <li>Every statistic has one: a mean, a median, a difference, a slope.</li>
+            <li>Every statistic has one: a mean, a median, a difference, a slope.</li>
     </ul>
-    <div class="card c-teal"><h4>You met a cousin in FN-103</h4><p class="small mb0">The Monte Carlo error of a simulated average was a spread divided by √N. The standard error of a sample mean is the same idea, with households in place of simulated months.</p></div>
+    <div class="card c-teal"><h4>You met a cousin in FN-103</h4><p class="small mb0">The Monte Carlo error of a simulated average was a spread divided by √N: the same idea.</p></div>
   </div>
   <aside class="notes"><p>One slide of recap, not a re-teach: FN-103 Day 4 covered the square-root law and the central limit theorem for simulation runs. What is new here is that the "runs" are households drawn from a real population, and that in practice there is one sample only.</p></aside>
 </section>
@@ -270,7 +269,7 @@ means = np.array([sample_mean(x, 50, gen)
     <div class="card c-teal"><h4>Standard deviation: 200 litres</h4><p class="small mb0">"Households differ a lot: a typical household is about 200 litres away from the sample mean of 490."</p><p class="small mb0"><b>Does not shrink</b> when you read more meters.</p></div>
     <div class="card c-coral"><h4>Standard error: 20 litres</h4><p class="small mb0">"Our estimate of the average, 490 litres, is typically within about 20 litres of the true average."</p><p class="small mb0"><b>Shrinks</b> with √n.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> "490 ± 20" printed without a word on which of the two the 20 is. Always name it.</div>
+  <div class="callout warn mt"><b>What goes wrong.</b> "490 ± 20" without saying which of the two the 20 is.</div>
   <aside class="notes"><p>Both sentences come from the sample of 100 in lab 1.2, step 5. Ask which sentence answers "how much water must the network deliver to one street?" (the first) and which answers "is this year's average different from last year's?" (the second).</p></aside>
 </section>
 
@@ -300,9 +299,9 @@ means = np.array([sample_mean(x, 50, gen)
     <ul class="bullets">
       <li>In lab 1.1, 94% of sample means lay within 57 litres of the truth: about 2 standard errors.</li>
       <li>Turn it around: the truth lies within 2 standard errors of most sample means.</li>
-      <li>For the sample of 100: 490 ± 2 × 20, from 450 to 530 litres. The truth, 470.4, is inside.</li>
+      <li>For the sample of 100: 490 ± 2 × 20, from 450 to 530 litres; the truth, 470.4, is inside.</li>
     </ul>
-    <div class="card c-purple"><h4>Not every statistic has a formula</h4><p class="small mb0">The median's standard error at n = 100 is 25.5 litres by simulation (lab 1.2, stretch). No σ/√n gives it. Day 2 gets it from one sample by resampling.</p></div>
+    <div class="card c-purple"><h4>Not every statistic has a formula</h4><p class="small mb0">The median's standard error at n = 100 is 25.5 litres by simulation. Day 2 gets it from one sample by resampling.</p></div>
   </div>
   <aside class="notes"><p>Do not call it a confidence interval yet and do not define 95%: Day 2, session 2 does that and tests the claim. The point here is the direction of the argument, from "samples land near the truth" to "the truth is near my sample".</p></aside>
 </section>
@@ -318,7 +317,7 @@ means = np.array([sample_mean(x, 50, gen)
       <div class="opt" data-why="Applies the standard error to single households: most households are far more than 20 litres from 468">Nearly all households use between 448 and 488 litres</div>
       <div class="opt" data-why="Assumes a large sample removes uncertainty: 400 households give an error of about 10 litres, not zero">With 400 households the 468 is exact</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Her question is about the estimate, so the standard error answers it: 468 give or take about 2 × 10 litres.</div>
+    <div class="callout tip why"><b>Why.</b> The question is about the estimate: 468 give or take about 2 × 10 litres.</div>
   </div>
   <aside class="notes"><p>Answer: A. Option C is the one to dwell on: it is the same confusion as B, seen from the other side, and it reappears on Day 3 as sentence 5 of the marked sheet.</p></aside>
 </section>
@@ -396,10 +395,10 @@ means = np.array([sample_mean(x, 50, gen)
   <div class="kicker">Two meanings of "the middle"</div>
   <h2>The mean is a balance point; the median is the middle ticket</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Mean</h4><p class="small mb0">Add all hours, divide by the count. Every hour of every ticket counts, so one long ticket moves it. Mean × count = total hours.</p></div>
-    <div class="card c-teal"><h4>Median</h4><p class="small mb0">Sort the tickets, take the middle one. Only the order counts, so a ticket of 50 hours and one of 2,000 hours pull equally.</p></div>
+    <div class="card c-coral"><h4>Mean</h4><p class="small mb0">Every hour of every ticket counts, so one long ticket moves it. Mean × count = total hours.</p></div>
+    <div class="card c-teal"><h4>Median</h4><p class="small mb0">The middle ticket. Only the order counts: a ticket of 50 hours and one of 2,000 pull equally.</p></div>
   </div>
-  <p class="small mt">Sample of 200 regular repairs (lab 1.3): mean 8.11 hours, median 6.40 hours, 63% of repairs shorter than the mean, longest 48.4 hours.</p>
+  <p class="small mt">Sample of 200 regular repairs (lab 1.3): mean 8.11 hours, median 6.40 hours, 63% of repairs shorter than the mean.</p>
   <aside class="notes"><p>The line "mean times count equals total" matters later in the session: it is the reason the mean cannot simply be abandoned.</p></aside>
 </section>
 
@@ -472,7 +471,7 @@ means = np.array([sample_mean(x, 50, gen)
       <div class="opt" data-why="Hides the choice from the reader: an average of two summaries answers neither question">The midpoint of mean and median, 10.9 hours</div>
       <div class="opt" data-ok>The median, 6.5 hours, and the long ticket named separately</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> "Typical" is a question about the middle ticket. The long ticket is a fact about the ticketing process and is reported as one.</div>
+    <div class="callout tip why"><b>Why.</b> "Typical" asks for the middle ticket; the long ticket is a fact about the ticketing process.</div>
   </div>
   <aside class="notes"><p>Answer: D. If someone defends B, agree that the number would be close to right, and ask what the reader loses: the ability to check, and the news that tickets are being left open.</p></aside>
 </section>
@@ -509,11 +508,11 @@ means = np.array([sample_mean(x, 50, gen)
   <div class="kicker">Lab 1.4, steps 2 and 3</div>
   <h2>A histogram is a set of choices: state them</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Bin width</h4><p class="small mb0">2 hours here. Too wide hides the peak; too narrow draws noise. Write the width on the axis.</p></div>
+    <div class="card c-teal"><h4>Bin width</h4><p class="small mb0">2 hours here. Too wide hides the peak; too narrow draws noise.</p></div>
     <div class="card c-cyan"><h4>Where the axis ends</h4><p class="small mb0">The plot stops at 40 hours. The title says "4 longer than 40 hours not shown".</p></div>
-    <div class="card c-coral"><h4>Plain or log axis</h4><p class="small mb0">On a log axis all 300 fit. Skewness falls from 16.5 to 0.8, and the late ticket stands apart as its own group.</p></div>
+    <div class="card c-coral"><h4>Plain or log axis</h4><p class="small mb0">On a log axis all 300 fit, and the late ticket stands apart.</p></div>
   </div>
-  <div class="callout tip mt"><b>Rule.</b> A reader should be able to redraw your picture from its caption: count, bin width, axis, what is left out.</div>
+  <div class="callout tip mt"><b>Rule.</b> The caption lets a reader redraw the picture: count, bin width, axis, what is left out.</div>
   <aside class="notes"><p>Demonstrate in the notebook: change the bin width from 2 to 10 hours and to 0.25 hours and let the room say which picture they would trust. The log histogram is the more truthful picture of a duration and the harder one for a manager to read; show both.</p></aside>
 </section>
 
@@ -528,7 +527,7 @@ means = np.array([sample_mean(x, 50, gen)
     </table>
     <ul class="bullets">
       <li>B's median is 2.3 hours higher in this sample.</li>
-      <li>A description shows the gap. It does not say whether the gap is more than the luck of 300 tickets.</li>
+      <li>A description shows the gap, not whether it beats the luck of 300 tickets.</li>
       <li>That judgement needs an interval (Day 2) and a test (Day 3).</li>
     </ul>
   </div>
@@ -546,7 +545,7 @@ means = np.array([sample_mean(x, 50, gen)
     </ul>
     <div class="card c-coral"><h4>Two reasons, one rule</h4><p class="small mb0"><b>Statistics:</b> a median of 8 tickets jumps with every new ticket.</p><p class="small mb0"><b>Protection:</b> in a small district a number can point at single households.</p></div>
   </div>
-  <aside class="notes"><p>The threshold of 20 is the course's working rule for the labs, not a quotation from a regulation. The statistical half of the argument returns in lab 3.4: the smallest districts give the most extreme estimates by chance.</p></aside>
+  <aside class="notes"><p>The threshold of 20 is the course's working rule for the labs, not a quotation from a regulation. The statistical half of the argument returns in lab 3.4 and in lab 4.2: the smallest districts give the most extreme estimates by chance.</p></aside>
 </section>
 
 <section class="slide" id="honest-description" data-lo="LO1 LO6" data-label="An honest description">
@@ -569,7 +568,7 @@ means = np.array([sample_mean(x, 50, gen)
     <div class="card c-teal"><h4>Description, today</h4><p class="small mb0">"In these 300 repairs the median was 6.2 hours." True by arithmetic. No uncertainty needed.</p></div>
     <div class="card c-coral"><h4>Inference, from tomorrow</h4><p class="small mb0">"The median of all 12,000 repairs is between two stated values." A claim that can be wrong, and whose error rate can be measured.</p></div>
   </div>
-  <p class="small mt">The true median is 6.5 hours. The sample said 6.2. Tomorrow's interval has to be wide enough to admit 6.5, and you will count how often it is.</p>
+  <p class="small mt">The true median is 6.5 hours; the sample said 6.2. Tomorrow you count how often an interval admits the truth.</p>
   <aside class="notes"><p>Close the content of Day 1 here. The move from the left card to the right card is the whole subject of the next three days.</p></aside>
 </section>
 
@@ -584,7 +583,7 @@ means = np.array([sample_mean(x, 50, gen)
       <div class="opt" data-why="Gives a number with no count, no spread and no population: the reader cannot judge how much it rests on">Repairs typically take about six hours</div>
       <div class="opt" data-why="States a sample result as a fact about every repair: a description of 300 tickets says nothing certain about all 12,000">All of Zulal's repairs have a median of exactly 6.2 hours</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Count, middle, spread and the exclusion are all there, and nothing is claimed beyond the 300.</div>
+    <div class="callout tip why"><b>Why.</b> Count, middle, spread and the exclusion are there, and nothing beyond the 300 is claimed.</div>
   </div>
   <aside class="notes"><p>Answer: B. Option C is the tempting one because it is short and roughly true. Ask what a reader would do with it if next month's number were seven hours.</p></aside>
 </section>

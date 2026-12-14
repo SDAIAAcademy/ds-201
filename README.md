@@ -7,7 +7,7 @@ Data Science Track · SDAIA Academy · DS-201 · Level 200
 
 Answer a manager's question with an estimate, an interval, a test and an effect size, each computed by simulation and checked against a known truth
 
-Participants learn inference by computing it. On synthetic data from a fictional water utility whose true population is known, they draw repeated samples, build bootstrap intervals, run permutation tests beside classical ones, and report effect sizes with intervals instead of bare p-values. They see how testing 30 districts at once produces false findings and correct for it, then fit and read a first linear regression.
+Participants learn inference by computing it. On synthetic data from a fictional water utility whose true population is known, they draw repeated samples, build bootstrap intervals, run permutation tests beside classical ones, and report effect sizes with intervals instead of bare p-values. They see how testing 30 districts at once produces false findings and correct for it. On the last day they analyse paired measurements, state changes in absolute and relative terms with their expected value, read a confounder in a regression, and correct a survey for non-response by weighting.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -33,7 +33,7 @@ Participants learn inference by computing it. On synthetic data from a fictional
 | Day 1 | Variation | A sample is one draw of many; Standard error by simulation and by formula; Skew, outliers and the median; Describing a sample honestly | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Intervals | The bootstrap idea; Coverage is a testable claim; Resample the right unit; Intervals for differences and ratios | [`slides/day2.html`](slides/day2.html) |
 | Day 3 | Tests | A test is a shuffling rule; p-values and their misreadings; Effect size and practical significance; Thirty districts, many false alarms | [`slides/day3.html`](slides/day3.html) |
-| Day 4 | Regression and reporting | Least squares as a summary; Slopes with intervals; Residuals and confounding; Writing an inference brief | [`slides/day4.html`](slides/day4.html) |
+| Day 4 | Fair comparisons | Paired designs and the paired t-test; Relative change and small groups; Residuals and confounding; Non-response and self-selection | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone: the inference brief and its defence |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
@@ -49,7 +49,10 @@ Participants learn inference by computing it. On synthetic data from a fictional
 | A satisfaction gap between the contractors that is real and just under the contract's threshold | Labs 3.1 and 3.3 |
 | Eight report sentences, five of them misreadings | Lab 3.2 |
 | Five of 30 districts with a true difference in repair time, 25 without | Lab 3.4 |
-| Consumption that rises with household size and temperature, with larger households in hotter districts and a spread that grows with size | Labs 4.1 to 4.3 |
+| Two meters on one pipe that differ by a few litres while households differ by hundreds | Lab 4.1 |
+| Thirty districts with the same repair rate in both years, so every ranking of their changes is chance | Lab 4.2 |
+| Consumption that rises with household size and temperature, with larger households in hotter districts and a spread that grows with size | Lab 4.3 |
+| A satisfaction survey in which late repairs were oversampled and unhappy households answered more often | Lab 4.4 |
 
 <!-- academy:labs -->
 ## Labs
@@ -70,10 +73,10 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 3.2 | Day 3 · Session 2 | Mark eight report sentences | [`D3_2_report_sentences.ipynb`](labs/D3_2_report_sentences.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_2_report_sentences.ipynb) |
 | 3.3 | Day 3 · Session 3 | The effect against the threshold | [`D3_3_effect_threshold.ipynb`](labs/D3_3_effect_threshold.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_3_effect_threshold.ipynb) |
 | 3.4 | Day 3 · Session 4 | Thirty districts at once | [`D3_4_thirty_districts.ipynb`](labs/D3_4_thirty_districts.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_4_thirty_districts.ipynb) |
-| 4.1 | Day 4 · Session 1 | Consumption on household size | [`D4_1_fit_line.ipynb`](labs/D4_1_fit_line.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_1_fit_line.ipynb) |
-| 4.2 | Day 4 · Session 2 | An interval for the slope | [`D4_2_slope_interval.ipynb`](labs/D4_2_slope_interval.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_2_slope_interval.ipynb) |
+| 4.1 | Day 4 · Session 1 | Two meters on one pipe | [`D4_1_paired_meters.ipynb`](labs/D4_1_paired_meters.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_1_paired_meters.ipynb) |
+| 4.2 | Day 4 · Session 2 | Up 18%, in a district of 700 | [`D4_2_rates_and_extremes.ipynb`](labs/D4_2_rates_and_extremes.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_2_rates_and_extremes.ipynb) |
 | 4.3 | Day 4 · Session 3 | Add temperature | [`D4_3_residuals_confounding.ipynb`](labs/D4_3_residuals_confounding.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_3_residuals_confounding.ipynb) |
-| 4.4 | Day 4 · Session 4 | One paragraph of a brief | [`D4_4_brief_paragraph.ipynb`](labs/D4_4_brief_paragraph.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_4_brief_paragraph.ipynb) |
+| 4.4 | Day 4 · Session 4 | Who answered the survey? | [`D4_4_nonresponse_brief.ipynb`](labs/D4_4_nonresponse_brief.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_4_nonresponse_brief.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
@@ -89,7 +92,7 @@ The three synthetic questions are a meter-replacement programme rolled out by di
 | Question and estimand | 15 |
 | Intervals and coverage | 25 |
 | Tests and effect sizes | 25 |
-| Regression and limits | 20 |
+| Comparison and limits | 20 |
 | Reproducibility | 15 |
 
 ## How the course is organised
