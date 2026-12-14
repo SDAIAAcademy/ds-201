@@ -58,22 +58,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | One sample, then a thousand | [`D1_1_sampling_means.ipynb`](labs/D1_1_sampling_means.ipynb) |
-| 1.2 | Day 1 · Session 2 | Standard error twice | [`D1_2_standard_error.ipynb`](labs/D1_2_standard_error.ipynb) |
-| 1.3 | Day 1 · Session 3 | One ticket left open | [`D1_3_extreme_repair.ipynb`](labs/D1_3_extreme_repair.ipynb) |
-| 1.4 | Day 1 · Session 4 | Five numbers and a histogram | [`D1_4_five_numbers.ipynb`](labs/D1_4_five_numbers.ipynb) |
-| 2.1 | Day 2 · Session 1 | Bootstrap a median | [`D2_1_bootstrap_median.ipynb`](labs/D2_1_bootstrap_median.ipynb) |
-| 2.2 | Day 2 · Session 2 | Count the coverage | [`D2_2_coverage.ipynb`](labs/D2_2_coverage.ipynb) |
-| 2.3 | Day 2 · Session 3 | Household or district | [`D2_3_resampling_unit.ipynb`](labs/D2_3_resampling_unit.ipynb) |
-| 2.4 | Day 2 · Session 4 | Difference and ratio of medians | [`D2_4_difference_ratio.ipynb`](labs/D2_4_difference_ratio.ipynb) |
-| 3.1 | Day 3 · Session 1 | Shuffle the contractor labels | [`D3_1_permutation_test.ipynb`](labs/D3_1_permutation_test.ipynb) |
-| 3.2 | Day 3 · Session 2 | Mark eight report sentences | [`D3_2_report_sentences.ipynb`](labs/D3_2_report_sentences.ipynb) |
-| 3.3 | Day 3 · Session 3 | The effect against the threshold | [`D3_3_effect_threshold.ipynb`](labs/D3_3_effect_threshold.ipynb) |
-| 3.4 | Day 3 · Session 4 | Thirty districts at once | [`D3_4_thirty_districts.ipynb`](labs/D3_4_thirty_districts.ipynb) |
-| 4.1 | Day 4 · Session 1 | Consumption on household size | [`D4_1_fit_line.ipynb`](labs/D4_1_fit_line.ipynb) |
-| 4.2 | Day 4 · Session 2 | An interval for the slope | [`D4_2_slope_interval.ipynb`](labs/D4_2_slope_interval.ipynb) |
-| 4.3 | Day 4 · Session 3 | Add temperature | [`D4_3_residuals_confounding.ipynb`](labs/D4_3_residuals_confounding.ipynb) |
-| 4.4 | Day 4 · Session 4 | One paragraph of a brief | [`D4_4_brief_paragraph.ipynb`](labs/D4_4_brief_paragraph.ipynb) |
+| 1.1 | Day 1 · Session 1 | One sample, then a thousand | [`D1_1_sampling_means.ipynb`](labs/D1_1_sampling_means.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D1_1_sampling_means.ipynb) |
+| 1.2 | Day 1 · Session 2 | Standard error twice | [`D1_2_standard_error.ipynb`](labs/D1_2_standard_error.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D1_2_standard_error.ipynb) |
+| 1.3 | Day 1 · Session 3 | One ticket left open | [`D1_3_extreme_repair.ipynb`](labs/D1_3_extreme_repair.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D1_3_extreme_repair.ipynb) |
+| 1.4 | Day 1 · Session 4 | Five numbers and a histogram | [`D1_4_five_numbers.ipynb`](labs/D1_4_five_numbers.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D1_4_five_numbers.ipynb) |
+| 2.1 | Day 2 · Session 1 | Bootstrap a median | [`D2_1_bootstrap_median.ipynb`](labs/D2_1_bootstrap_median.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D2_1_bootstrap_median.ipynb) |
+| 2.2 | Day 2 · Session 2 | Count the coverage | [`D2_2_coverage.ipynb`](labs/D2_2_coverage.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D2_2_coverage.ipynb) |
+| 2.3 | Day 2 · Session 3 | Household or district | [`D2_3_resampling_unit.ipynb`](labs/D2_3_resampling_unit.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D2_3_resampling_unit.ipynb) |
+| 2.4 | Day 2 · Session 4 | Difference and ratio of medians | [`D2_4_difference_ratio.ipynb`](labs/D2_4_difference_ratio.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D2_4_difference_ratio.ipynb) |
+| 3.1 | Day 3 · Session 1 | Shuffle the contractor labels | [`D3_1_permutation_test.ipynb`](labs/D3_1_permutation_test.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_1_permutation_test.ipynb) |
+| 3.2 | Day 3 · Session 2 | Mark eight report sentences | [`D3_2_report_sentences.ipynb`](labs/D3_2_report_sentences.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_2_report_sentences.ipynb) |
+| 3.3 | Day 3 · Session 3 | The effect against the threshold | [`D3_3_effect_threshold.ipynb`](labs/D3_3_effect_threshold.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_3_effect_threshold.ipynb) |
+| 3.4 | Day 3 · Session 4 | Thirty districts at once | [`D3_4_thirty_districts.ipynb`](labs/D3_4_thirty_districts.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_4_thirty_districts.ipynb) |
+| 4.1 | Day 4 · Session 1 | Consumption on household size | [`D4_1_fit_line.ipynb`](labs/D4_1_fit_line.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_1_fit_line.ipynb) |
+| 4.2 | Day 4 · Session 2 | An interval for the slope | [`D4_2_slope_interval.ipynb`](labs/D4_2_slope_interval.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_2_slope_interval.ipynb) |
+| 4.3 | Day 4 · Session 3 | Add temperature | [`D4_3_residuals_confounding.ipynb`](labs/D4_3_residuals_confounding.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_3_residuals_confounding.ipynb) |
+| 4.4 | Day 4 · Session 4 | One paragraph of a brief | [`D4_4_brief_paragraph.ipynb`](labs/D4_4_brief_paragraph.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_4_brief_paragraph.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
