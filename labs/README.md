@@ -39,10 +39,10 @@ Run `00_setup_check.ipynb` once before Day 1. It imports the libraries and reads
 | 3 | Mark eight report sentences | [`D3_2_report_sentences.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_2_report_sentences.ipynb) |
 | 3 | The effect against the threshold | [`D3_3_effect_threshold.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_3_effect_threshold.ipynb) |
 | 3 | Thirty districts at once | [`D3_4_thirty_districts.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_4_thirty_districts.ipynb) |
-| 4 | Consumption on household size | [`D4_1_fit_line.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_1_fit_line.ipynb) |
-| 4 | An interval for the slope | [`D4_2_slope_interval.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_2_slope_interval.ipynb) |
+| 4 | Two meters on one pipe | [`D4_1_paired_meters.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_1_paired_meters.ipynb) |
+| 4 | Up 18%, in a district of 700 | [`D4_2_rates_and_extremes.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_2_rates_and_extremes.ipynb) |
 | 4 | Add temperature | [`D4_3_residuals_confounding.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_3_residuals_confounding.ipynb) |
-| 4 | One paragraph of a brief | [`D4_4_brief_paragraph.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_4_brief_paragraph.ipynb) |
+| 4 | Who answered the survey? | [`D4_4_nonresponse_brief.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_4_nonresponse_brief.ipynb) |
 
 Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until you fill them in; the cell after each one then uses a stored reference result, so the rest of the notebook still runs. Complete reference versions are in `solutions/`. Cells marked **✱ Stretch** are optional. Self-checks print ✅ or ❌.
 
@@ -59,7 +59,8 @@ Synthetic and deterministic (seed 201), written by `prepare_data.py`. No real ut
 | Leak repairs (the population) | `data/repairs.csv` | 12,000 repairs: district, contractor A or B, repair time in hours, status; 12 tickets were closed weeks late |
 | Survey (the population) | `data/survey.csv` | 9,000 responses: pseudonymised keys, district, contractor of the last repair, satisfaction 1 to 10 |
 | One study | `data/study_satisfaction.csv` | 400 responses for each contractor (labs 3.1 and 3.3) |
-| One study | `data/metered_2000.csv` | 2,000 households drawn at random (Day 4) |
+| One study | `data/metered_2000.csv` | 2,000 households drawn at random (lab 4.3) |
+| Built in the labs | `zulal.py` | the two-meter trial (lab 4.1), last year's repairs by district (lab 4.2), each repair's satisfaction score, the follow-up survey and the opt-in ratings (lab 4.4), each from a fixed seed |
 | Report sentences | `data/report_sentences.json`, `data/report_sentences_key.json` | the eight sentences of lab 3.2 and their key |
 | Planted districts | `data/planted_districts.json` | the five districts whose repair time truly differs (opened in lab 3.4, step 2) |
 | Reference results | `data/reference/` | what each exercise returns in the solution run, for the safety nets (full and quick mode) |

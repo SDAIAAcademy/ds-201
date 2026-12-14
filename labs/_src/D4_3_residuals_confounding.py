@@ -3,18 +3,19 @@
 #
 # Day 4 · Session 3 (Residuals and confounding) · 25 min.
 #
-# The new housing scheme of the head of customer operations is in a mild coastal district. Your line says 98 litres a day for each additional person. But Zulal's districts differ in summer temperature, and hot districts use more water for cooling and gardens. You look at what the line left unexplained, add temperature, and find that part of the "98 litres per person" was never about people.
+# A new housing scheme for large families is planned in a mild coastal district, and the head of customer operations asks: "How much more water for each additional person?" A line through 2,000 metered households says about 98 litres a day. But Zulal's districts differ in summer temperature, and hot districts use more water for cooling and gardens. You look at what the line left unexplained, add temperature, and find that part of the "98 litres per person" was never about people.
 #
 # **AI policy.** AI-tutor: hints one step at a time, never the code.
 #
-# **Reference state.** `data/metered_2000.csv`, loaded fresh. Nothing from labs 4.1 or 4.2 is needed.
+# **Reference state.** `data/metered_2000.csv`, loaded fresh. Nothing from another lab is needed.
 #
 # **Tasks**
-# - [ ] 1 · Residuals of the one-variable fit against temperature (5')
-# - [ ] 2 · Add temperature and refit (6')
-# - [ ] 3 · The residual plot of the new model (5')
-# - [ ] 4 · Why the slope moved: size and temperature travel together (5')
-# - [ ] 5 · The two-sentence interpretation (4')
+# - [ ] 1 · The one-variable line: the slope in units, with a robust interval (4')
+# - [ ] 2 · Residuals of the one-variable fit against temperature (4')
+# - [ ] 3 · Add temperature and refit (5')
+# - [ ] 4 · The residual plot of the new model (4')
+# - [ ] 5 · Why the slope moved: size and temperature travel together (4')
+# - [ ] 6 · The two-sentence interpretation (4')
 # - [ ] ✱ Stretch · Predict the size of the move from the two fits and check it
 
 # %%
@@ -47,7 +48,33 @@ S1 = float(fit1.params["household_size"])
 print(f"one variable: consumption = {fit1.params['Intercept']:.1f} + {S1:.2f} × people")
 
 # %% [markdown]
-# ## 1 · Residuals of the one-variable fit against temperature (5')
+# ## 1 · The one-variable line: the slope in units, with a robust interval (4')
+#
+# The least-squares line of FN-103 is fitted above. A slope is a statistic like any other: it needs units and an interval. The library's default standard error assumes the points scatter equally around the line at every household size; the **robust** (HC3) standard error does not.
+#
+# ✏️ **Exercise** · Return a dictionary with the slope in litres a day per person, the same slope in cubic metres a month (× 30 / 1,000), the library's default standard error and the robust one (`fit1.get_robustcov_results("HC3").bse[1]`).
+
+# %%
+def slope_in_units(fit1):
+    # BEGIN SOLUTION
+    s = float(fit1.params["household_size"])
+    return {"litres_day": s, "m3_month": s * 30 / 1000, "se_default": float(fit1.bse["household_size"]),
+            "se_robust": float(fit1.get_robustcov_results("HC3").bse[1])}
+    # END SOLUTION
+
+
+# %%
+try:
+    su = slope_in_units(fit1)
+except NotImplementedError:
+    su = U.reference("d4_3", "units")
+U.keep("d4_3", "units", su)
+print(f"one more person goes with {su['litres_day']:.0f} litres a day, {su['m3_month']:.1f} m³ a month")
+print(f"standard error: {su['se_default']:.2f} by the default formula, {su['se_robust']:.2f} robust; robust 95% interval {su['litres_day'] - 1.96 * su['se_robust']:.1f} to {su['litres_day'] + 1.96 * su['se_robust']:.1f}")
+U.check(su["se_robust"] > 1.1 * su["se_default"], "the robust standard error is larger: the points do not scatter equally")
+
+# %% [markdown]
+# ## 2 · Residuals of the one-variable fit against temperature (4')
 #
 # A **residual** is what the line missed: observed minus fitted. If the line had captured everything systematic, the residuals would show no pattern against anything.
 #
@@ -80,7 +107,7 @@ print(f"the residuals rise by {trend1:.1f} litres for each degree: the line is t
 U.check(trend1 > 10, "the residuals of the one-variable fit carry a clear trend in temperature")
 
 # %% [markdown]
-# ## 2 · Add temperature and refit (6')
+# ## 3 · Add temperature and refit (5')
 #
 # ✏️ **Exercise** · Fit `consumption_l_day ~ household_size + temperature_c` with `smf.ols(...).fit()` and return the fitted model.
 
@@ -111,7 +138,7 @@ U.check(8 < S1 - S2 < 16 and 17 < T2 < 23, "with temperature in the model, the s
 # **Look at.** The move, about 12 litres, is many times the slope's standard error. No interval around 98 would have warned you: an interval measures sampling error, and this is not sampling error. It is a different question getting a different answer.
 
 # %% [markdown]
-# ## 3 · The residual plot of the new model (5')
+# ## 4 · The residual plot of the new model (4')
 #
 # Two things to look for in a residual plot: a **trend or curve** (the model misses something systematic) and a **funnel** (the spread changes).
 
@@ -137,7 +164,7 @@ print(f"spread of the residuals: {funnel[0]:.0f} litres for households of 1 or 2
 U.check(abs(trend2) < 1 and funnel[1] > 1.8 * funnel[0], "the trend is gone; the funnel remains, which is why the standard error above is the robust one")
 
 # %% [markdown]
-# ## 4 · Why the slope moved: size and temperature travel together (5')
+# ## 5 · Why the slope moved: size and temperature travel together (4')
 #
 # ✏️ **Exercise** · Write `link(m)`: return the correlation between `household_size` and `temperature_c`, and the mean household size in the mild areas (below 37 °C) and the hot areas (41 °C and above), as `(corr, mean_mild, mean_hot)`.
 
@@ -165,7 +192,7 @@ U.check(corr > 0.25 and hot > mild + 0.8, "larger households live in hotter area
 # **Look at.** Hot areas have larger households **and** use more water per household for reasons of their own. Compare households by size alone and you compare, in part, hot areas with mild ones. The one-variable slope credited people with litres that belong to the heat. That is **confounding**: a third variable tied to both.
 
 # %% [markdown]
-# ## 5 · The two-sentence interpretation (4')
+# ## 6 · The two-sentence interpretation (4')
 #
 # ✏️ **Exercise** · Two sentences for the head of customer operations. The first gives the slope per person with temperature held fixed, with its interval (slope ± 1.96 robust standard errors). The second says what the model cannot settle.
 
