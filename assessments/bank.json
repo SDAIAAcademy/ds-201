@@ -1803,22 +1803,22 @@
     {
       "id": "q-weights-02",
       "type": "single",
-      "prompt": "Stratified sample of customer accounts, monthly bill:\nCommercial accounts on file: 2,000; sampled: 200; mean bill in the sample: SAR 900;\nResidential accounts on file: 48,000; sampled: 200; mean bill in the sample: SAR 150.\nThe design drew equal numbers from each group so that commercial bills could also be described on their own. The finance team asks for the mean monthly bill across all 50,000 accounts. Which estimate answers the question?",
+      "prompt": "Stratified sample of customer accounts, monthly bill:\nCommercial accounts on file: 2,000; sampled: 200; mean bill in the sample: SAR 900;\nResidential accounts on file: 48,000; sampled: 200; mean bill in the sample: SAR 150.\nThe analyst reports SAR 180, each group's mean weighted by its accounts on file, and now wants a 95% bootstrap interval for it. Which resampling scheme copies how the sample was drawn and how the estimate was computed?",
       "options": [
-        "SAR 525: the mean of the 400 sampled bills, each bill counted once",
-        "SAR 180: each group's mean weighted by its number of accounts on file",
-        "SAR 150: the residential mean, since residential accounts are 96% of the file",
-        "SAR 900: the commercial mean, since commercial accounts bring most of the revenue"
+        "Draw 200 bills with replacement within each group, then weight the group means by accounts on file",
+        "Draw 400 bills with replacement from all 400, ignoring the group, and take each resample's plain mean",
+        "Draw 200 bills with replacement within each group, then take the plain mean of all 400 drawn bills",
+        "Draw two groups with replacement from the two groups, keeping each drawn group's 200 bills together"
       ],
       "correct": [
-        1
+        0
       ],
-      "explanation": "Weight each group by its accounts on file: (2,000 × 900 + 48,000 × 150) / 50,000 = 9,000,000 / 50,000 = SAR 180. The plain mean counts commercial accounts as half the population.",
+      "explanation": "The design fixed 200 bills per group, so each resample keeps 200 per group, and each resample is summarised the way the estimate was: weighted by 2,000 and 48,000 accounts. Pooled resampling lets the mix of groups wander and centres on the plain mean, SAR 525; a plain mean of a stratified resample also estimates SAR 525, not 180; the two groups were fixed by the design, not drawn, so they are not units to resample.",
       "misconceptions": [
-        "Ignores that the sample drew commercial accounts 24 times more often than the file holds them",
         "",
-        "Drops the commercial accounts, which still raise the mean",
-        "Confuses a share of revenue with a mean bill per account"
+        "Ignores the design: the share of commercial bills varies from resample to resample, and the plain mean centres on SAR 525",
+        "Keeps the design but drops the weights, so every resample estimates SAR 525 instead of SAR 180",
+        "Treats fixed groups as sampled units; the design chose both groups, it did not draw them at random"
       ],
       "lo": [
         "LO2"
@@ -1826,7 +1826,7 @@
       "day": "day2",
       "session": 3,
       "slide": "design-weights",
-      "level": "apply",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 90

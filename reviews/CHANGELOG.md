@@ -14,6 +14,7 @@ Catalog alignment: Day 4 teaches comparisons that the rest of the track does not
 - Tightened: every teaching day is now at most 2,600 words on screen; checkpoints, cards and bullets were shortened on days 1 to 3.
 - Fixed: notebooks of labs 2.2 and 2.4 regenerated from their sources, which had changed since the notebooks were written.
 - Changed: the case organisation is described rather than named (a regional water utility); the lab helper module is now `labs/water.py` and the tutor instruction has no name.
+- Review: `q-weights-02` now asks how to bootstrap the stratified sample (resample within each group, keep the weights) instead of repeating `q-weights-01`; the pointers to designed comparisons name DS-205, Designing and Reading Experiments, the next course on the path; the notes of `precision-reweighted` separate the flag's true rates from the test-set estimates; days 1 and 2 trimmed to 2,600 words.
 
 ## 2027.2.0 (2026-11-24)
 
