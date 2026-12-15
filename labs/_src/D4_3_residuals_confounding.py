@@ -50,7 +50,7 @@ print(f"one variable: consumption = {fit1.params['Intercept']:.1f} + {S1:.2f} ×
 # %% [markdown]
 # ## 1 · The one-variable line: the slope in units, with a robust interval (4')
 #
-# The least-squares line of FN-103 is fitted above. A slope is a statistic like any other: it needs units and an interval. The library's default standard error assumes the points scatter equally around the line at every household size; the **robust** (HC3) standard error does not.
+# The least-squares line is fitted above. A slope is a statistic like any other: it needs units and an interval. The library's default standard error assumes the points scatter equally around the line at every household size; the **robust** (HC3) standard error does not.
 #
 # ✏️ **Exercise** · Return a dictionary with the slope in litres a day per person, the same slope in cubic metres a month (× 30 / 1,000), the library's default standard error and the robust one (`fit1.get_robustcov_results("HC3").bse[1]`).
 
