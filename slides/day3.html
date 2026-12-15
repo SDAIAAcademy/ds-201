@@ -151,7 +151,7 @@
     <tr class="frag"><td>Two medians, a ratio, a custom metric</td><td>Often none at hand</td><td>Same four steps</td></tr>
   </table>
   <div class="callout warn mt frag"><b>What goes wrong.</b> Shuffling the wrong thing. If districts were assigned to a programme, shuffle district labels, not household labels.</div>
-  <aside class="notes"><p>One situation per press; ask the room which test they would trust before each row shows. Press 3: what goes wrong. The stretch of lab 3.1 tests the difference in medians: plus 1.0 point, p = 0.038. Scores are whole numbers, so a median moves in steps. The warning is yesterday's unit rule again, for tests.</p></aside>
+  <aside class="notes"><p>One situation per press, read against the rule in the heading. Press 3: what goes wrong. The stretch of lab 3.1 tests the difference in medians: plus 1.0 point, p = 0.038. Scores are whole numbers, so a median moves in steps. The warning is yesterday's unit rule again, for tests.</p></aside>
 </section>
 
 <section class="slide" id="test-says-little" data-lo="LO3" data-label="What the test settled">
@@ -543,7 +543,7 @@ reject = multipletests(p, alpha=0.05, method="holm")[0]      # or method="fdr_bh
       <div class="opt" data-why="Accepts about two false shutdowns a month: 40 tests at 5% with nothing wrong">Flag every station with p below 0.05</div>
       <div class="opt" data-why="Controls the share of false flags, which still lets a false shutdown through in many months">Benjamini-Hochberg at 5%</div>
       <div class="opt" data-ok>Holm at 5%</div>
-      <div class="opt" data-why="Chooses the tests after seeing the data, which is the forking-paths problem in its plainest form">Test only the stations that look abnormal on the chart</div>
+      <div class="opt" data-why="Chooses the tests after seeing the data: every such choice is another test, run and not counted">Test only the stations that look abnormal on the chart</div>
     </div>
     <div class="callout tip why"><b>Why.</b> A false flag is costly for a whole district: keep the chance of even one small.</div>
   </div>

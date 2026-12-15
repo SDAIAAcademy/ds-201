@@ -82,7 +82,7 @@
         "",
         "Treats sampling variation as a fault that needs a culprit",
         "Reads a difference between samples as a change in the population",
-        "Overstates the problem: the mean is usable once its standard error is given"
+        "Overstates the problem: the mean is usable once its typical miss is given"
       ],
       "lo": [
         "LO1"
@@ -762,7 +762,7 @@
       "explanation": "Shuffled labels carry no information about call length, so the shuffled differences show what chance alone produces.",
       "misconceptions": [
         "",
-        "Expects an effect size from a procedure that assumes there is no effect",
+        "Expects the size of the gap from a procedure that assumes there is no effect",
         "Asks about a condition that was never observed",
         "Mistakes the shuffle for an audit of the assignment"
       ],
@@ -825,7 +825,7 @@
       "misconceptions": [
         "Tests a different quantity from the one asked about",
         "Overlap of two intervals is not a test",
-        "Gives an effect size and no measure of chance",
+        "Gives the size of the gap and no measure of chance",
         ""
       ],
       "lo": [
@@ -855,7 +855,7 @@
       "explanation": "A p-value is computed under the assumption of no effect: it is the share of such worlds with a result at least this extreme.",
       "misconceptions": [
         "Reads the p-value as the probability of the null hypothesis",
-        "Reads the p-value as an effect size",
+        "Reads the p-value as the size of the gap",
         "",
         "Reads the p-value as a share of customers"
       ],
@@ -888,7 +888,7 @@
         "",
         "Reads the p-value as a share of units",
         "Invents a threshold",
-        "States a rule of thumb as a law; small groups can be tested, with low power"
+        "States a rule of thumb as a law; small groups can be tested, though they often miss a real gap"
       ],
       "lo": [
         "LO1"
@@ -1715,7 +1715,7 @@
         "Its 50% with a warning icon, since it is the highest share of late repairs in the utility",
         "K's row with its share withheld: 6 repairs are fewer than the 20 the rule requires",
         "The utility-wide 8%, shown in district K's row as if it were the district's own figure",
-        "Its 50% with a bootstrap interval built from 1,000 resamples of the 6 repairs"
+        "Its 50% with an interval built by redrawing the 6 repairs 1,000 times"
       ],
       "correct": [
         1
@@ -1725,7 +1725,7 @@
         "Ranks a share that rests on six repairs as if it were reliable",
         "",
         "Presents another group's number as the district's own",
-        "Treats resampling six repairs as a remedy for having only six"
+        "Treats redrawing six repairs as a remedy for having only six"
       ],
       "lo": [
         "LO6"
@@ -1772,7 +1772,7 @@
     {
       "id": "q-coverage-04",
       "type": "single",
-      "prompt": "Before using t intervals on repair times, an analyst checks the method on a known population of 12,000 repair times, which are strongly skewed. She draws 500 random samples of 30 repairs and builds a 95% t interval from each; 441 of the 500 intervals contain the true mean. With 500 samples, a coverage count is uncertain by one to one and a half percentage points. What does the count show?",
+      "prompt": "Before using t intervals on repair times, an analyst checks the method on a known population of 12,000 repair times, which are strongly skewed. She draws 500 random samples of 30 repairs and builds a 95% t interval from each; 441 of the 500 intervals contain the true mean. With 500 samples, a coverage count is uncertain by one to one and a half points. What does the count show?",
       "options": [
         "Coverage of 95%, since every one of the 500 intervals was built at the 95% level",
         "Coverage of about 12%, since the intervals that missed are the ones that count",

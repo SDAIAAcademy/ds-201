@@ -15,7 +15,7 @@
 # - [ ] 3 · The formula from one sample only (6')
 # - [ ] 4 · One table and the square-root law (4')
 # - [ ] 5 · SD or SE: two sentences for the manager (3')
-# - [ ] ✱ Stretch · Do the same for the sample median, which has no simple formula
+# - [ ] ✱ Stretch · Do the same for the sample median (the middle value once sorted), which has no simple formula
 
 # %%
 import os, sys, subprocess

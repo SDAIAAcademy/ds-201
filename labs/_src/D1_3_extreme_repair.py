@@ -216,4 +216,4 @@ U.note(f"Checked against the truth: in the whole population the 12 late-entry ti
 #
 # ## Carry forward
 #
-# Day 2 bootstraps the median repair time, because the median is the summary that answers "typical".
+# Day 2 puts an interval on the median repair time, because the median is the summary that answers "typical".

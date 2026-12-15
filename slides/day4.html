@@ -330,7 +330,7 @@ stats.ttest_rel(new, old)  # same t</code></pre>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>A housing scheme for large families is planned in a mild coastal district.</li>
-      <li class="frag">The line through them: consumption = 63.7 + 98.48 × people.</li>
+      <li class="frag">The line through the 2,000: consumption = 63.7 + 98.48 × people.</li>
     </ul>
     <div class="card c-teal"><h4>The data</h4><p class="small mb0">2,000 households drawn at random: size, summer temperature, litres a day.</p></div>
   </div>
@@ -391,7 +391,7 @@ stats.ttest_rel(new, old)  # same t</code></pre>
     <tr class="hl frag"><td>household size and temperature</td><td class="num">86.19</td><td class="num">19.84</td><td class="num">0.865</td></tr>
   </table>
   <ul class="bullets mt">
-    <li class="frag">The move, 12.3 litres, is nine times the slope's robust standard error.</li>
+    <li class="frag">The move, 12.3 litres, is about nine times the slope's robust standard error, 1.32.</li>
     <li class="frag">No interval around 98 warned of it: an interval measures sampling error, and this is not sampling error.</li>
     <li class="frag">The slope dropped because a different question got a different answer.</li>
   </ul>
@@ -475,7 +475,7 @@ stats.ttest_rel(new, old)  # same t</code></pre>
   </table>
   <ul class="bullets mt">
     <li class="frag">Plain mean of the 341 answers: <b>5.85</b> out of 10.</li>
-    <li class="frag">Late repairs are 5% of the file, half of the sample, and answered more often: <dfn data-term="non-response|non-respondent|non-respondents">non-response</dfn>, not answering, differs by group.</li>
+    <li class="frag">Late repairs are 5% of the file and half of the sample, and their households answered more often: <dfn data-term="non-response|non-respondent|non-respondents">non-response</dfn>, not answering, differs by group.</li>
   </ul>
   <aside class="notes"><p>Solution run of lab 4.4, step 1, seed offset 68. The table shows first. Press 1: the plain mean. Ask: which way is the plain mean wrong? Press 2: two reasons, the design and who answered. The audit drew 300 repairs from each group on purpose, to have enough late repairs to say something about them.</p></aside>
 </section>
@@ -538,7 +538,7 @@ stats.ttest_rel(new, old)  # same t</code></pre>
     <tr><td>no leak</td><td class="num">28</td><td class="num">77,600</td><td class="num">7,243</td></tr>
   </table>
   <div class="cols cols-2 mt">
-    <div class="card c-coral frag"><h4>On the half-and-half set</h4><p class="mb0">243 / 271 = <b>89.7%</b> of flags are leaks.</p></div>
+    <div class="card c-coral frag"><h4>On the half-and-half set</h4><p class="mb0">Precision, the share of flags that are leaks: 243 / 271 = <b>89.7%</b>.</p></div>
     <div class="card c-teal frag"><h4>Weighted to the region's 3% leaks</h4><p class="mb0">1,944 / (1,944 + 7,243) = <b>21.2%</b>. Truth: 19.8%.</p></div>
   </div>
   <aside class="notes"><p>The test set shows first. Ask the room what share of flags are leaks, the flag's precision. Press 1: on the test set. Ask whether that share holds in the region before press 2: weighted back, it does not. Computed by labs/_tools/weights_and_extremes.py (seed offset 231) on a synthetic leak status for the 80,000 households: 3% leak, and the flag catches 80% of leaks and fires on 10% of sound households. The test set estimates these as 81.0% and 9.3%, which give the 21.2%; the true rates give 19.8%. Those two rates belong to each class and carry over; precision depends on the mix and does not. The formula: sensitivity × prevalence ÷ (sensitivity × prevalence + false-alarm rate × (1 − prevalence)). In a district where 1% leak, the same flag has a precision of 8.1%. It is the design weight of Day 2 again, and the stratum weight of this session.</p></aside>
@@ -572,8 +572,8 @@ stats.ttest_rel(new, old)  # same t</code></pre>
     <div class="card c-cyan frag"><h4>q2 · Conservation message</h4><p class="small mb0">Did a monthly message cut consumption by at least 10 litres a day? 40 neighbourhoods, 20 by lot.</p></div>
     <div class="card c-coral frag"><h4>q3 · Call-back change</h4><p class="small mb0">Faster resolution after the new rule, for which of six types?</p></div>
   </div>
-  <p class="small mt frag">First write the <dfn>estimand</dfn>, the number you want in a named population, and the unit you will resample. In the defence the assessor names another unit: predict its effect on your interval, then show it.</p>
-  <aside class="notes"><p>Lab 4.4, step 5. One question per press. Press 3: the estimand, the quantity the brief will estimate. Do not name the traps; they are in the answer key: q1 sampling unit (district), q2 unit (neighbourhood) and a threshold, q3 six comparisons and a before-and-after design. The datasets are in labs/capstone/data and are not used in class. The capstone is open to an assistant; the defence is the participant's alone.</p></aside>
+  <p class="small mt frag">First write the <dfn>estimand</dfn>, the number you want in a named population, and the unit you will resample.</p>
+  <aside class="notes"><p>Lab 4.4, step 5. One question per press. Press 3: the estimand, the quantity the brief will estimate, and the resampling unit: in the defence the assessor names another unit, and the participant predicts its effect on the interval, then shows it. Do not name the traps; they are in the answer key: q1 sampling unit (district), q2 unit (neighbourhood) and a threshold, q3 six comparisons and a before-and-after design. The datasets are in labs/capstone/data and are not used in class. The capstone is open to an assistant; the defence is the participant's alone.</p></aside>
 </section>
 
 <section class="slide" id="check-nonresponse" data-lo="LO5">

@@ -15,7 +15,7 @@
 # - [ ] 3 · 2,000 resamples: the bootstrap distribution (7')
 # - [ ] 4 · The percentile interval beside the truth (5')
 # - [ ] 5 · Bootstrap spread against the real sampling spread (5')
-# - [ ] ✱ Stretch · Count the coverage of the median's interval over 1,000 studies
+# - [ ] ✱ Stretch · Count how often the median's interval catches the truth over 1,000 studies
 
 # %%
 import os, sys, subprocess
