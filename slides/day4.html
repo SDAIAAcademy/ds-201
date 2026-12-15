@@ -39,7 +39,7 @@
 </section>
 
 <section class="slide" id="unpaired-hides" data-lo="LO5" data-label="Two groups">
-  <div class="kicker">The obvious analysis</div>
+  <div class="kicker">A first analysis</div>
   <h2>Compare the 60 new readings with the 60 old ones</h2>
   <div class="cols cols-2">
     <table class="t">
@@ -495,7 +495,7 @@ stats.ttest_rel(new, old)  # same t</code></pre>
   <aside class="notes"><p>Lab 4.4, step 2. The weights show first; ask the room for the weighted mean, and whether it will reach the truth. Press: 6.88. The weight corrects two things at once: the oversampling of late repairs, and the different response rates of the two strata.</p></aside>
 </section>
 
-<section class="slide" id="what-weighting-cannot" data-lo="LO5" data-label="What weights cannot fix">
+<section class="slide" id="what-weighting-cannot" data-lo="LO5" data-label="Call-back">
   <div class="kicker">A call-back</div>
   <h2>Call back a random set of the households that did not answer</h2>
   <div class="cols cols-2">
@@ -529,8 +529,8 @@ stats.ttest_rel(new, old)  # same t</code></pre>
   <aside class="notes"><p>The means show first. Press 1: the two ends. Press 2: why no weight helps. From labs/_tools/day4_figures.py, the stretch of lab 4.4. The mean is close because the two ends cancel; the shares at each end are double and one and a half times the truth. Without the truth you cannot tell which numbers of an opt-in source are wrong.</p></aside>
 </section>
 
-<section class="slide" id="precision-reweighted" data-lo="LO6" data-label="Reweight by class">
-  <div class="kicker">The same design in a test set</div>
+<section class="slide" id="precision-reweighted" data-lo="LO6" data-label="A leak flag">
+  <div class="kicker">A flag on a test set</div>
   <h2>A leak flag checked on 300 leaks and 300 sound households</h2>
   <table class="t">
     <tr><th>test set</th><th class="num">flagged</th><th class="num">N on file</th><th class="num">flagged × N / 300</th></tr>

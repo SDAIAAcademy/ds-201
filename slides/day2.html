@@ -159,7 +159,7 @@ np.median(one)        # 6.40 hours</code></pre>
     <tr class="frag"><td>What more of it buys</td><td>A narrower interval</td><td>A steadier estimate of the same interval</td></tr>
   </table>
   <div class="callout warn mt frag"><b>What goes wrong.</b> "We ran a million resamples, so the result is very precise." The interval for 150 tickets is 2.5 hours wide at any B.</div>
-  <aside class="notes"><p>One row per press: what each number is, what it costs, then what more of it buys; ask the room for the last row before it shows. Press 3: what goes wrong. A practical rule for the labs: 1,000 to 2,000 resamples for an interval, 5,000 or more for a small p-value. The stretch of lab 2.1 counts the coverage of this interval method for the median: 958 of 1,000 fresh samples of 150, or 95.8%. Session 2 explains why that count is the real test of a method.</p></aside>
+  <aside class="notes"><p>One row per press: what each number is, what it costs, then what more of it buys. Press 3: what goes wrong. A practical rule for the labs: 1,000 to 2,000 resamples for an interval, 5,000 or more for a small p-value. The stretch of lab 2.1 counts the coverage of this interval method for the median: 958 of 1,000 fresh samples of 150, or 95.8%. Session 2 explains why that count is the real test of a method.</p></aside>
 </section>
 
 <section class="slide" id="check-resample" data-lo="LO2">
@@ -510,16 +510,16 @@ ratio_boot = mb / ma      # ratio</code></pre>
   <div class="kicker">Difference and ratio</div>
   <h2>Two intervals, one story, in two units</h2>
   <table class="t">
-    <tr><th></th><th class="num">estimate</th><th class="num">95% interval</th><th class="num">"no gap" is</th><th class="num">truth</th></tr>
-    <tr><td>difference of medians, B - A</td><td class="num">0.90 h</td><td class="num">-0.25 to 2.50 h</td><td class="num">0</td><td class="num">1.40 h</td></tr>
-    <tr><td>ratio of medians, B / A</td><td class="num">1.15</td><td class="num">0.96 to 1.44</td><td class="num">1</td><td class="num">1.24</td></tr>
+    <tr><th></th><th class="num">estimate</th><th class="num">95% interval</th><th class="num">"no gap" is</th><th class="num frag" data-frag="t">truth</th></tr>
+    <tr><td>difference of medians, B - A</td><td class="num">0.90 h</td><td class="num">-0.25 to 2.50 h</td><td class="num">0</td><td class="num frag" data-frag="t">1.40 h</td></tr>
+    <tr><td>ratio of medians, B / A</td><td class="num">1.15</td><td class="num">0.96 to 1.44</td><td class="num">1</td><td class="num frag" data-frag="t">1.24</td></tr>
   </table>
   <ul class="bullets mt">
-    <li class="frag">Both intervals contain the truth, and both include "no gap".</li>
+    <li class="frag" data-frag="t">Both intervals contain the truth, and both include "no gap".</li>
     <li class="frag">In words: B's typical repair takes between 0.96 and 1.44 times as long as A's.</li>
     <li class="frag">Hours suit the crew planner; a percentage suits the contract.</li>
   </ul>
-  <aside class="notes"><p>Lab 2.4, steps 2 to 4. The table shows first; ask whether B is slower. Press 1: the truth inside, and "no gap" inside too. Press 2: the ratio in words. Press 3: which unit for whom. The honest report from this study of 400 tickets: "B looks slower, about 15%; the data do not rule out no difference, nor 44% slower." The truth is 24% slower. A study this size was simply not large enough to settle it. That sets up tomorrow: tests, and what a study of a given size can detect.</p></aside>
+  <aside class="notes"><p>Lab 2.4, steps 2 to 4. The table shows first, without the truth; ask whether B is slower. Press 1: the truth, inside both intervals, and "no gap" inside too. Press 2: the ratio in words. Press 3: which unit for whom. The honest report from this study of 400 tickets: "B looks slower, about 15%; the data do not rule out no difference, nor 44% slower." The truth is 24% slower. A study this size was simply not large enough to settle it. That sets up tomorrow: tests, and what a study of a given size can detect.</p></aside>
 </section>
 
 <section class="slide" id="reading-zero-and-one" data-lo="LO3" data-label="Reading the interval">
