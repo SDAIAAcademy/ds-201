@@ -6,36 +6,52 @@
   <aside class="notes"><p>Today has no intervals and no tests. It builds the one idea they all rest on: a statistic changes from sample to sample, and the size of that change can be measured. Sessions 1 and 2 use household consumption, sessions 3 and 4 use repair times, which are skewed.</p></aside>
 </section>
 
+<section class="slide" id="course-map" data-auto="map">
+  <aside class="notes"><p>The whole course on one slide; walk it from left to right in a minute. Day 1 measures how much a number from a sample moves from draw to draw. Day 2 turns that into intervals and counts whether they keep their promise. Day 3 asks whether a gap could be luck, and how big it is. Day 4 makes four comparisons fair. The capstone day is each participant's defence of one result. Do not explain the words in the session titles now: each is introduced on the slide that first needs it. Every session opens with this map again, with "You are here".</p></aside>
+</section>
+
+<section class="slide" id="course-assumes" data-label="What the course assumes">
+  <div class="kicker">A refresher</div>
+  <h2>Three ideas this course takes as known</h2>
+  <ul class="bullets">
+    <li class="frag">The <dfn data-term="standard deviation|SD">standard deviation</dfn> (SD) is the typical distance of values from their mean, the sum divided by the count.</li>
+    <li class="frag">A <dfn>histogram</dfn> shows how values spread: each bar counts the values in one equal-width bin.</li>
+    <li class="frag">A <dfn>seed</dfn> fixes where a random generator starts, so a simulation draws the same values on every run.</li>
+  </ul>
+  <p class="small muted mt">Practised in the pre-work notebook, tasks 2 to 4.</p>
+  <aside class="notes"><p>A refresher, not a lesson: one line each, about a minute in all. Before each press, ask the room for the idea in their own words, then show the line. Press 1: the standard deviation, which today's session 2 sets against a new number, the standard error. Press 2: the histogram, the picture of every distribution this week. Press 3: the seed, which makes every simulation in the labs repeatable. If several people struggle with a line, point them to the pre-work task that practises it; depth on seeds and spread is in FN-103.</p></aside>
+</section>
+
 <section class="slide" id="the-utility" data-label="The case">
   <div class="kicker">The case study</div>
-  <h2>A regional water utility: a population you can see whole</h2>
+  <h2>A regional water utility with every record on file</h2>
   <div class="cols cols-4">
     <div class="stat"><div class="big">80,000</div><div class="lbl">metered households</div></div>
     <div class="stat"><div class="big">12,000</div><div class="lbl">leak repairs, two contractors</div></div>
     <div class="stat"><div class="big">9,000</div><div class="lbl">survey responses, scored 1 to 10</div></div>
     <div class="stat"><div class="big">30</div><div class="lbl">districts, from 700 to 10,079 households</div></div>
   </div>
-  <p class="small mt">You work as a <b>junior analyst</b>. The <b>head of customer operations</b> asks the questions. The maintenance contracts lead owns the repair contracts; the district performance analyst writes the district report. Everything is fictional and generated with a fixed seed.</p>
-  <aside class="notes"><p>Say it once and clearly: the regional water utility is the case organisation, and it is fictional: no real utility, no real households. The reason for a synthetic population is the method of the course, on the next slide: a real analyst sees one sample and never the truth; here the truth is on file, so every interval and every test can be marked right or wrong.</p></aside>
+  <p class="small mt">You work as a <b>junior analyst</b>. The <b>head of customer operations</b> asks the questions. The maintenance contracts lead owns the repair contracts; the district performance analyst writes the district report. All fictional, generated with a fixed seed.</p>
+  <aside class="notes"><p>Say it once and clearly: the regional water utility is the case organisation, and it is fictional: no real utility, no real households. The reason for a synthetic file of everything is the method of the course, on the next slide: a real analyst sees one draw and never the truth; here the truth is on file, so every interval and every test can be marked right or wrong.</p></aside>
 </section>
 
 <section class="slide" id="method" data-label="How the course works">
-  <div class="kicker">The method of this course</div>
-  <h2>Compute the inference, then check it against the truth</h2>
+  <div class="kicker">The method</div>
+  <h2>Compute from one draw, then check against the truth</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · Draw</b>a sample from the population, with a seed</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Infer</b>an estimate, an interval or a test, from the sample alone</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · Check</b>against the population, over hundreds of repeats</div>
+    <div class="step c-teal"><b>1 · Draw</b>rows at random from the file, with a seed</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>2 · Infer</b>an estimate, an interval or a test, from the draw alone</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-coral frag" data-frag="c"><b>3 · Check</b>against the whole file, over hundreds of repeats</div>
   </div>
-  <table class="t small mt">
+  <table class="t small mt frag">
     <tr><th>Part of the course</th><th>Assistant</th></tr>
-    <tr><td>Quizzes and each day's first core computation (labs 1.1, 2.1, 3.1, 4.1, and the marking in 3.2)</td><td>Off</td></tr>
+    <tr><td>Quizzes and each day's first core computation</td><td>Off</td></tr>
     <tr><td>The other lab steps and the stretch items</td><td>A tutor that hints one step at a time and never writes the simulation</td></tr>
     <tr><td>The capstone</td><td>Free; the result is defended live</td></tr>
   </table>
-  <aside class="notes"><p>This slide is the contract. Step 3 is what no textbook formula gives: a count of how often the method was right. The tutor instruction is the file tutor_instruction.md in the labs folder; participants paste it into an assistant the Academy has approved. No lab calls a model.</p></aside>
+  <aside class="notes"><p>This slide is the contract. Step 1 shows first: what a real analyst also does. Press 1: infer from the draw alone. Press 2: the check, which no real analyst can do and no textbook formula gives: a count of how often the method was right. Press 3: the rule for assistants. The first core computations are labs 1.1, 2.1, 3.1 and 4.1, and the marking in lab 3.2. The tutor instruction is the file tutor_instruction.md in the labs folder; participants paste it into an assistant the Academy has approved. No lab calls a model.</p></aside>
 </section>
 
 <section class="slide" id="setup-and-keys" data-label="Setup and data handling">
@@ -44,9 +60,9 @@
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Setup check</h4><p class="small">Open <code>00_setup_check.ipynb</code> in Colab or locally and run all cells.</p><pre class="code s"><code class="language-text">uv sync
 uv run jupyter lab</code></pre></div>
-    <div class="card c-coral"><h4>Treated as personal data</h4><p class="small mb0">The survey is synthetic but handled as personal data under the Personal Data Protection Law:</p><ul class="bullets tight small"><li>households appear only as pseudonymised keys</li><li>results are reported by district or contractor, never by household</li><li>every conclusion names the population it applies to</li></ul></div>
+    <div class="card c-coral frag"><h4>Treated as personal data</h4><p class="small mb0">The survey is synthetic but handled as personal data under the Personal Data Protection Law:</p><ul class="bullets tight small"><li>households appear only as coded keys</li><li>results are reported by district or contractor, never by household</li><li>every conclusion names the group it applies to</li></ul></div>
   </div>
-  <aside class="notes"><p>Give five minutes for the setup check if the pre-work did not settle it. Nothing calls or downloads a model, so the usual failures are a missing uv or a blocked Colab. The two data rules come from the course's responsible-use statement; the data protection officer is the one who would ask about them. Lab 1.4 applies the district rule with a small-count threshold.</p></aside>
+  <aside class="notes"><p>Give five minutes for the setup check if the pre-work did not settle it. Nothing calls or downloads a model, so the usual failures are a missing uv or a blocked Colab. Press: the data rules. The coded keys are pseudonyms: they stand for a household without naming it. The rules come from the course's responsible-use statement; the data protection officer is the one who would ask about them. Lab 1.4 applies the district rule with a small-count threshold.</p></aside>
 </section>
 
 <!-- ======================= SESSION 1 ======================= -->
@@ -57,31 +73,31 @@ uv run jupyter lab</code></pre></div>
   <h2>Four words separate what is true from what you saw</h2>
   <table class="t">
     <tr><th></th><th>All of it</th><th>What you measured</th></tr>
-    <tr><td><b>The units</b></td><td><b>Population</b>: 80,000 households</td><td><b>Sample</b>: the 50 whose meters you read</td></tr>
-    <tr><td><b>The number</b></td><td><b>Parameter</b>: their mean, 470.4 litres a day</td><td><b>Statistic</b>: the sample's mean, 458.8</td></tr>
-    <tr><td><b>How many values it has</b></td><td>One, fixed, usually unknown</td><td>One per sample: it varies</td></tr>
+    <tr><td><b>The units</b></td><td><dfn>Population</dfn>: 80,000 households</td><td><dfn>Sample</dfn>: the 50 whose meters you read</td></tr>
+    <tr class="frag"><td><b>The number</b></td><td><dfn>Parameter</dfn>: their mean, 470.4 litres a day</td><td><dfn>Statistic</dfn>: the sample's mean, 458.8</td></tr>
+    <tr class="frag"><td><b>How many values it has</b></td><td>One, fixed, usually unknown</td><td>One per sample: it varies</td></tr>
   </table>
-  <div class="callout tip mt"><b>Inference</b> is a statement about the left column made from the right column, with a measure of how wrong it may be.</div>
-  <aside class="notes"><p>Numbers from lab 1.1. Ask which of the four a monthly report usually prints: a statistic, written as if it were the parameter. The rest of the course is about the phrase "with a measure of how wrong it may be".</p></aside>
+  <div class="callout tip mt frag"><dfn>Inference</dfn> is a statement about the left column made from the right column, with a measure of how wrong it may be.</div>
+  <aside class="notes"><p>Numbers from lab 1.1. The units show first: everything the question is about, and the part you measured. Press 1: the number of each, the parameter and the statistic. Ask which of the two a monthly report usually prints before press 2. Press 2: how many values each has: the answer is a statistic, written as if it were the parameter. Press 3: inference. The rest of the course is about the phrase "with a measure of how wrong it may be".</p></aside>
 </section>
 
 <section class="slide" id="one-sample-misses" data-lo="LO1" data-label="One sample misses">
-  <div class="kicker">Lab 1.1, step 2</div>
+  <div class="kicker">One draw</div>
   <h2>One sample of 50 lands near the truth, never on it</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">470.4</div><div class="lbl">the parameter: mean litres a day, all households</div></div>
-    <div class="stat"><div class="big">458.8</div><div class="lbl">the statistic: mean of one sample of 50</div></div>
-    <div class="stat"><div class="big">-11.5</div><div class="lbl">the miss, which a real analyst cannot see</div></div>
+    <div class="stat frag"><div class="big">458.8</div><div class="lbl">the statistic: mean of one sample of 50</div></div>
+    <div class="stat frag"><div class="big">-11.5</div><div class="lbl">the miss, which a real analyst cannot see</div></div>
   </div>
   <ul class="bullets mt">
-    <li>The miss is not an error of method. Read 50 other meters and the number changes.</li>
-    <li>The useful question is not "is 458.8 right?" but "how far do samples of 50 typically land?"</li>
+    <li class="frag">The miss is not an error of method. Read 50 other meters and the number changes.</li>
+    <li class="frag">The useful question is not "is 458.8 right?" but "how far do samples of 50 typically land?"</li>
   </ul>
-  <aside class="notes"><p>Solution run of lab 1.1, seed 201. In the room every participant has the same seed and so the same 458.8; ask one of them to change the seed offset and read out the new mean. Two or three values on the whiteboard prepare the next slide.</p></aside>
+  <aside class="notes"><p>Solution run of lab 1.1, step 2, seed 201. The parameter shows first. Press 1: the statistic of one sample. Press 2: the miss. Press 3: why it is not an error. In the room every participant has the same seed and so the same 458.8; ask one of them to change the seed offset and read out the new mean. Two or three values on the whiteboard prepare press 4, the useful question, and the next slide.</p></aside>
 </section>
 
 <section class="slide" id="sampling-distribution" data-lo="LO1" data-label="The sampling distribution">
-  <div class="kicker">Lab 1.1, steps 3 and 4</div>
+  <div class="kicker">Many draws</div>
   <h2>Do it 1,000 times and the misses form a distribution</h2>
   <div class="cols cols-32">
     <div class="figure">
@@ -134,25 +150,25 @@ uv run jupyter lab</code></pre></div>
       <div class="caption">1,000 samples of 50 households each. One bar counts samples, not households.</div>
     </div>
     <ul class="bullets">
-      <li>This is the <b>sampling distribution</b> of the mean for n = 50.</li>
-      <li>Centre 471.1: on the truth.</li>
-      <li>Spread 29.6 litres, from 387.5 to 571.1.</li>
-      <li>49% of samples within 20 litres of the truth; 94% within 57.</li>
+      <li class="frag">These 1,000 means form the <dfn>sampling distribution</dfn> of the mean for n = 50.</li>
+      <li class="frag">Centre 471.1: on the truth.</li>
+      <li class="frag">Spread 29.6 litres, from 387.5 to 571.1.</li>
+      <li class="frag">49% of samples within 20 litres of the truth; 94% within 57.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The picture to return to all week. Every interval is a statement about its width; every test asks whether a result sits in its tail. Stress the caption: the histogram of households is about seven times wider (standard deviation 206 litres against 29.6) and not bell-shaped.</p></aside>
+  <aside class="notes"><p>Lab 1.1, steps 3 and 4. The histogram shows first: let the room read it before any press. Press 1: the name. Press 2: the centre. Press 3: the spread. Ask before press 4 how many of the 1,000 land within 20 litres of the truth. This is the picture to return to all week: every interval is a statement about its width; every test asks whether a result sits in its tail. Stress the caption: the histogram of households is about seven times wider (standard deviation 206 litres against 29.6) and not bell-shaped.</p></aside>
 </section>
 
 <section class="slide" id="three-distributions" data-lo="LO1" data-label="Three distributions">
   <div class="kicker">Do not mix them up</div>
   <h2>Three distributions carry three different spreads</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>The population</h4><p class="small mb0">80,000 households, from 30 to 1,536 litres a day. Standard deviation 206 litres. Skewed to the right.</p></div>
-    <div class="card c-cyan"><h4>One sample</h4><p class="small mb0">50 households, a rough copy of the population. Standard deviation near 206 too.</p></div>
-    <div class="card c-coral"><h4>The sampling distribution</h4><p class="small mb0">Means of many samples. Standard deviation 29.6 litres. Never seen in real work.</p></div>
+    <div class="card c-teal"><h4>The population</h4><p class="small mb0">80,000 households, from 30 to 1,536 litres a day. Standard deviation 206 litres. A long tail of heavy users.</p></div>
+    <div class="card c-cyan frag"><h4>One sample</h4><p class="small mb0">50 households, a rough copy of the population. Standard deviation near 206 too.</p></div>
+    <div class="card c-coral frag"><h4>The sampling distribution</h4><p class="small mb0">Means of many samples. Standard deviation 29.6 litres. Never seen in real work.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> A report quotes the narrow third spread as if it described households, or the wide first one as if it described the estimate.</div>
-  <aside class="notes"><p>Draw the three on the whiteboard one under another on the same axis. The third exists only because we can resample the population here. Tomorrow's bootstrap is a way to get an imitation of the third from the second alone.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> A report quotes the narrow third spread as if it described households, or the wide first one as if it described the estimate.</div>
+  <aside class="notes"><p>Draw the three on the whiteboard one under another on the same axis as the presses come. The population shows first. Press 1: one sample, a rough copy. Ask what the spread of the third will be before press 2: the sampling distribution, seven times narrower. Press 3: what goes wrong. The third exists only because we can draw from the population again and again here. Tomorrow's method gets an imitation of the third from the second alone.</p></aside>
 </section>
 
 <section class="slide" id="seeded-draws" data-lo="LO1" data-label="Seeds">
@@ -168,26 +184,26 @@ def sample_mean(x, n, gen):
 means = np.array([sample_mean(x, 50, gen)
                   for _ in range(1000)])</code></pre>
     <ul class="bullets">
-      <li><b>One generator, passed along</b>: the 1,000 samples differ, and the whole run repeats exactly.</li>
-      <li><code>replace=False</code>: no meter is read twice within a sample.</li>
-      <li>The capstone asks for a seeded run log. The habit starts here.</li>
+      <li class="frag"><b>One generator, passed along</b>: the 1,000 samples differ, and the whole run repeats exactly.</li>
+      <li class="frag"><code>replace=False</code>: no meter is read twice within a sample.</li>
+      <li class="frag">The capstone asks for a seeded run log. The habit starts here.</li>
     </ul>
   </div>
-  <aside class="notes"><p>FN-103 introduced default_rng and seeds; this is a reminder, not a lesson. The failure to name: creating a new generator with the same seed inside the loop, which gives 1,000 identical samples and a spread of zero.</p></aside>
+  <aside class="notes"><p>The opening refresher gave the seed; this slide is the habit, not a lesson (depth is in FN-103). The code shows first. Press 1: one generator, passed along. Ask what would happen with a new generator of the same seed inside the loop: 1,000 identical samples and a spread of zero, the failure to name. Press 2: no meter read twice. Press 3: the run log.</p></aside>
 </section>
 
 <section class="slide" id="bigger-sample" data-lo="LO1" data-label="A bigger sample">
-  <div class="kicker">Lab 1.1, stretch</div>
-  <h2>Four times the sample halves the spread of the means</h2>
+  <div class="kicker">Sample size</div>
+  <h2>What does four times the sample buy?</h2>
   <div class="bars">
     <div class="row"><span>samples of 50</span><div class="bar c-coral" style="--w:100%"></div><span class="val">29.6 litres</span></div>
-    <div class="row"><span>samples of 200</span><div class="bar c-teal" style="--w:50%"></div><span class="val">14.8 litres</span></div>
+    <div class="row frag"><span>samples of 200</span><div class="bar c-teal" style="--w:50%"></div><span class="val">14.8 litres</span></div>
   </div>
   <ul class="bullets mt">
-    <li>The population did not change. Only the precision of the estimate did.</li>
-    <li>The ratio is 2.00: session 2 gives the rule behind it.</li>
+    <li class="frag">The population did not change. Only the precision of the estimate did.</li>
+    <li class="frag">The ratio is 2.00: half the spread. Session 2 gives the rule behind it.</li>
   </ul>
-  <aside class="notes"><p>From the stretch of lab 1.1. Ask what it would cost the utility to read 200 meters by hand instead of 50, and whether halving the uncertainty is worth four times the visits. That trade-off is the manager's, and it needs this number.</p></aside>
+  <aside class="notes"><p>From the stretch of lab 1.1. The spread for samples of 50 shows first. Ask the room for the spread with samples of 200 before press 1. Press 2: what changed and what did not. Press 3: the ratio. Then ask what it would cost the utility to read 200 meters by hand instead of 50, and whether halving the uncertainty is worth four times the visits. That trade-off is the manager's, and it needs this number.</p></aside>
 </section>
 
 <section class="slide" id="check-sampling-distribution" data-lo="LO1">
@@ -215,19 +231,16 @@ means = np.array([sample_mean(x, 50, gen)
 
 <section class="slide" id="se-is-a-spread" data-lo="LO1" data-label="Standard error">
   <div class="kicker">A name for the spread</div>
-  <h2>The standard error is the standard deviation of a statistic</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li>It is the spread of the sampling distribution: 29.6 litres for the mean of 50 households.</li>
-            <li>Every statistic has one: a mean, a median, a difference, a slope.</li>
-    </ul>
-    <div class="card c-teal"><h4>You met a cousin in FN-103</h4><p class="small mb0">The Monte Carlo error of a simulated average was a spread divided by √N: the same idea.</p></div>
-  </div>
-  <aside class="notes"><p>One slide of recap, not a re-teach: FN-103 Day 4 covered the square-root law and the central limit theorem for simulation runs. What is new here is that the "runs" are households drawn from a real population, and that in practice there is one sample only.</p></aside>
+  <h2>The <dfn data-term="standard error|SE">standard error</dfn> (SE) is the standard deviation of a statistic</h2>
+  <ul class="bullets">
+    <li>It is the spread of the sampling distribution: 29.6 litres for the mean of 50 households.</li>
+    <li class="frag">Every statistic has one: a mean, a share, a gap between two groups.</li>
+  </ul>
+  <aside class="notes"><p>The heading is the definition; the first line ties it to the 29.6 of session 1. Press: every statistic has one. What is new for anyone who met the square-root law for simulation runs (depth is in FN-103) is that the "runs" here are households drawn from a real population, and that in practice there is one sample only.</p></aside>
 </section>
 
 <section class="slide" id="se-by-simulation" data-lo="LO1" data-label="By simulation">
-  <div class="kicker">Lab 1.2, step 1</div>
+  <div class="kicker">Measuring it</div>
   <h2>By simulation: draw 2,000 samples at each size and measure</h2>
   <div class="cols cols-2">
     <pre class="code"><code class="language-python">def simulated_se(x, n, reps, gen):
@@ -235,18 +248,18 @@ means = np.array([sample_mean(x, 50, gen)
         gen.choice(x, size=n, replace=False).mean()
         for _ in range(reps)])
     return means.std(ddof=1)</code></pre>
-    <table class="t">
+    <table class="t frag">
       <tr><th class="num">households n</th><th class="num">simulated standard error</th></tr>
       <tr><td class="num">25</td><td class="num">41.45</td></tr>
       <tr><td class="num">100</td><td class="num">20.76</td></tr>
       <tr><td class="num">400</td><td class="num">10.14</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Solution run of lab 1.2. This route needs the population, so it is a classroom route. Its value is that it is the definition made visible: no assumption, only counting.</p></aside>
+  <aside class="notes"><p>Solution run of lab 1.2, step 1. The code shows first: the standard deviation of 2,000 sample means. Ask how the number will change from 25 to 400 households before the press. Press: the table. This route needs the population, so it is a classroom route. Its value is that it is the definition made visible: no assumption, only counting.</p></aside>
 </section>
 
 <section class="slide" id="se-by-formula" data-lo="LO1" data-label="By formula">
-  <div class="kicker">Lab 1.2, steps 2 and 3</div>
+  <div class="kicker">Computing it</div>
   <h2>By formula: the spread of households divided by √n</h2>
   <table class="t">
     <tr><th class="num">n</th><th class="num">simulated</th><th class="num">σ / √n, population known</th><th class="num">s / √n, from one sample</th></tr>
@@ -255,11 +268,11 @@ means = np.array([sample_mean(x, 50, gen)
     <tr><td class="num">400</td><td class="num">10.14</td><td class="num">10.32</td><td class="num">10.31</td></tr>
   </table>
   <ul class="bullets mt">
-    <li>σ is the population's standard deviation, 206.4 litres. Nobody has it in real work.</li>
-    <li><b>s</b> is the sample's own standard deviation. One sample estimates its own standard error.</li>
-    <li>At n = 25 the one-sample value is 13% off: small samples know little about their own spread.</li>
+    <li class="frag">σ is the population's standard deviation, 206.4 litres. Nobody has it in real work.</li>
+    <li class="frag"><b>s</b> is the sample's own standard deviation. One sample estimates its own standard error.</li>
+    <li class="frag">At n = 25 the one-sample value is 13% off: small samples know little about their own spread.</li>
   </ul>
-  <aside class="notes"><p>The last column is the practical one and the surprise of the session: a single sample carries enough information to say how far it probably is from the truth. That is what makes inference possible at all. The 46.72 against 41.29 is honest: s is itself a statistic and varies.</p></aside>
+  <aside class="notes"><p>Lab 1.2, steps 2 and 3. The table shows first. Press 1: what σ is, and that nobody has it. Press 2: s, the sample's own spread: the last column is the practical one and the surprise of the session. A single sample carries enough information to say how far it probably is from the truth; that is what makes inference possible at all. Press 3: the honest caveat, 46.72 against 41.29: s is itself a statistic and varies.</p></aside>
 </section>
 
 <section class="slide" id="sd-versus-se" data-lo="LO1" data-label="SD or SE">
@@ -267,14 +280,14 @@ means = np.array([sample_mean(x, 50, gen)
   <h2>The standard deviation describes households; the standard error describes your estimate</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Standard deviation: 200 litres</h4><p class="small mb0">"Households differ a lot: a typical household is about 200 litres away from the sample mean of 490."</p><p class="small mb0"><b>Does not shrink</b> when you read more meters.</p></div>
-    <div class="card c-coral"><h4>Standard error: 20 litres</h4><p class="small mb0">"Our estimate of the average, 490 litres, is typically within about 20 litres of the true average."</p><p class="small mb0"><b>Shrinks</b> with √n.</p></div>
+    <div class="card c-coral frag"><h4>Standard error: 20 litres</h4><p class="small mb0">"Our estimate of the average, 490 litres, is typically within about 20 litres of the true average."</p><p class="small mb0"><b>Shrinks</b> with √n.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> "490 ± 20" without saying which of the two the 20 is.</div>
-  <aside class="notes"><p>Both sentences come from the sample of 100 in lab 1.2, step 5. Ask which sentence answers "how much water must the network deliver to one street?" (the first) and which answers "is this year's average different from last year's?" (the second).</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> "490 ± 20" without saying which of the two the 20 is.</div>
+  <aside class="notes"><p>Both sentences come from the sample of 100 in lab 1.2, step 5. The standard deviation shows first. Press 1: the standard error. Press 2: what goes wrong. Then ask which sentence answers "how much water must the network deliver to one street?" (the first) and which answers "is this year's average different from last year's?" (the second).</p></aside>
 </section>
 
 <section class="slide" id="sqrt-law-samples" data-lo="LO1" data-label="The price of precision">
-  <div class="kicker">Lab 1.2, step 4</div>
+  <div class="kicker">Planning a sample</div>
   <h2>Half the error costs four times the sample</h2>
   <div class="cols cols-2">
     <table class="t">
@@ -284,26 +297,23 @@ means = np.array([sample_mean(x, 50, gen)
       <tr><td class="num">400</td><td class="num">10.14</td><td class="num">202.8</td></tr>
     </table>
     <ul class="bullets">
-      <li>The last column is nearly constant: it is σ, 206.4.</li>
-      <li>From 25 to 400 households, 16 times the work, the error fell 4.1 times.</li>
-      <li>Precision has a price list. A manager can read it before the survey is commissioned.</li>
+      <li class="frag">The last column is nearly constant: it is σ, 206.4.</li>
+      <li class="frag">From 25 to 400 households, 16 times the work, the error fell 4.1 times.</li>
+      <li class="frag">Precision has a price list, readable before the survey is commissioned.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The planning use: "how many meters for an error of 5 litres?" is (206/5) squared, about 1,700. Let the room compute it. The checkpoint in the notebook asks the same with other numbers.</p></aside>
+  <aside class="notes"><p>Lab 1.2, step 4. The table shows first; ask what the last column is doing. Press 1: it is σ. Press 2: the cost, 16 times the work for 4.1 times less error. Press 3: the price list. The planning use: "how many meters for an error of 5 litres?" is (206/5) squared, about 1,700. Let the room compute it. The checkpoint in the notebook asks the same with other numbers.</p></aside>
 </section>
 
 <section class="slide" id="estimate-plus-minus" data-lo="LO1" data-label="A first interval">
   <div class="kicker">Where this leads</div>
   <h2>Estimate ± 2 standard errors is the first interval</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li>In lab 1.1, 94% of sample means lay within 57 litres of the truth: about 2 standard errors.</li>
-      <li>Turn it around: the truth lies within 2 standard errors of most sample means.</li>
-      <li>For the sample of 100: 490 ± 2 × 20, from 450 to 530 litres; the truth, 470.4, is inside.</li>
-    </ul>
-    <div class="card c-purple"><h4>Not every statistic has a formula</h4><p class="small mb0">The median's standard error at n = 100 is 25.5 litres by simulation. Day 2 gets it from one sample by resampling.</p></div>
-  </div>
-  <aside class="notes"><p>Do not call it a confidence interval yet and do not define 95%: Day 2, session 2 does that and tests the claim. The point here is the direction of the argument, from "samples land near the truth" to "the truth is near my sample".</p></aside>
+  <ul class="bullets">
+    <li>94% of the 1,000 sample means of session 1 lay within 57 litres of the truth: about 2 standard errors.</li>
+    <li class="frag">Turn it around: the truth lies within 2 standard errors of most sample means.</li>
+    <li class="frag">For the sample of 100: 490 ± 2 × 20, from 450 to 530 litres; the truth, 470.4, is inside.</li>
+  </ul>
+  <aside class="notes"><p>The first line recalls session 1. Press 1: the turn of the argument, from "samples land near the truth" to "the truth is near my sample". Press 2: the first interval, and the truth inside it. Do not call it a confidence interval yet and do not define 95%: Day 2, session 2 does that and tests the claim. Not every statistic has a formula: the standard error of the middle value of 100 households is 25.5 litres by simulation, and Day 2 gets it from one sample. Keep that for session 3 and Day 2.</p></aside>
 </section>
 
 <section class="slide" id="check-sd-or-se" data-lo="LO1">
@@ -331,7 +341,7 @@ means = np.array([sample_mean(x, 50, gen)
 
 <section class="slide" id="repairs-are-skewed" data-lo="LO1 LO2" data-label="Skew">
   <div class="kicker">A different kind of data</div>
-  <h2>Repair times are skewed: most are short, a few are very long</h2>
+  <h2>Repair times are <dfn data-term="skewed|skew">skewed</dfn>: most are short, a few are very long</h2>
   <div class="cols cols-32">
     <div class="figure">
 <!--FIG:repairs_hist-->
@@ -383,12 +393,12 @@ means = np.array([sample_mean(x, 50, gen)
       <div class="caption">All 12,000 leak repairs of the year.</div>
     </div>
     <ul class="bullets">
-      <li>Median 6.5 hours, mean 9.9 hours.</li>
-      <li>70% of repairs are shorter than the mean.</li>
-      <li>Durations, costs, waiting times and consumption in litres are usually skewed like this.</li>
+      <li>The <dfn>median</dfn>, the middle repair once sorted: 6.5 hours. The mean: 9.9 hours.</li>
+      <li class="frag">70% of repairs are shorter than the mean.</li>
+      <li class="frag">Durations, costs, waiting times and consumption in litres are usually skewed like this.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Population numbers from repairs.csv. Ask which of the two numbers a customer would call "typical". When seven repairs in ten are shorter than the "average", the average is a poor word for typical.</p></aside>
+  <aside class="notes"><p>Population numbers from repairs.csv. The histogram, its two lines and the two numbers show first; the heading names the shape. Ask which of the two numbers a customer would call "typical" before press 1. Press 1: seven repairs in ten are shorter than the "average", so the average is a poor word for typical. Press 2: this shape is the rule for durations and costs, not the exception.</p></aside>
 </section>
 
 <section class="slide" id="mean-follows-tail" data-lo="LO1" data-label="Balance point and middle">
@@ -396,33 +406,33 @@ means = np.array([sample_mean(x, 50, gen)
   <h2>The mean is a balance point; the median is the middle ticket</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>Mean</h4><p class="small mb0">Every hour of every ticket counts, so one long ticket moves it. Mean × count = total hours.</p></div>
-    <div class="card c-teal"><h4>Median</h4><p class="small mb0">The middle ticket. Only the order counts: a ticket of 50 hours and one of 2,000 pull equally.</p></div>
+    <div class="card c-teal frag"><h4>Median</h4><p class="small mb0">The middle ticket. Only the order counts: a ticket of 50 hours and one of 2,000 pull equally.</p></div>
   </div>
-  <p class="small mt">Sample of 200 regular repairs (lab 1.3): mean 8.11 hours, median 6.40 hours, 63% of repairs shorter than the mean.</p>
-  <aside class="notes"><p>The line "mean times count equals total" matters later in the session: it is the reason the mean cannot simply be abandoned.</p></aside>
+  <p class="small mt frag">Sample of 200 regular repairs: mean 8.11 hours, median 6.40 hours, 63% of repairs shorter than the mean.</p>
+  <aside class="notes"><p>The mean shows first. Press 1: the median. Press 2: the sample of lab 1.3. The line "mean times count equals total" matters later in the session: it is the reason the mean cannot simply be abandoned.</p></aside>
 </section>
 
 <section class="slide" id="one-open-ticket" data-lo="LO1" data-label="One ticket">
-  <div class="kicker">Lab 1.3, step 2</div>
+  <div class="kicker">One extreme value</div>
   <h2>One ticket left open for two months nearly doubles the mean</h2>
   <div class="cols cols-2">
     <table class="t">
       <tr><th></th><th class="num">mean, hours</th><th class="num">median, hours</th></tr>
       <tr><td>200 regular repairs</td><td class="num">8.11</td><td class="num">6.40</td></tr>
-      <tr class="hl"><td>plus one ticket of 1,450 hours</td><td class="num">15.28</td><td class="num">6.50</td></tr>
-      <tr><td>the move</td><td class="num">+7.17</td><td class="num">+0.10</td></tr>
+      <tr class="hl frag" data-frag="b"><td>plus one ticket of 1,450 hours</td><td class="num">15.28</td><td class="num">6.50</td></tr>
+      <tr class="frag" data-frag="b"><td>the move</td><td class="num">+7.17</td><td class="num">+0.10</td></tr>
     </table>
     <ul class="bullets">
-      <li>The crew finished in an afternoon. Nobody closed the ticket.</li>
-      <li>Twelve such tickets sit among the utility's 12,000 repairs, from 598 to 2,090 hours.</li>
-      <li>In the whole population they lift the mean from 8.86 to 9.86 hours and leave the median at 6.5.</li>
+      <li class="frag">The crew finished in an afternoon. Nobody closed the ticket.</li>
+      <li class="frag">Twelve such tickets sit among the utility's 12,000 repairs, from 598 to 2,090 hours.</li>
+      <li class="frag">In the whole population they lift the mean from 8.86 to 9.86 hours and leave the median at 6.5.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Solution run of lab 1.3. The headline "average repair time rose from 8 to 15 hours" would be written about a month in which one clerk forgot one ticket. Ask the room what they would check before forwarding such a headline.</p></aside>
+  <aside class="notes"><p>Solution run of lab 1.3, step 2. The 200 regular repairs show first. Press 1: one more ticket, and how far each summary moves. Press 2: what the ticket really was. Press 3: how many such tickets the utility has. Press 4: their effect on the whole population. The headline "average repair time rose from 8 to 15 hours" would be written about a month in which one clerk forgot one ticket. Ask the room what they would check before forwarding such a headline.</p></aside>
 </section>
 
 <section class="slide" id="sweep-extreme" data-lo="LO1" data-label="The sweep">
-  <div class="kicker">Lab 1.3, step 3</div>
+  <div class="kicker">Mean against median</div>
   <h2>The mean follows the extreme value without limit; the median stops caring</h2>
   <table class="t">
     <tr><th class="num">the extra ticket, hours</th><th class="num">10</th><th class="num">50</th><th class="num">100</th><th class="num">500</th><th class="num">1,000</th><th class="num">2,000</th></tr>
@@ -430,23 +440,23 @@ means = np.array([sample_mean(x, 50, gen)
     <tr><td>median of the 201 repairs</td><td class="num">6.50</td><td class="num">6.50</td><td class="num">6.50</td><td class="num">6.50</td><td class="num">6.50</td><td class="num">6.50</td></tr>
   </table>
   <ul class="bullets mt">
-    <li>Each extra hour on the one ticket adds 1/201 of an hour to the mean.</li>
-    <li>It takes 27 such tickets, 12% of the sample, to move the median by one hour (stretch).</li>
+    <li class="frag">Each extra hour on the one ticket adds 1/201 of an hour to the mean.</li>
+    <li class="frag">It takes 27 such tickets, 12% of the sample, to move the median by one hour.</li>
   </ul>
-  <aside class="notes"><p>The word for this property is robustness. The median tolerates up to half the data being wild; the mean tolerates none. Do not oversell it: robust is not the same as correct for every question, which is the next slide.</p></aside>
+  <aside class="notes"><p>Lab 1.3, step 3. The table shows first. Press 1: why the mean moves without limit. Press 2: what it takes to move the median (the stretch of the lab). The word for this property is robustness. The median tolerates up to half the data being wild; the mean tolerates none. Do not oversell it: robust is not the same as correct for every question, which is the next slide.</p></aside>
 </section>
 
 <section class="slide" id="which-summary" data-lo="LO1" data-label="Which summary">
-  <div class="kicker">Lab 1.3, steps 4 and 5</div>
+  <div class="kicker">Choosing a summary</div>
   <h2>The question decides the summary</h2>
   <table class="t">
     <tr><th>The question</th><th>The summary</th><th>Why</th></tr>
     <tr><td>How long does a typical repair take?</td><td><b>Median</b></td><td>Half the repairs are shorter, half longer</td></tr>
-    <tr><td>How many crew hours do we pay for?</td><td><b>Mean</b></td><td>A total is the mean times the count</td></tr>
-    <tr><td>A stable mean when a few records are suspect?</td><td><b>Trimmed mean</b></td><td>Drops the top and bottom 5%: 7.29 hours, and 7.37 with the open ticket</td></tr>
+    <tr class="frag"><td>How many crew hours do we pay for?</td><td><b>Mean</b></td><td>A total is the mean times the count</td></tr>
+    <tr class="frag"><td>A stable mean when a few records are suspect?</td><td><dfn>Trimmed mean</dfn></td><td>Drops the top and bottom 5%: 7.29 hours, and 7.37 with the open ticket</td></tr>
   </table>
-  <div class="callout warn mt"><b>What goes wrong.</b> Deleting the long tickets in silence. An extreme value is reported and explained, then kept or set aside in the open.</div>
-  <aside class="notes"><p>Statistics cannot say whether the 1,450 hours is an error; the crew log can. The analyst's duty is to make the choice visible: "12 tickets closed late, shown separately". Session 4 turns this into the rules of an honest description.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Deleting the long tickets in silence. An extreme value is reported and explained, then kept or set aside in the open.</div>
+  <aside class="notes"><p>Lab 1.3, steps 4 and 5. One question per press: read the question in each row aloud and let the room name the summary before it shows. Press 1: crew hours, the mean. Press 2: a stable mean, the trimmed mean, with its two numbers. Press 3: what goes wrong. Statistics cannot say whether the 1,450 hours is an error; the crew log can. The analyst's duty is to make the choice visible: "12 tickets closed late, shown separately". Session 4 turns this into the rules of an honest description.</p></aside>
 </section>
 
 <section class="slide" id="skew-and-inference" data-lo="LO2" data-label="Skew and inference">
@@ -454,10 +464,10 @@ means = np.array([sample_mean(x, 50, gen)
   <h2>Skew makes the mean a harder target for inference too</h2>
   <ul class="bullets">
     <li>A sample of 40 repairs usually contains none of the rare long tickets, so its mean runs low and its standard error looks small.</li>
-    <li>Intervals for the mean then miss the truth more often than they promise. Lab 2.2 counts how often.</li>
-    <li>The median has no σ/√n formula. Lab 2.1 gets its interval by resampling.</li>
+    <li class="frag">Intervals for the mean then miss the truth more often than they promise. Day 2 counts how often.</li>
+    <li class="frag">The median has no σ/√n formula. Day 2 gets its interval from the sample itself.</li>
   </ul>
-  <aside class="notes"><p>A bridge slide: no new numbers, a promise of two labs. If time is short, say the three lines and move to the checkpoint.</p></aside>
+  <aside class="notes"><p>A bridge slide: no new numbers, a promise of two labs (2.1 for the median, 2.2 for the count). Press 1: intervals that miss. Press 2: the median's missing formula. If time is short, say the three lines and move to the checkpoint.</p></aside>
 </section>
 
 <section class="slide" id="check-which-summary" data-lo="LO1">
@@ -484,7 +494,7 @@ means = np.array([sample_mean(x, 50, gen)
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
 <section class="slide" id="five-numbers" data-lo="LO1" data-label="Five numbers">
-  <div class="kicker">Lab 1.4, step 1</div>
+  <div class="kicker">Describing skewed data</div>
   <h2>Five numbers describe a skewed sample without pretending it is a bell</h2>
   <div class="cols cols-2">
     <table class="t">
@@ -496,28 +506,29 @@ means = np.array([sample_mean(x, 50, gen)
       <tr><td>maximum</td><td class="num">663.5</td></tr>
     </table>
     <ul class="bullets">
-      <li>The <b>interquartile range</b>, 6.7 hours, is the width of the middle half.</li>
-      <li>The same sample as "mean ± SD": 10.4 ± 38.4 hours, a range that starts below zero.</li>
-      <li>The maximum is one late-entry ticket. The five numbers show it without being bent by it.</li>
+      <li>A quarter of the repairs lie below the first <dfn>quartile</dfn>, a quarter above the third.</li>
+      <li class="frag">The <dfn>interquartile range</dfn>, 6.7 hours, is the width of the middle half.</li>
+      <li class="frag">The same sample as "mean ± SD": 10.4 ± 38.4 hours, a range that starts below zero.</li>
+      <li class="frag">The maximum is one late-entry ticket. The five numbers show it without being bent by it.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Solution run of lab 1.4 on a sample of 300 that happens to contain one late-entry ticket. Mean plus or minus SD is a habit from symmetric data; on skewed data it describes nothing that exists.</p></aside>
+  <aside class="notes"><p>Solution run of lab 1.4, step 1, on a sample of 300 that happens to contain one late-entry ticket. The five numbers and what a quartile is show first. Press 1: the width of the middle half. Ask what "mean plus or minus SD" would say before press 2: a habit from symmetric data, which on skewed data describes nothing that exists. Press 3: the maximum, shown without bending the rest.</p></aside>
 </section>
 
 <section class="slide" id="histogram-choices" data-lo="LO1" data-label="Histogram choices">
-  <div class="kicker">Lab 1.4, steps 2 and 3</div>
+  <div class="kicker">Drawing a histogram</div>
   <h2>A histogram is a set of choices: state them</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Bin width</h4><p class="small mb0">2 hours here. Too wide hides the peak; too narrow draws noise.</p></div>
-    <div class="card c-cyan"><h4>Where the axis ends</h4><p class="small mb0">The plot stops at 40 hours. The title says "4 longer than 40 hours not shown".</p></div>
-    <div class="card c-coral"><h4>Plain or log axis</h4><p class="small mb0">On a log axis all 300 fit, and the late ticket stands apart.</p></div>
+    <div class="card c-cyan frag"><h4>Where the axis ends</h4><p class="small mb0">The plot stops at 40 hours. The title says "4 longer than 40 hours not shown".</p></div>
+    <div class="card c-coral frag"><h4>Plain or log axis</h4><p class="small mb0">On a log axis all 300 fit, and the late ticket stands apart.</p></div>
   </div>
-  <div class="callout tip mt"><b>Rule.</b> The caption lets a reader redraw the picture: count, bin width, axis, what is left out.</div>
-  <aside class="notes"><p>Demonstrate in the notebook: change the bin width from 2 to 10 hours and to 0.25 hours and let the room say which picture they would trust. The log histogram is the more truthful picture of a duration and the harder one for a manager to read; show both.</p></aside>
+  <div class="callout tip mt frag"><b>Rule.</b> The caption lets a reader redraw the picture: count, bin width, axis, what is left out.</div>
+  <aside class="notes"><p>Lab 1.4, steps 2 and 3. One choice per press. The bin width shows first: demonstrate in the notebook, change it from 2 to 10 hours and to 0.25 hours and let the room say which picture they would trust. Press 1: where the axis ends. Press 2: plain or log axis; the log histogram is the more truthful picture of a duration and the harder one for a manager to read, so show both. Press 3: the rule for the caption.</p></aside>
 </section>
 
 <section class="slide" id="groups-with-counts" data-lo="LO1" data-label="Groups with counts">
-  <div class="kicker">Lab 1.4, step 4</div>
+  <div class="kicker">Comparing groups</div>
   <h2>A group summary always carries its count</h2>
   <div class="cols cols-2">
     <table class="t">
@@ -526,50 +537,50 @@ means = np.array([sample_mean(x, 50, gen)
       <tr><td>B</td><td class="num">150</td><td class="num">7.5</td><td class="num">4.7 to 11.6</td></tr>
     </table>
     <ul class="bullets">
-      <li>B's median is 2.3 hours higher in this sample.</li>
-      <li>A description shows the gap, not whether it beats the luck of 300 tickets.</li>
-      <li>That judgement needs an interval (Day 2) and a test (Day 3).</li>
+      <li class="frag">B's median is 2.3 hours higher in this sample.</li>
+      <li class="frag">A description shows the gap, not whether it beats the luck of 300 tickets.</li>
+      <li class="frag">That judgement needs an interval (Day 2) and a test (Day 3).</li>
     </ul>
   </div>
-  <aside class="notes"><p>The true medians are 5.9 and 7.3 hours, a gap of 1.4: this sample overstates it. Do not reveal that yet unless asked; lab 2.4 puts an interval on the gap and compares it with the truth.</p></aside>
+  <aside class="notes"><p>Lab 1.4, step 4. The table shows first. Press 1: the gap. Ask whether the gap is real before press 2: a description cannot say. Press 3: what can. The true medians are 5.9 and 7.3 hours, a gap of 1.4: this sample overstates it. Do not reveal that yet unless asked; lab 2.4 puts an interval on the gap and compares it with the truth.</p></aside>
 </section>
 
 <section class="slide" id="small-counts" data-lo="LO1 LO6" data-label="Small counts">
-  <div class="kicker">Lab 1.4, stretch</div>
+  <div class="kicker">Small groups</div>
   <h2>By district only, and not when the count is small</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>The utility reports by district or contractor, never by household.</li>
-      <li>A district's number is withheld when it rests on fewer than 20 repairs.</li>
-      <li>In the sample of 300, that withholds 24 of the 29 districts that appear.</li>
+      <li class="frag">A district's number is withheld when it rests on fewer than 20 repairs.</li>
+      <li class="frag">In the sample of 300, that withholds 24 of the 29 districts that appear.</li>
     </ul>
-    <div class="card c-coral"><h4>Two reasons, one rule</h4><p class="small mb0"><b>Statistics:</b> a median of 8 tickets jumps with every new ticket.</p><p class="small mb0"><b>Protection:</b> in a small district a number can point at single households.</p></div>
+    <div class="card c-coral frag"><h4>Two reasons, one rule</h4><p class="small mb0"><b>Statistics:</b> a median of 8 tickets jumps with every new ticket.</p><p class="small mb0"><b>Protection:</b> in a small district a number can point at single households.</p></div>
   </div>
-  <aside class="notes"><p>The threshold of 20 is the course's working rule for the labs, not a quotation from a regulation. The statistical half of the argument returns in lab 3.4 and in lab 4.2: the smallest districts give the most extreme estimates by chance.</p></aside>
+  <aside class="notes"><p>The stretch of lab 1.4. The reporting rule shows first. Press 1: the threshold. Press 2: what it withholds in this sample. Ask why the utility would accept losing so many districts before press 3: two reasons, one rule. The threshold of 20 is the course's working rule for the labs, not a quotation from a regulation. The statistical half of the argument returns in lab 3.4 and in lab 4.2: the smallest districts give the most extreme estimates by chance.</p></aside>
 </section>
 
 <section class="slide" id="honest-description" data-lo="LO1 LO6" data-label="An honest description">
-  <div class="kicker">Lab 1.4, step 5</div>
+  <div class="kicker">The description</div>
   <h2>An honest description can be checked line by line</h2>
   <div class="card tint c-navy"><p class="mb0">"We looked at <b>300</b> leak repairs drawn at random from the utility's <b>12,000</b> repairs of the year. The median repair took <b>6.2</b> hours; the middle half took between <b>3.7</b> and <b>10.4</b> hours. <b>One</b> ticket in the sample was closed in the system weeks late and is reported separately; the longest regular repair took 42.8 hours. These numbers describe the 300 sampled repairs, by contractor and never by household."</p></div>
   <div class="cols cols-4 mt">
-    <div class="card flat c-teal"><h4>Count</h4><p class="small mb0">300 of 12,000</p></div>
-    <div class="card flat c-cyan"><h4>Middle and spread</h4><p class="small mb0">median, quartiles</p></div>
-    <div class="card flat c-coral"><h4>Exclusions</h4><p class="small mb0">named, not hidden</p></div>
-    <div class="card flat c-purple"><h4>Population</h4><p class="small mb0">what the sample stands for</p></div>
+    <div class="card flat c-teal frag" data-frag="a"><h4>Count</h4><p class="small mb0">300 of 12,000</p></div>
+    <div class="card flat c-cyan frag" data-frag="a"><h4>Middle and spread</h4><p class="small mb0">median, quartiles</p></div>
+    <div class="card flat c-coral frag" data-frag="b"><h4>Exclusions</h4><p class="small mb0">named, not hidden</p></div>
+    <div class="card flat c-purple frag" data-frag="b"><h4>Population</h4><p class="small mb0">what the sample stands for</p></div>
   </div>
-  <aside class="notes"><p>The four cards are the checklist the notebook applies to each participant's paragraph. What the paragraph does not yet contain is any statement of uncertainty: it describes the 300, not the 12,000. Tomorrow adds the interval. The capstone brief opens with exactly such a paragraph.</p></aside>
+  <aside class="notes"><p>Lab 1.4, step 5. The paragraph shows first: read it aloud, and ask the room what a reader could check in it. Press 1: the count, the middle and the spread. Press 2: the exclusion and the population. The four cards are the checklist the notebook applies to each participant's paragraph. What the paragraph does not yet contain is any statement of uncertainty: it describes the 300, not the 12,000. Tomorrow adds the interval. The capstone brief opens with exactly such a paragraph.</p></aside>
 </section>
 
 <section class="slide" id="description-is-not-inference" data-lo="LO1" data-label="Describe, then infer">
-  <div class="kicker">The line between today and tomorrow</div>
+  <div class="kicker">Two kinds of statement</div>
   <h2>A description is about the sample; an inference is about the population</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Description, today</h4><p class="small mb0">"In these 300 repairs the median was 6.2 hours." True by arithmetic. No uncertainty needed.</p></div>
-    <div class="card c-coral"><h4>Inference, from tomorrow</h4><p class="small mb0">"The median of all 12,000 repairs is between two stated values." A claim that can be wrong, and whose error rate can be measured.</p></div>
+    <div class="card c-coral frag"><h4>Inference, from tomorrow</h4><p class="small mb0">"The median of all 12,000 repairs is between two stated values." A claim that can be wrong, and whose error rate can be measured.</p></div>
   </div>
-  <p class="small mt">The true median is 6.5 hours; the sample said 6.2. Tomorrow you count how often an interval admits the truth.</p>
-  <aside class="notes"><p>Close the content of Day 1 here. The move from the left card to the right card is the whole subject of the next three days.</p></aside>
+  <p class="small mt frag">The true median is 6.5 hours; the sample said 6.2. Tomorrow you count how often an interval admits the truth.</p>
+  <aside class="notes"><p>Close the content of Day 1 here. The description shows first. Press 1: the inference, a claim that can be wrong. Press 2: the truth beside the sample. The move from the left card to the right card is the whole subject of the next three days.</p></aside>
 </section>
 
 <section class="slide" id="check-honest-description" data-lo="LO1">
@@ -597,10 +608,10 @@ means = np.array([sample_mean(x, 50, gen)
   <h2>What to keep</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>A statistic varies</h4><p class="small mb0">One sample is one draw of many. The sampling distribution shows all the draws you did not get.</p></div>
-    <div class="card c-cyan"><h4>The standard error measures it</h4><p class="small mb0">The spread of a statistic, s / √n for a mean, from one sample. Not the standard deviation of households.</p></div>
-    <div class="card c-coral"><h4>Describe before you infer</h4><p class="small mb0">Median and quartiles for skewed data, the count, the exclusions, the population.</p></div>
+    <div class="card c-cyan frag"><h4>The standard error measures it</h4><p class="small mb0">The spread of a statistic, s / √n for a mean, from one sample. Not the standard deviation of households.</p></div>
+    <div class="card c-coral frag"><h4>Describe before you infer</h4><p class="small mb0">Median and quartiles for skewed data, the count, the exclusions, the population.</p></div>
   </div>
-  <aside class="notes"><p>Ask one participant for the difference between a standard deviation and a standard error in one sentence each. If it does not come easily, start Day 2 with the checkpoint of session 2 again.</p></aside>
+  <aside class="notes"><p>One card per press, one per idea of the day; ask the room for each idea before its card shows. Ask one participant for the difference between a standard deviation and a standard error in one sentence each. If it does not come easily, start Day 2 with the checkpoint of session 2 again.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
