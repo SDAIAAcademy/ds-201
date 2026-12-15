@@ -201,4 +201,4 @@ An inference brief on one of three synthetic questions or an approved public dat
 
 SDAIA Academy · Data Science Track · Statistical Inference by Simulation
 
-Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit cdea12a
+Course version 2027.2.0 · engine 1.0.4 · built 2026-12-14 · commit cdea12a
