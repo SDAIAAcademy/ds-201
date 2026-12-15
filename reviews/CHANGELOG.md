@@ -1,5 +1,16 @@
 # Changes
 
+## 2027.4.0 (2026-12-16)
+
+Teaching standard of 15 Dec 2026: the course stands alone, every term is introduced before it is used, and slides reveal in speaking order.
+
+- Added: the course map (`course-map`) and an opening refresher (`course-assumes`: standard deviation, histogram, seed) after the agenda of day 1; a recap callout of the least-squares line on `day4#planning-question`.
+- Changed: each of the 54 terms of the course is introduced once with `<dfn>`, where the room first meets it, and `course.json` lists them in `"terms"`. Uses before the definition were reworded, for example "Skewed to the right" on `three-distributions`, "resampling" on day 1, "p-value" on `day2#next`, "effect size" on `five-misreadings`, "power" on `p-is-not-prob-null`, "estimand" on `forking-paths`, and pairing, confounder and non-response on `day3#next`.
+- Changed: predict slides have a neutral heading and the result as a reveal (`bigger-sample`, `coverage-results`, `unit-coverage`, `p-is-not-prob-null`, `false-alarms-expected`, `unpaired-hides`, `slope-moved`, `what-weighting-cannot`, `precision-reweighted`). Breadcrumbs that named a term early or gave an answer away were renamed (`null-distribution`, `forking-paths`, `unpaired-hides`, `expected-value`).
+- Changed: content slides reveal step by step and their speaker notes follow the presses; kickers name the idea instead of the lab step, and lab references moved to the notes.
+- Changed: pointers to other courses left the slides: the FN-103 card of `se-is-a-spread` and the DS-302 callout of `which-correction` are in the notes, and lab 4.3 no longer names FN-103 (one markdown line in `labs/_src/D4_3_residuals_confounding.py` and both notebooks).
+- Kept: slide ids, `data-lo`, checkpoint keys, measured numbers and the practice questions; every teaching day stays at most 2,600 words on screen.
+
 ## 2027.3.0 (2026-12-15)
 
 Catalog alignment: Day 4 teaches comparisons that the rest of the track does not, and regression is cut to one session.

@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-201",
   "code": "DS-201",
-  "version": "2027.3.0",
+  "version": "2027.4.0",
   "lang": "en",
   "title": {
     "en": "Statistical Inference by Simulation",
@@ -952,5 +952,6 @@
         }
       ]
     }
-  ]
+  ],
+  "terms": ["standard deviation|SD", "histogram", "seed", "population", "sample", "parameter", "statistic", "inference", "sampling distribution", "standard error|SE", "skewed|skew", "median", "trimmed mean", "quartile", "interquartile range", "resample|resampling|resampled|resamples", "with replacement", "bootstrap", "bootstrap distribution", "percentile interval", "coverage", "confidence interval", "t interval", "two-stage sample|two-stage", "resampling unit", "stratified sample|stratified", "design weight", "null hypothesis|null", "permutation test", "p-value", "statistically significant|statistical significance|significant", "t-test|t test", "effect size", "practical significance", "standardised effect size|standardised effect|standardised", "Type I error", "Type II error", "power|powered", "family-wise error rate|family-wise error|family-wise", "false discovery rate|false discovery", "paired t-test|paired t test|paired test", "absolute change", "relative change", "percentage point|percentage points", "expected value", "funnel plot", "least-squares line|least squares", "robust standard error|robust standard errors", "residual", "confounding|confounder|confounders|confounded", "non-response|non-respondent|non-respondents", "stratum|strata", "self-selected|self-selection", "estimand"]
 }
