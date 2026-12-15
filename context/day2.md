@@ -1,7 +1,7 @@
 ---
 course: "Statistical Inference by Simulation"
 code: "DS-201"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -36,7 +36,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Review of Day 1*
 
-**Question:** From 100 households: mean 490 litres, standard deviation 200, standard error 20. Zulal reads 400 households next time. What do you expect?
+**Question:** From 100 households: mean 490 litres, standard deviation 200, standard error 20. The case organisation, a regional water utility, reads 400 households next time. What do you expect?
 
 - A. Standard deviation about 100, standard error about 20
 - B. Standard deviation about 200, standard error about 10
@@ -57,7 +57,6 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *The problem*
 
-- Yesterday's sampling distributions came from drawing 1,000 samples from the population.
 - In real work you can afford one sample. The other 999 do not exist.
 - For a mean, a formula fills the gap: s / √n. For a median, a ratio or a slope there is often none.
 
@@ -168,7 +167,7 @@ Bootstrap the median repair time from one sample of 150 repairs, read the percen
 - **The promise.** "Use this method on many studies and about 95 in 100 of the intervals it produces will contain the true value." That share is the **coverage**.
 - **Not the promise.** "There is a 95% chance that the truth is between 5.0 and 7.5." The truth is a fixed number. This one interval contains it or it does not.
 
-> **At Zulal the promise can be checked.** Draw 500 studies, build 500 intervals, count how many contain the truth.
+> **At the utility the promise can be checked:** 500 studies, 500 intervals, a count.
 
 #### [day2#two-methods] Two ways to an interval for a mean
 
@@ -177,7 +176,7 @@ Bootstrap the median repair time from one sample of 150 repairs, read the percen
 - **The t interval.** mean ± t × s / √n, with t about 2.02 for 40 tickets. Symmetric by construction. One study of 40: **5.83 to 10.76** hours.
 - **The bootstrap interval.** Percentiles of 1,000 resampled means. Follows the skew of the sample. The same study: **6.16 to 10.91** hours.
 
-Mean of the 40 tickets: 8.29 hours. True mean of tickets closed on time: 8.86 hours. Both intervals contain it, in this study.
+Mean of the 40 tickets: 8.29 hours; true mean of tickets closed on time: 8.86. Both intervals contain it.
 
 #### [day2#coverage-loop] Coverage is measured by a loop and a count
 
@@ -286,7 +285,7 @@ Run 500 studies of 40 repairs, count how often a t interval and a percentile boo
 *The hidden assumption*
 
 - Households of one district share the same pipes, crews and service office.
-- Another survey would have visited six **other districts**. That is the largest source of variation, and the rows alone do not show it.
+- Another survey would have visited six **other districts**: the largest source of variation, which the rows alone do not show.
 
 - **The estimate.** 6.60 from this sample. Truth, all 9,000 responses: 6.67. The question is the width of the interval.
 
@@ -356,8 +355,8 @@ With 60 responses in every district, the mean of a resample of districts is the 
 
 N: households on file. n: households drawn. N / n: the design weight. Mean: sample mean consumption, litres a day.
 
-- Planners need a figure for the largest households, which are 2.3% of the region: a plain random 400 would hold about 9 of them.
-- So the design draws 150 of them on purpose. Good design for the group; a trap for the regional mean.
+- The largest households are 2.3% of the region: a plain random 400 would hold about 9.
+- So the design draws 150 on purpose: good for the group, a trap for the regional mean.
 
 #### [day2#design-weights] Weight each row by N / n and the regional mean comes back
 
@@ -371,13 +370,13 @@ N: households on file. n: households drawn. N / n: the design weight. Mean: samp
 
 - **The weighted mean.** (12.1 × 150 × 970.5 + 312.8 × 250 × 460.7) ÷ (12.1 × 150 + 312.8 × 250): each group counts as many households as it has on file. Over 1,000 such samples the plain mean averages 653.6 and the weighted 470.1.
 
-> **Not more data, a different question.** The plain mean answers "the average of the rows I happened to draw"; the weighted mean answers the regional question. Weights go with every row into every resample.
+> **Not more data, a different question.** The plain mean averages the rows drawn; the weighted mean answers the regional question. Weights go with every row into every resample.
 
 #### [day2#check-unit] What is the unit to resample?
 
 *Checkpoint*
 
-**Question:** To estimate mean water pressure, Zulal picks 25 streets at random and measures the pressure at 8 houses on each: 200 readings. Which bootstrap gives an honest interval for the mean?
+**Question:** To estimate mean water pressure, the utility picks 25 streets at random and measures the pressure at 8 houses on each: 200 readings. Which bootstrap gives an honest interval for the mean?
 
 - A. Resample the 200 readings
 - B. Resample 8 readings within each street

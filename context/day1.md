@@ -1,7 +1,7 @@
 ---
 course: "Statistical Inference by Simulation"
 code: "DS-201"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -32,7 +32,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 3 · Skew, outliers and the median**: Repair times are skewed: the mean follows the tail and the median stays with the typical repair
 - **Session 4 · Describing a sample honestly**: A description a reader can trust: five numbers, a histogram with its choices stated, the count and what was left out
 
-#### [day1#the-utility] Zulal Water Utility: a population you can see whole
+#### [day1#the-utility] A regional water utility: a population you can see whole
 
 *The case study*
 
@@ -41,7 +41,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **9,000** survey responses, scored 1 to 10
 - **30** districts, from 700 to 10,079 households
 
-You work as a **junior analyst**. The **head of customer operations** asks the questions. The maintenance contracts lead owns the two repair contracts, the district performance analyst writes the district report, and the data protection officer guards the data. The utility, its people and every record are fictional and generated with a fixed seed.
+You work as a **junior analyst**. The **head of customer operations** asks the questions. The maintenance contracts lead owns the repair contracts; the district performance analyst writes the district report. Everything is fictional and generated with a fixed seed.
 
 #### [day1#method] Compute the inference, then check it against the truth
 
@@ -61,12 +61,12 @@ You work as a **junior analyst**. The **head of customer operations** asks the q
 
 *Before the first lab*
 
-- **Setup check.** Open `00_setup_check.ipynb` in Colab or locally and run all cells. It imports the libraries, reads the four population files and prints their row counts.
+- **Setup check.** Open `00_setup_check.ipynb` in Colab or locally and run all cells.
   ```text
   uv sync
   uv run jupyter lab
   ```
-- **Treated as personal data.** The survey is synthetic, and the course still handles it as personal data under the Personal Data Protection Law:
+- **Treated as personal data.** The survey is synthetic but handled as personal data under the Personal Data Protection Law:
   - households appear only as pseudonymised keys
   - results are reported by district or contractor, never by household
   - every conclusion names the population it applies to
@@ -120,8 +120,8 @@ Figure: 1,000 samples of 50 households each. One bar counts samples, not househo
 *Do not mix them up*
 
 - **The population.** 80,000 households, from 30 to 1,536 litres a day. Standard deviation 206 litres. Skewed to the right.
-- **One sample.** 50 households. Looks like a rough copy of the population. Its standard deviation is near 206 too.
-- **The sampling distribution.** Means of many samples. Standard deviation 29.6 litres. Bell-shaped. You never see it in real work.
+- **One sample.** 50 households, a rough copy of the population. Standard deviation near 206 too.
+- **The sampling distribution.** Means of many samples. Standard deviation 29.6 litres. Never seen in real work.
 
 > **What goes wrong.** A report quotes the narrow third spread as if it described households, or the wide first one as if it described the estimate.
 
@@ -197,10 +197,9 @@ Draw one sample of 50 households, then 1,000 of them, and plot the 1,000 mean co
 *A name for the spread*
 
 - It is the spread of the sampling distribution: 29.6 litres for the mean of 50 households.
-- It says how far an estimate typically lands from the truth.
 - Every statistic has one: a mean, a median, a difference, a slope.
 
-- **You met a cousin in FN-103.** The Monte Carlo error of a simulated average was a spread divided by √N. The standard error of a sample mean is the same idea, with households in place of simulated months.
+- **You met a cousin in FN-103.** The Monte Carlo error of a simulated average was a spread divided by √N: the same idea.
 
 #### [day1#se-by-simulation] By simulation: draw 2,000 samples at each size and measure
 
@@ -241,7 +240,7 @@ def simulated_se(x, n, reps, gen):
 - **Standard deviation: 200 litres.** "Households differ a lot: a typical household is about 200 litres away from the sample mean of 490." **Does not shrink** when you read more meters.
 - **Standard error: 20 litres.** "Our estimate of the average, 490 litres, is typically within about 20 litres of the true average." **Shrinks** with √n.
 
-> **What goes wrong.** "490 ± 20" printed without a word on which of the two the 20 is. Always name it.
+> **What goes wrong.** "490 ± 20" without saying which of the two the 20 is.
 
 #### [day1#sqrt-law-samples] Half the error costs four times the sample
 
@@ -263,9 +262,9 @@ def simulated_se(x, n, reps, gen):
 
 - In lab 1.1, 94% of sample means lay within 57 litres of the truth: about 2 standard errors.
 - Turn it around: the truth lies within 2 standard errors of most sample means.
-- For the sample of 100: 490 ± 2 × 20, from 450 to 530 litres. The truth, 470.4, is inside.
+- For the sample of 100: 490 ± 2 × 20, from 450 to 530 litres; the truth, 470.4, is inside.
 
-- **Not every statistic has a formula.** The median's standard error at n = 100 is 25.5 litres by simulation (lab 1.2, stretch). No σ/√n gives it. Day 2 gets it from one sample by resampling.
+- **Not every statistic has a formula.** The median's standard error at n = 100 is 25.5 litres by simulation. Day 2 gets it from one sample by resampling.
 
 #### [day1#check-sd-or-se] Which number answers the manager?
 
@@ -317,10 +316,10 @@ Figure: All 12,000 leak repairs of the year.
 
 *Two meanings of "the middle"*
 
-- **Mean.** Add all hours, divide by the count. Every hour of every ticket counts, so one long ticket moves it. Mean × count = total hours.
-- **Median.** Sort the tickets, take the middle one. Only the order counts, so a ticket of 50 hours and one of 2,000 hours pull equally.
+- **Mean.** Every hour of every ticket counts, so one long ticket moves it. Mean × count = total hours.
+- **Median.** The middle ticket. Only the order counts: a ticket of 50 hours and one of 2,000 pull equally.
 
-Sample of 200 regular repairs (lab 1.3): mean 8.11 hours, median 6.40 hours, 63% of repairs shorter than the mean, longest 48.4 hours.
+Sample of 200 regular repairs (lab 1.3): mean 8.11 hours, median 6.40 hours, 63% of repairs shorter than the mean.
 
 #### [day1#one-open-ticket] One ticket left open for two months nearly doubles the mean
 
@@ -333,7 +332,7 @@ Sample of 200 regular repairs (lab 1.3): mean 8.11 hours, median 6.40 hours, 63%
 | the move | +7.17 | +0.10 |
 
 - The crew finished in an afternoon. Nobody closed the ticket.
-- Twelve such tickets sit among Zulal's 12,000 repairs, from 598 to 2,090 hours.
+- Twelve such tickets sit among the utility's 12,000 repairs, from 598 to 2,090 hours.
 - In the whole population they lift the mean from 8.86 to 9.86 hours and leave the median at 6.5.
 
 #### [day1#sweep-extreme] The mean follows the extreme value without limit; the median stops caring
@@ -424,11 +423,11 @@ Add one repair ticket left open for weeks to a sample of 200 repairs and measure
 
 *Lab 1.4, steps 2 and 3*
 
-- **Bin width.** 2 hours here. Too wide hides the peak; too narrow draws noise. Write the width on the axis.
+- **Bin width.** 2 hours here. Too wide hides the peak; too narrow draws noise.
 - **Where the axis ends.** The plot stops at 40 hours. The title says "4 longer than 40 hours not shown".
-- **Plain or log axis.** On a log axis all 300 fit. Skewness falls from 16.5 to 0.8, and the late ticket stands apart as its own group.
+- **Plain or log axis.** On a log axis all 300 fit, and the late ticket stands apart.
 
-> **Rule.** A reader should be able to redraw your picture from its caption: count, bin width, axis, what is left out.
+> **Rule.** The caption lets a reader redraw the picture: count, bin width, axis, what is left out.
 
 #### [day1#groups-with-counts] A group summary always carries its count
 
@@ -440,14 +439,14 @@ Add one repair ticket left open for weeks to a sample of 200 repairs and measure
 | B | 150 | 7.5 | 4.7 to 11.6 |
 
 - B's median is 2.3 hours higher in this sample.
-- A description shows the gap. It does not say whether the gap is more than the luck of 300 tickets.
+- A description shows the gap, not whether it beats the luck of 300 tickets.
 - That judgement needs an interval (Day 2) and a test (Day 3).
 
 #### [day1#small-counts] By district only, and not when the count is small
 
 *Lab 1.4, stretch*
 
-- Zulal reports by district or contractor, never by household.
+- The utility reports by district or contractor, never by household.
 - A district's number is withheld when it rests on fewer than 20 repairs.
 - In the sample of 300, that withholds 24 of the 29 districts that appear.
 
@@ -457,7 +456,7 @@ Add one repair ticket left open for weeks to a sample of 200 repairs and measure
 
 *Lab 1.4, step 5*
 
-- "We looked at **300** leak repairs drawn at random from Zulal's **12,000** repairs of the year. The median repair took **6.2** hours; the middle half took between **3.7** and **10.4** hours. **One** ticket in the sample was closed in the system weeks late and is reported separately; the longest regular repair took 42.8 hours. These numbers describe the 300 sampled repairs, by contractor and never by household."
+- "We looked at **300** leak repairs drawn at random from the utility's **12,000** repairs of the year. The median repair took **6.2** hours; the middle half took between **3.7** and **10.4** hours. **One** ticket in the sample was closed in the system weeks late and is reported separately; the longest regular repair took 42.8 hours. These numbers describe the 300 sampled repairs, by contractor and never by household."
 
 - **Count.** 300 of 12,000
 - **Middle and spread.** median, quartiles
@@ -471,7 +470,7 @@ Add one repair ticket left open for weeks to a sample of 200 repairs and measure
 - **Description, today.** "In these 300 repairs the median was 6.2 hours." True by arithmetic. No uncertainty needed.
 - **Inference, from tomorrow.** "The median of all 12,000 repairs is between two stated values." A claim that can be wrong, and whose error rate can be measured.
 
-The true median is 6.5 hours. The sample said 6.2. Tomorrow's interval has to be wide enough to admit 6.5, and you will count how often it is.
+The true median is 6.5 hours; the sample said 6.2. Tomorrow you count how often an interval admits the truth.
 
 #### [day1#check-honest-description] Which description would you sign?
 
@@ -482,7 +481,7 @@ The true median is 6.5 hours. The sample said 6.2. Tomorrow's interval has to be
 - A. Repairs took 10.4 ± 38.4 hours on average
 - B. Of 300 sampled repairs the median was 6.2 hours (quartiles 3.7 and 10.4); one late-entry ticket is listed apart
 - C. Repairs typically take about six hours
-- D. All of Zulal's repairs have a median of exactly 6.2 hours
+- D. All of the utility's repairs have a median of exactly 6.2 hours
 
 #### [day1#lab-1-4] Five numbers and a histogram
 

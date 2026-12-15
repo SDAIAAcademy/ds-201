@@ -1,7 +1,7 @@
 ---
 course: "Statistical Inference by Simulation"
 code: "DS-201"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -40,7 +40,7 @@ Data Science Track · 4 teaching days + capstone day · 8 min talk and demo · 4
 | Question and estimand | 15% |
 | Intervals and coverage | 25% |
 | Tests and effect sizes | 25% |
-| Regression and limits | 20% |
+| Comparison and limits | 20% |
 | Reproducibility | 15% |
 
 > **Every number comes with its interval and its unit.** An estimate without an interval is a guess, and an interval without a stated resampling unit cannot be checked.
@@ -96,7 +96,7 @@ Rerun the notebook from the raw file, check that the numbers match the brief, an
 
 - **Your brief stays yours:** keep the repository reproducible, and add the limit a colleague named today.
 - **Follow-up task, within two weeks:** an inference brief on a table of the national Open Data Platform (`labs/followup`).
-- **Next Academy course:** DS-302, Online Experiments and A/B Testing, for comparisons that are designed, not found.
+- **Next Academy course:** DS-205, Designing and Reading Experiments, for comparisons that are designed, not found.
 
 #### [capstone#thanks] Thank you
 

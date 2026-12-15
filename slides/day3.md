@@ -1,7 +1,7 @@
 ---
 course: "Statistical Inference by Simulation"
 code: "DS-201"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -30,7 +30,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 1 · A test is a shuffling rule**: The null hypothesis is a rule for shuffling labels; the p-value counts how often the rule beats your result
 - **Session 2 · p-values and their misreadings**: What a p-value says, the misreadings found in reports, and how a simulation with the truth known settles them
 - **Session 3 · Effect size and practical significance**: How big, and does it matter: an effect with its interval set against the threshold the business named
-- **Session 4 · Thirty districts, many false alarms**: Test 30 districts and some will cross 0.05 by chance: family-wise error, false discovery rate and where small districts land
+- **Session 4 · Thirty districts, many false alarms**: Test 30 districts and some will cross 0.05 by chance: family-wise error, false discovery rate and the cost that decides between them
 
 #### [day3#review-day2] Which interval would you report?
 
@@ -63,8 +63,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | B | 400 | 6.452 |
 | difference A - B |  | +0.295 |
 
-- Two samples of 400 never give exactly equal means, even from identical contractors.
-- So 0.295 could be a real gap, or the noise of sampling.
+- Two samples of 400 never give equal means, even from identical contractors.
 - A test asks one narrow question: **how surprising is 0.295 if there is no gap at all?**
 
 #### [day3#null-as-shuffle] If the contractor makes no difference, the labels are arbitrary
@@ -76,7 +75,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 3. **3 · Recompute** the difference in means under the shuffled labels
 4. **4 · Repeat** 5,000 times and see where 0.295 falls
 
-> **The null hypothesis is a rule for generating data.** Here the rule is: shuffle the labels. No formula is needed to state it.
+> **The null hypothesis is a rule for generating data:** here, shuffle the labels.
 
 #### [day3#null-distribution] Under shuffled labels a gap of 0.295 is rare
 
@@ -85,7 +84,6 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 Figure: 5,000 shuffles of the contractor labels.
 
 - Centred on zero, spread 0.135.
-- The largest shuffled gap in 5,000: 0.525.
 - Gaps of 0.295 or more, in either direction: about 31 in every 1,000 shuffles.
 - That share is the **p-value**: 0.031.
 
@@ -123,7 +121,7 @@ Figure: 5,000 shuffles of the contractor labels.
 - **0.031** the p-value: "a gap exists", nothing about its size
 
 - Rejecting "no difference" was the right call: the true gap is not zero.
-- The study's estimate is well below the truth. The p-value gave no hint of that.
+- The estimate is well below the truth, and the p-value gave no hint.
 
 #### [day3#check-shuffle] What does one shuffle assume?
 
@@ -202,19 +200,18 @@ Test the difference in mean satisfaction between the two contractors by shufflin
 
 **13%** of the 248 studies with p between 0.02 and 0.04 had two identical groups
 
-- The share depends on what the p-value cannot know: how many tested hypotheses are true to begin with (here half), and how well the study detects a real gap.
+- The share depends on what the p-value cannot know: how many tested nulls are true (here half), and the study's power.
 - If only one hypothesis in ten were false, the share would be far higher.
-- A p-value alone can never be "the chance that the null is true".
 
 #### [day3#uniform-under-null] When nothing is going on, every p-value is equally likely
 
 *Lab 3.2, step 4 and stretch*
 
 - The 2,000 p-values under a true null fall evenly between 0 and 1: about 200 in each tenth.
-- So 5% fall below 0.05, by construction. That is all "significant at 0.05" guarantees.
+- So 5% fall below 0.05 by construction: all that "significant at 0.05" guarantees.
 - In batches of 30 such tests: 1.38 flagged on average; at least one flag in 80% of batches.
 
-- **Sentence 7, counted.** "30 districts tested, two significant, each with a 5% chance of being a false alarm." In batches where nothing differs, two or more flags appeared 41% of the time, and every one of them was false.
+- **Sentence 7, counted.** "30 districts tested, two significant, each with a 5% chance of being a false alarm." Where nothing differs, two or more flags appeared in 41% of batches, all false.
 
 #### [day3#what-to-write] Write what the p-value says, then give the reader what it cannot
 
@@ -223,7 +220,7 @@ Test the difference in mean satisfaction between the two contractors by shufflin
 - **Before.** "The difference between the contractors gave p = 0.03, so there is a 3% chance that the two contractors are really the same."
 - **After.** "Contractor A was rated 0.29 points higher (95% interval 0.03 to 0.55). If the contractors were the same, a gap this large would turn up in about 3 studies in 100."
 
-> **Order of information:** the estimate, its interval, then the test. The p-value is the last thing a manager needs, not the first.
+> **Order:** the estimate, its interval, then the test.
 
 #### [day3#check-misreading] Which reading of the result is sound?
 
@@ -240,7 +237,7 @@ Test the difference in mean satisfaction between the two contractors by shufflin
 
 Lab 3.2 · 25 min
 
-Mark eight sentences from Zulal's district report right or wrong with a reason each, then check two of them by counting over 4,000 simulated studies whose truth is known.
+Mark eight sentences from the utility's district report right or wrong with a reason each, then check two of them by counting over 4,000 simulated studies whose truth is known.
 
 [D3_2_report_sentences.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_2_report_sentences.ipynb)
 
@@ -265,7 +262,7 @@ Mark eight sentences from Zulal's district report right or wrong with a reason e
 
 *After "is there a gap?"*
 
-- The test said the contractors differ. The repair contract says a gap of **0.5 points or more** is material and triggers a review.
+- The repair contract says a gap of **0.5 points or more** triggers a review.
 - So the decision hangs on the size of the gap, with its uncertainty.
 - An **effect size** is the gap in units someone can judge.
 
@@ -278,9 +275,8 @@ Mark eight sentences from Zulal's district report right or wrong with a reason e
 *Lab 3.3, step 1*
 
 - **Raw effect: 0.295 points.** In the units of the scale. This is what the contract's 0.5 is written in.
-- **Standardised effect: d = 0.154.** The gap divided by the standard deviation of the scores, 1.91. "About a sixth of the spread of single households' scores."
+- **Standardised effect: d = 0.154.** The gap divided by the standard deviation of the scores, 1.91.
 
-- d = 0.15 means the two score distributions overlap almost completely.
 - d helps compare across scales and studies. It does not say whether the gap matters.
 
 #### [day3#interval-vs-threshold] Place the interval against zero and against the threshold
@@ -291,7 +287,6 @@ Figure: Bootstrap interval for the satisfaction gap, 400 responses per contracto
 
 - Excludes 0: the gap is real.
 - Includes 0.5: material or not is **not settled**.
-- The estimate, 0.29, is below the threshold.
 
 #### [day3#four-positions] An interval can sit in four positions, and each has its own sentence
 
@@ -328,14 +323,14 @@ A fifth case, an interval that includes both 0 and the threshold, settles nothin
 | 400 | 93.7% | 5.2% |
 | 1,600 | 100.0% | 7.6% |
 
-- The true gap, 0.46, sits just under the threshold. Detecting it is easy; placing it on one side of 0.5 is very hard.
+- The true gap, 0.46, sits just under the threshold: easy to detect, very hard to place on one side of 0.5.
 - For an interval narrower than 0.3 points: about 1,170 responses per contractor (stretch).
 
 #### [day3#three-sentence-report] Three sentences: the estimate, the test, what is settled
 
 *Lab 3.3, step 5*
 
-- "In a study of 400 responses per contractor, households rated contractor A **0.29** points higher than contractor B on the 10-point scale (95% interval **0.03 to 0.55**). A gap of this size would be unusual if the contractors were the same, so we conclude that A is rated higher. Whether the gap reaches the contract's threshold of **0.5** points is **not settled**: the interval includes 0.5, the estimate is below it, and the study covers surveyed households of this year only."
+- "In a study of 400 responses per contractor, households rated contractor A **0.29** points higher than contractor B on the 10-point scale (95% interval **0.03 to 0.55**). A gap of this size would be unusual if the contractors were the same, so we conclude that A is rated higher. Whether the gap reaches the contract's threshold of **0.5** points is **not settled**: the interval includes it. The study covers surveyed households of this year only."
 
 #### [day3#check-significant-important] What do you tell the manager?
 
@@ -371,17 +366,17 @@ Report the contractors' satisfaction gap as a raw and a standardised effect with
 
 - Measure the false findings of 30 uncorrected tests
 - Apply the Holm and Benjamini-Hochberg corrections
-- Explain why the smallest districts give the most extreme estimates
+- Choose a correction from the cost of a false flag
 
 #### [day3#thirty-tests] The analyst tests all 30 districts every quarter
 
 *The quarterly audit*
 
-- An audit sample of 4,000 repairs. For each district: is its repair time different from the others?
+- An audit sample of 4,000 repairs: is each district's repair time different from the others?
 - Repair times are skewed, so the test compares log hours: the estimate is a **ratio** of typical repair times.
 - Districts flagged at p < 0.05 get an inspection visit.
 
-- **The truth, on file.** Five districts truly differ: three slower by about 20%, two faster by about 14%. Twenty-five do not. You open the list after testing, not before.
+- **The truth, on file.** Five districts truly differ: three slower by about 20%, two faster by about 14%. You open the list after testing.
 
 #### [day3#false-alarms-expected] One audit flags seven districts, and three of them are false alarms
 
@@ -398,8 +393,8 @@ Report the contractors' satisfaction gap as a raw and a standardised effect with
 | D28 | 153 | 0.87 | 0.0355 | no difference |
 
 - 4 true discoveries, 3 false, and one planted district (D16) missed.
-- With 25 districts that do not differ and a 5% threshold, 1.25 false flags per audit are expected.
-- Each test is working exactly as designed. Thirty of them are the problem.
+- 25 districts that do not differ × 5% = 1.25 false flags per audit.
+- Each test works as designed; thirty of them are the problem.
 
 #### [day3#forking-paths] Every choice made after seeing the data is another test
 
@@ -408,7 +403,7 @@ Report the contractors' satisfaction gap as a raw and a standardised effect with
 - Mean or median? All tickets or closed ones? This quarter or the last two? Districts or zones?
 - An analyst who tries a few and reports the one that "works" has run many tests and shown one.
 
-- **The remedy: a plan before the data.** Write down the question, the estimand, the unit, the test and the list of comparisons first. Report every comparison on the list, and mark anything added later as exploration.
+- **The remedy: a plan before the data.** Write the question, estimand, unit, test and list of comparisons first. Report them all; mark later additions as exploration.
 
 #### [day3#two-promises] Two corrections make two different promises
 
@@ -435,42 +430,6 @@ reject = multipletests(p, alpha=0.05, method="holm")[0]      # or method="fdr_bh
 - Holm kept its promise: a false flag in 4% of audits. It pays with missed districts.
 - Benjamini-Hochberg kept its own: 3% of its flags were false. It finds more.
 
-#### [day3#small-districts-funnel] The smallest districts give the most extreme estimates by chance
-
-*Lab 3.4, step 5*
-
-Figure: One audit: estimated ratio of repair time, district against the others.
-
-- Districts with no true difference and under 60 audited repairs are off by 11% on average; those with 150 or more by 6%.
-- A league table sorted by estimate puts small districts at both ends, different ones each quarter.
-- Before ranking units of unequal size, plot the estimate against the size.
-
-#### [day3#worst-five-recover] Pick the worst districts and they improve next time, with nothing done
-
-*The lowest five, measured again*
-
-| district | wave 1 | wave 2 | all responses |
-| --- | --- | --- | --- |
-| D25 (13 replies) | 5.08 | 6.57 | 5.73 |
-| D03 (12) | 5.33 | 5.67 | 6.43 |
-| D01 (160) | 5.73 | 5.71 | 5.79 |
-| D09 (47) | 5.74 | 6.49 | 6.29 |
-| D19 (14) | 5.79 | 6.75 | 6.35 |
-| **average** | **5.53** | **6.24** |  |
-
-- Two survey waves of 1,500 replies each, drawn from the same 9,000. Nothing changed between them.
-- The five lowest in wave 1 rose by 0.70 points. Over 1,000 pairs of waves they rise by 0.37 on average, in 92% of pairs.
-- D01 is large and truly low, and stays put. The small ones were low partly by luck, and luck does not repeat.
-
-#### [day3#extremes-need-a-control] Among equally extreme districts, treat half by lot and compare the changes
-
-*Designing the comparison*
-
-- **Before and after on the treated five.** A call-back programme with a true effect of +0.30 points reads as **+0.53**: the rise of the mean is credited to the programme.
-- **The ten lowest, five treated by lot.** Change in the treated five minus change in the other five: **+0.29** on average. Both halves regress alike, so the rise cancels.
-
-> **If a lot is impossible,** measure the baseline again before starting, on a fresh sample, and judge the change from that second baseline.
-
 #### [day3#which-correction] The cost of a false flag decides the correction
 
 *Choosing*
@@ -487,7 +446,7 @@ Figure: One audit: estimated ratio of repair time, district against the others.
 
 *Checkpoint*
 
-**Question:** Zulal tests 40 pumping stations for abnormal energy use each month. A flagged station is shut for a two-day inspection that leaves its district on reduced pressure. Which rule should the plan name?
+**Question:** The utility tests 40 pumping stations for abnormal energy use each month. A flagged station is shut for a two-day inspection that leaves its district on reduced pressure. Which rule should the plan name?
 
 - A. Flag every station with p below 0.05
 - B. Benjamini-Hochberg at 5%
@@ -513,15 +472,14 @@ Test each of 30 districts against the others on an audit sample of repairs, coun
 
 *Day 3 in three lines*
 
-- **A test is a shuffling rule.** The p-value is the share of null worlds at least as extreme as yours. It starts with "if".
-- **Size against a threshold.** Report the effect with its interval and place it against zero and against what matters.
-- **Count your tests.** Thirty tests give one false flag per audit. Plan the comparisons, then correct for their number.
+- **A test is a shuffling rule.** The p-value is the share of null worlds at least as extreme as yours.
+- **Size against a threshold.** Place the effect's interval against zero and against what matters.
+- **Count your tests.** Plan the comparisons, then correct for their number.
 
-#### [day3#next] Day 4: Regression and reporting
+#### [day3#next] Day 4: Fair comparisons
 
 *Next*
 
-How consumption moves with household size, what a slope means, and the paragraph a manager can act on.
+Paired readings, changes in groups of unequal size, a slope with a confounder, a survey with non-response, and the paragraph a manager can act on.
 
 - Tomorrow's last lab ends with your choice of capstone question. Read the three questions in `labs/capstone/README.md` tonight.
-- The supervised exit check follows the teaching days: items like today's marked sheet, without an assistant.

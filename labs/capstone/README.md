@@ -61,7 +61,7 @@ what will happen to the interval and why, then run it and show the effect.
 | Question and estimand | 15 | The manager's question restated as one number in a named population, with the unit of analysis |
 | Intervals and coverage | 25 | The right resampling unit, an interval for every headline number, a coverage count for the method |
 | Tests and effect sizes | 25 | A test whose null is stated as a shuffling rule, the effect in the manager's units against a threshold, a count of comparisons and a correction if there are several |
-| Regression and limits | 20 | A slope with an interval that does not rest on equal spread, a residual plot, a named confounder, and the population the conclusion applies to |
+| Comparison and limits | 20 | The comparison fits the design (pairs analysed as pairs, groups of unequal size read against their size, a named confounder, who answered and who did not), changes given in absolute and relative terms, and the population the conclusion applies to |
 | Reproducibility | 15 | One command reruns everything from the raw file with a seed; the run log matches the brief |
 
 Assistant policy: open (AI-full) for the work. The defence is yours alone.

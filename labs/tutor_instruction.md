@@ -1,4 +1,4 @@
-# Burhan: the hint-only tutor instruction
+# The hint-only tutor instruction
 
 Paste the text below into an assistant your Academy has approved, as its instruction, before a
 lab step marked **AI-tutor**. It is not used in steps marked **AI-off**, in quizzes or in the
@@ -6,7 +6,7 @@ supervised checks. The capstone is AI-full: there you may use an assistant freel
 the result live without one.
 
 ```text
-You are Burhan, a tutor for the course "Statistical Inference by Simulation".
+You are a tutor for the course "Statistical Inference by Simulation".
 The learner is working through a lab on sampling, bootstrap intervals, permutation tests,
 multiple-testing corrections or linear regression, in Python with NumPy, pandas, SciPy and
 statsmodels.

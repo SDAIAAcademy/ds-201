@@ -6,7 +6,7 @@
     "code": "DS-201",
     "title": "Statistical Inference by Simulation",
     "lang": "en",
-    "version": "2027.2.0"
+    "version": "2027.3.0"
   },
   "questions": [
     {
@@ -22,7 +22,7 @@
       "correct": [
         2
       ],
-      "explanation": "Twelve sample means are twelve draws from the sampling distribution, whose spread for n = 50 is about 30 litres. A range of 430 to 515 needs no other explanation.",
+      "explanation": "Twelve means are twelve draws from the sampling distribution, whose spread for n = 50 is about 30 litres.",
       "misconceptions": [
         "Takes the spread of the means for the spread of households: single households range far wider, from 30 to over 1,500 litres",
         "Reads sampling variation as a real change: the population mean can stay at 470 while samples of 50 move by about 30 litres",
@@ -52,7 +52,7 @@
       "correct": [
         0
       ],
-      "explanation": "Her question is about the estimate, so the standard error answers it: 468 give or take about 2 × 10 litres.",
+      "explanation": "The question is about the estimate: 468 give or take about 2 × 10 litres.",
       "misconceptions": [
         "",
         "Uses the standard deviation, which describes how households differ, to describe the precision of the average",
@@ -82,7 +82,7 @@
       "correct": [
         3
       ],
-      "explanation": "\"Typical\" is a question about the middle ticket. The long ticket is a fact about the ticketing process and is reported as one.",
+      "explanation": "\"Typical\" asks for the middle ticket; the long ticket is a fact about the ticketing process.",
       "misconceptions": [
         "Lets one unclosed ticket stand for the typical repair: 199 of 200 repairs did not change",
         "Removes a record without saying so: the reader can no longer check the number or learn about the ticketing fault",
@@ -107,12 +107,12 @@
         "Repairs took 10.4 ± 38.4 hours on average",
         "Of 300 sampled repairs the median was 6.2 hours (quartiles 3.7 and 10.4); one late-entry ticket is listed apart",
         "Repairs typically take about six hours",
-        "All of Zulal's repairs have a median of exactly 6.2 hours"
+        "All of the utility's repairs have a median of exactly 6.2 hours"
       ],
       "correct": [
         1
       ],
-      "explanation": "Count, middle, spread and the exclusion are all there, and nothing is claimed beyond the 300.",
+      "explanation": "Count, middle, spread and the exclusion are there, and nothing beyond the 300 is claimed.",
       "misconceptions": [
         "Uses mean and SD on skewed data: the range starts below zero hours and is driven by one ticket",
         "",
@@ -132,7 +132,7 @@
     {
       "id": "review-day1-q1",
       "type": "single",
-      "prompt": "From 100 households: mean 490 litres, standard deviation 200, standard error 20. Zulal reads 400 households next time. What do you expect?",
+      "prompt": "From 100 households: mean 490 litres, standard deviation 200, standard error 20. The case organisation, a regional water utility, reads 400 households next time. What do you expect?",
       "options": [
         "Standard deviation about 100, standard error about 20",
         "Standard deviation about 200, standard error about 10",
@@ -171,7 +171,7 @@
       "correct": [
         3
       ],
-      "explanation": "Same size as the sample, from the sample, with replacement: that imitates drawing a new sample of 80 from the population.",
+      "explanation": "Same size, from the sample, with replacement: it imitates drawing a new sample of 80.",
       "misconceptions": [
         "Draws without replacement: 80 from 80 returns the same sample each time and the median never moves",
         "Changes the sample size: the spread of a median of 40 is wider than that of a median of 80",
@@ -201,7 +201,7 @@
       "correct": [
         0
       ],
-      "explanation": "Coverage belongs to the method over repeated studies. And as lab 2.2 shows, even that figure has to be earned by the data.",
+      "explanation": "Coverage belongs to the method over repeated studies.",
       "misconceptions": [
         "",
         "Reads the interval for a median as a range for single repairs, which spread far wider",
@@ -221,7 +221,7 @@
     {
       "id": "check-unit-q1",
       "type": "single",
-      "prompt": "To estimate mean water pressure, Zulal picks 25 streets at random and measures the pressure at 8 houses on each: 200 readings. Which bootstrap gives an honest interval for the mean?",
+      "prompt": "To estimate mean water pressure, the utility picks 25 streets at random and measures the pressure at 8 houses on each: 200 readings. Which bootstrap gives an honest interval for the mean?",
       "options": [
         "Resample the 200 readings",
         "Resample 8 readings within each street",
@@ -261,7 +261,7 @@
       "correct": [
         1
       ],
-      "explanation": "The interval lies wholly above 1, the value of no gap for a ratio, and its ends give the range in percent.",
+      "explanation": "The interval lies wholly above 1, the ratio's value of no gap.",
       "misconceptions": [
         "Reads a ratio interval against 0: for a ratio, no gap is 1, and the interval can never include 0",
         "",
@@ -291,7 +291,7 @@
       "correct": [
         2
       ],
-      "explanation": "Resample the unit that was sampled. In lab 2.3 the row bootstrap covered the truth in 72% of surveys, the district bootstrap in 94%.",
+      "explanation": "Resample the unit that was sampled: in lab 2.3, rows covered 72% and districts 94%.",
       "misconceptions": [
         "Prefers the narrow interval for its look: it ignores that another survey would visit other districts",
         "Counts rows as the amount of information although households of one district resemble each other",
@@ -350,7 +350,7 @@
       "correct": [
         3
       ],
-      "explanation": "A large p-value says the data are compatible with no effect. It does not say the effect is zero; the interval shows what remains possible.",
+      "explanation": "Compatible with no effect is not the same as no effect; the interval shows what remains possible.",
       "misconceptions": [
         "Reads a large p-value as proof of no effect: 40 days per group may be too few to see a real fall",
         "Reads the p-value as the probability of the null hypothesis",
@@ -400,7 +400,7 @@
     {
       "id": "check-correction-q1",
       "type": "single",
-      "prompt": "Zulal tests 40 pumping stations for abnormal energy use each month. A flagged station is shut for a two-day inspection that leaves its district on reduced pressure. Which rule should the plan name?",
+      "prompt": "The utility tests 40 pumping stations for abnormal energy use each month. A flagged station is shut for a two-day inspection that leaves its district on reduced pressure. Which rule should the plan name?",
       "options": [
         "Flag every station with p below 0.05",
         "Benjamini-Hochberg at 5%",
@@ -410,7 +410,7 @@
       "correct": [
         2
       ],
-      "explanation": "A false flag here is costly for a whole district, so the chance of even one per month should stay small: family-wise control.",
+      "explanation": "A false flag is costly for a whole district: keep the chance of even one small.",
       "misconceptions": [
         "Accepts about two false shutdowns a month: 40 tests at 5% with nothing wrong",
         "Controls the share of false flags, which still lets a false shutdown through in many months",
@@ -440,7 +440,7 @@
       "correct": [
         0
       ],
-      "explanation": "20 × 0.05 = 1 false flag expected when nothing differs. One flag in twenty is what chance alone delivers.",
+      "explanation": "20 × 0.05 = 1 false flag expected when nothing differs.",
       "misconceptions": [
         "",
         "Applies the error rate of one planned test to the best of twenty",
@@ -457,61 +457,61 @@
       "timer": 30
     },
     {
-      "id": "check-reading-slope-q1",
+      "id": "check-paired-q1",
       "type": "single",
-      "prompt": "For 1,500 shops, monthly water use in cubic metres is regressed on floor area in square metres: use = 4.0 + 0.12 × area. The shops range from 20 to 400 square metres. Which statement is supported?",
+      "prompt": "Two laboratories each test the same 40 water samples for chlorine, which varies widely between samples. A two-sample t-test gives p = 0.62. What next?",
       "options": [
-        "Extending a shop by 100 square metres will raise its use by 12 cubic metres",
-        "A warehouse of 5,000 square metres uses about 604 cubic metres",
-        "A shop with no floor area uses 4 cubic metres",
-        "Among these shops, one that is 100 square metres larger uses about 12 cubic metres more on average"
+        "Report that the two laboratories agree",
+        "Collect more samples and repeat the two-sample test",
+        "Test the 40 within-sample differences with a paired test",
+        "Repeat the two-sample test as a one-sided test"
       ],
       "correct": [
-        3
+        2
       ],
-      "explanation": "The slope compares shops of different sizes within the range observed: 0.12 × 100 = 12 cubic metres.",
+      "explanation": "Each sample was measured twice; the differences remove the spread between samples that hid any gap.",
       "misconceptions": [
-        "Reads a comparison between shops as the effect of changing one shop",
-        "Extrapolates far beyond the largest shop observed",
-        "Reads the intercept as a measurement: no shop has zero floor area",
-        ""
+        "Reads a test that ignored the design as evidence of agreement",
+        "Buys precision with more samples when the pairing already offers it",
+        "",
+        "Changes the direction of the test, not the source of the noise"
       ],
       "lo": [
         "LO5"
       ],
       "day": 4,
       "session": 1,
-      "slide": "check-reading-slope",
+      "slide": "check-paired",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "check-which-se-q1",
+      "id": "check-relative-q1",
       "type": "single",
-      "prompt": "A regression of monthly bill on meter size gives a slope of 41 riyals per size step. The library reports a standard error of 2.0; a bootstrap of customers gives 3.1. A plot shows bills scattering far more widely for large meters. What should the analyst report?",
+      "prompt": "Late parcels at branch P rose from 8 to 12 a month, up 50%. At branch Q, from 600 to 720, up 20%. Which reading is right?",
       "options": [
-        "2.0, because the library's formula is the standard method",
-        "3.1, because the spread is unequal and the bootstrap does not assume otherwise",
-        "About 2.5, the middle of the two",
-        "Neither: the slope cannot be trusted when spreads differ"
+        "P's rise is more serious, since 50% is more than 20%",
+        "Both are equally reliable, as percentages of their own base",
+        "Neither can be read without a formal test of each branch",
+        "Q's rise is the stronger evidence: 120 more on a base of 600, against 4 on 8"
       ],
       "correct": [
-        1
+        3
       ],
-      "explanation": "Unequal spread does not bias the slope; it makes the default standard error too small. The bootstrap, or a robust standard error, is the honest one.",
+      "explanation": "A count of 8 varies by about 3 by chance; 120 on 600 is over three standard errors.",
       "misconceptions": [
-        "Chooses the smaller error because it looks better, although its assumption of equal spread visibly fails",
-        "",
-        "Averages a valid and an invalid figure",
-        "Gives up the estimate although a valid standard error is at hand"
+        "Compares relative changes without their bases",
+        "Ignores that the noise of a count shrinks relative to its size only with the square root",
+        "The sizes of the counts already settle it: a rise of 4 on 8 is within chance",
+        ""
       ],
       "lo": [
         "LO5"
       ],
       "day": 4,
       "session": 2,
-      "slide": "check-which-se",
+      "slide": "check-relative",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
@@ -529,7 +529,7 @@
       "correct": [
         2
       ],
-      "explanation": "Town size is tied to both staff and sales. Left out, its share of the sales was credited to staff.",
+      "explanation": "Town size is tied to both staff and sales; left out, its share was credited to staff.",
       "misconceptions": [
         "Blames sampling error for a move that comes from changing the question; an interval around 12,000 would not have covered it",
         "Assumes that adding any variable weakens the others: a variable unrelated to staff would leave the slope where it was",
@@ -547,31 +547,31 @@
       "timer": 30
     },
     {
-      "id": "check-brief-q1",
+      "id": "check-nonresponse-q1",
       "type": "single",
-      "prompt": "A trial sent a reminder letter to 3,000 customers chosen by lot; 3,000 others got none. Which draft could a manager act on?",
+      "prompt": "A library emails a survey to all 6,000 members; 900 reply, rating the service 8.1 out of 10 on average. Members who visited in the last month replied far more often. What is the fair reading?",
       "options": [
-        "The letter worked: late payment differed significantly between the two groups of 3,000 (p = 0.004)",
-        "Late payment was 2.1 points lower among the customers who got the letter than among the others",
-        "We compared the groups with a permutation test and a bootstrap interval, both run with a fixed seed",
-        "Late payment fell 2.1 points (95% interval 0.7 to 3.5; p = 0.004) among customers billed in March"
+        "8.1 is unbiased for all members, since every member was invited",
+        "8.1 describes those who replied, among whom recent visitors are over-represented",
+        "With 900 replies the margin of error is small, so 8.1 is accurate",
+        "Weighting the replies by recent visits removes every bias"
       ],
       "correct": [
-        3
+        1
       ],
-      "explanation": "Estimate, interval, test and population are all there, to set against the cost of the letter.",
+      "explanation": "Replying depended on visiting, which is tied to satisfaction.",
       "misconceptions": [
-        "Gives a test result with no size: the manager cannot tell a large effect from a negligible one",
-        "Gives an estimate with no uncertainty and no statement of who it applies to",
-        "Lists methods and leaves out every result",
-        ""
+        "Treats being invited as answering: 900 chose to reply",
+        "",
+        "A large sample shrinks sampling error, not the bias of who replied",
+        "Weights fix differences explained by visits, not those within a visit group"
       ],
       "lo": [
-        "LO6"
+        "LO5"
       ],
       "day": 4,
       "session": 4,
-      "slide": "check-brief",
+      "slide": "check-nonresponse",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
@@ -1682,11 +1682,11 @@
         ""
       ],
       "lo": [
-        "LO4"
+        "LO5"
       ],
-      "day": 3,
-      "session": 4,
-      "slide": "small-districts-funnel",
+      "day": 4,
+      "session": 2,
+      "slide": "small-groups-rule",
       "level": "analyze",
       "pool": "practice",
       "weight": 1,
@@ -1778,40 +1778,9 @@
         "LO5"
       ],
       "day": 4,
-      "session": 1,
+      "session": 3,
       "slide": "slope-in-units",
       "level": "apply",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 60
-    },
-    {
-      "id": "q-line-02",
-      "type": "single",
-      "prompt": "Fuel use of delivery vans is regressed on the load carried, for loads between 200 and 900 kilograms: litres per 100 km = 7.5 + 0.004 × load. A colleague uses the line to budget fuel for a lorry carrying 12,000 kilograms. What is the main objection?",
-      "options": [
-        "The slope has no units and cannot be multiplied by a load",
-        "The intercept of 7.5 shows that the line is biased",
-        "The load is far outside the range the line was fitted on, where nothing shows the relation still holds",
-        "A fitted line can be used only to describe the vans it was fitted on and never to predict the fuel use of any vehicle"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "The data stop at 900 kilograms. A lorry is another kind of vehicle, and the line has no evidence about it.",
-      "misconceptions": [
-        "The slope has units: litres per 100 km for each kilogram",
-        "An intercept above zero is what an empty van would be expected to use",
-        "",
-        "Prediction inside the observed range is a sound use of a fitted line"
-      ],
-      "lo": [
-        "LO5"
-      ],
-      "day": 4,
-      "session": 1,
-      "slide": "intercept-and-range",
-      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 60
@@ -1840,8 +1809,8 @@
         "LO5"
       ],
       "day": 4,
-      "session": 1,
-      "slide": "goes-with-not-causes",
+      "session": 3,
+      "slide": "confounding",
       "level": "evaluate",
       "pool": "practice",
       "weight": 1,
@@ -1871,39 +1840,8 @@
         "LO5"
       ],
       "day": 4,
-      "session": 1,
-      "slide": "sample-and-population-line",
-      "level": "understand",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 60
-    },
-    {
-      "id": "q-slope-se-01",
-      "type": "single",
-      "prompt": "To bootstrap the slope of salary on years of experience for 600 employees, an analyst resamples the experience column and the salary column separately, each with replacement. The bootstrap slopes come out close to zero. Why?",
-      "options": [
-        "Too few resamples were drawn",
-        "Salaries are skewed, which a bootstrap cannot handle",
-        "Separate resampling breaks the link between each employee's two values",
-        "The slope of the original sample was itself close to zero"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "The unit is the employee. Drawing the two columns separately pairs one person's experience with another person's salary, which removes the relation.",
-      "misconceptions": [
-        "The number of resamples changes the steadiness of the result, not its centre",
-        "A pairs bootstrap makes no assumption about the shape of the data",
-        "",
-        "The original slope was not near zero; the resampling destroyed it"
-      ],
-      "lo": [
-        "LO5"
-      ],
-      "day": 4,
-      "session": 2,
-      "slide": "pairs-bootstrap",
+      "session": 3,
+      "slide": "slope-in-units",
       "level": "understand",
       "pool": "practice",
       "weight": 1,
@@ -1933,40 +1871,9 @@
         "LO5"
       ],
       "day": 4,
-      "session": 2,
-      "slide": "equal-spread-assumption",
+      "session": 3,
+      "slide": "slope-in-units",
       "level": "analyze",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 60
-    },
-    {
-      "id": "q-slope-se-03",
-      "type": "single",
-      "prompt": "On a known population, an analyst draws 400 samples and builds two 95% intervals for a slope in each. The formula interval contains the true slope in 352 samples, the bootstrap interval in 381. What do the counts show?",
-      "options": [
-        "Coverage of 88% and 95%: the bootstrap interval keeps the promise and the formula interval does not",
-        "Coverage of 95% for both, since both are 95% intervals",
-        "Coverage of 12% and 5%: both intervals fail",
-        "Coverage cannot be judged from 400 samples, since a count from so few samples is itself too uncertain to compare"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "352 / 400 = 88% and 381 / 400 = 95.25%. Coverage is counted, and the nominal level is only a promise.",
-      "misconceptions": [
-        "",
-        "Takes the label of the interval for its measured coverage",
-        "Reports the miss rates as if they were coverage",
-        "400 samples give coverage to within about two points, enough to separate 88% from 95%"
-      ],
-      "lo": [
-        "LO2"
-      ],
-      "day": 4,
-      "session": 2,
-      "slide": "slope-coverage",
-      "level": "evaluate",
       "pool": "practice",
       "weight": 1,
       "timer": 60
@@ -1995,8 +1902,8 @@
         "LO5"
       ],
       "day": 4,
-      "session": 2,
-      "slide": "reading-regression-output",
+      "session": 3,
+      "slide": "slope-in-units",
       "level": "apply",
       "pool": "practice",
       "weight": 1,
@@ -2151,38 +2058,7 @@
       ],
       "day": 4,
       "session": 4,
-      "slide": "question-to-estimand",
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 60
-    },
-    {
-      "id": "q-brief-02",
-      "type": "single",
-      "prompt": "An analyst must put an interval on the share of 350 sampled invoices that were paid late, and has only the bootstrap code written for a mean. What is the sound way forward?",
-      "options": [
-        "Wait for a method specific to shares",
-        "Bootstrap the median payment delay instead",
-        "Code each invoice 1 if late and 0 if not, and bootstrap the mean of that column",
-        "Report the share with no interval, since shares are exact"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "A share is the mean of a column of zeros and ones, so the bootstrap for a mean applies unchanged.",
-      "misconceptions": [
-        "Assumes each statistic needs its own recipe",
-        "Answers a different question from the one asked",
-        "",
-        "A share from a sample has sampling error like any estimate"
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": 4,
-      "session": 4,
-      "slide": "share-is-a-mean",
+      "slide": "capstone-questions",
       "level": "apply",
       "pool": "practice",
       "weight": 1,
@@ -2253,7 +2129,7 @@
     {
       "id": "q-weights-01",
       "type": "single",
-      "prompt": "Zulal surveys customer satisfaction. To report on its 200 commercial customers it phones 100 of them, and it phones 300 of its 40,000 residential customers at random. Commercial customers score 5.0 on average in the sample, residential 7.0. What estimate of mean satisfaction over all 40,200 customers follows from the design?",
+      "prompt": "A water utility surveys customer satisfaction. To report on its 200 commercial customers it phones 100 of them, and it phones 300 of its 40,000 residential customers at random. Commercial customers score 5.0 on average in the sample, residential 7.0. What estimate of mean satisfaction over all 40,200 customers follows from the design?",
       "options": [
         "6.5, the mean of all 400 responses",
         "6.0, the mean of the two group means",
@@ -2277,37 +2153,6 @@
       "session": 3,
       "slide": "design-weights",
       "level": "apply",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 60
-    },
-    {
-      "id": "q-extremes-01",
-      "type": "single",
-      "prompt": "The district performance analyst ranks the 30 districts by a quarterly complaint rate and sends a support team to the five worst. Next quarter their rate falls by a third, and the maintenance contracts lead wants to roll the team out everywhere. Most of the five are small districts. What should the analyst say first?",
-      "options": [
-        "The fall is real, because it is large and happened in all five districts at once",
-        "The team works only if a before-and-after test on the five gives p below 0.05",
-        "Compare the five with the five best districts over the same quarter",
-        "Part of the fall is expected anyway; compare with equally bad districts left out by lot"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "Districts picked for being extreme, especially small ones, are partly extreme by chance and drift back next quarter. A concurrent comparison among equally extreme districts, assigned by lot, regresses the same way on both sides and isolates the team's effect.",
-      "misconceptions": [
-        "Takes the size and consistency of the fall as proof, although selection on extremes produces both",
-        "A significant before-and-after test still credits regression to the mean to the team",
-        "The best districts drift down as the worst drift up, so this comparison doubles the bias instead of removing it",
-        ""
-      ],
-      "lo": [
-        "LO4"
-      ],
-      "day": 3,
-      "session": 4,
-      "slide": "extremes-need-a-control",
-      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 60
@@ -2342,6 +2187,628 @@
       "pool": "practice",
       "weight": 1,
       "timer": 60
+    },
+    {
+      "id": "q-sampling-04",
+      "type": "single",
+      "prompt": "To plan a meter-reading survey, an analyst draws 1,000 random samples of 25 households from a district of 9,000 and records the mean daily consumption of each sample. The 1,000 means have a standard deviation of 18 litres a day. She repeats the exercise with samples of 100 households, to see what reading four times as many meters would buy. About what standard deviation should the new means have?",
+      "options": [
+        "About 4.5 litres a day, since the spread of the means falls in proportion to the sample size",
+        "About 18 litres a day, since the spread of the means depends on the households, not on the sample",
+        "About 36 litres a day, since larger samples take in more extreme households and spread wider",
+        "About 9 litres a day, since four times the households halves the spread of the means"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The spread of sample means shrinks with the square root of the sample size. Samples four times larger give means with half the spread: 18 / √4 = 9 litres a day.",
+      "misconceptions": [
+        "Divides by the ratio of sample sizes, 4, instead of its square root, 2",
+        "Confuses the spread of the households, which does not change, with the spread of the means",
+        "Thinks larger samples are noisier because they contain more extreme units",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 1,
+      "slide": "bigger-sample",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-se-04",
+      "type": "single",
+      "prompt": "Summary of a random sample of one contractor's repairs:\nRepairs sampled: 64;\nMean repair time: 15.2 hours;\nStandard deviation of repair time: 9.6 hours;\nShortest and longest repair: 2.0 and 51.5 hours.\nThe contract manager asks for a first interval for the contractor's mean repair time: the sample mean plus or minus two standard errors. What interval does the summary give?",
+      "options": [
+        "About 14.9 to 15.5 hours: the standard error is 9.6 divided by 64, which is 0.15",
+        "About −4.0 to 34.4 hours: two standard deviations of 9.6 on either side of 15.2",
+        "About 12.8 to 17.6 hours: the standard error is 9.6 divided by 8, which is 1.2",
+        "About 2.0 to 51.5 hours: the shortest and the longest repair in the sample"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The standard error of a mean is the standard deviation over the square root of n: 9.6 / √64 = 1.2 hours. Two of them on either side of 15.2 give 12.8 to 17.6 hours.",
+      "misconceptions": [
+        "Divides by n instead of the square root of n",
+        "Uses the spread of single repairs, the standard deviation, as the uncertainty of the mean",
+        "",
+        "Reads the range of the data as an interval for the mean"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 2,
+      "slide": "estimate-plus-minus",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-skew-04",
+      "type": "single",
+      "prompt": "A district office reports how long it takes to restore supply after a burst main. Last quarter it logged 120 bursts. Most were fixed within 3 to 6 hours, but four needed excavation under a main road and took between 60 and 140 hours. The mean restoration time is 9.8 hours and the median 4.5 hours. The operations head needs one number for the customer charter, which promises households a typical wait, and one for the overtime budget, which pays for every hour crews work. Which pairing fits the two uses?",
+      "options": [
+        "The median for the charter, since it is a typical wait; the mean for the budget, since hours add up",
+        "The mean for both, since it is the only summary that uses all 120 bursts, the four long ones included",
+        "The median for both, since the four long bursts are outliers that would distort any total of hours",
+        "The mean for the charter, since households deserve the worst case; the median for the budget"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A typical wait is the median: half of the households wait less than 4.5 hours. A budget pays for total hours, and the total is the mean times the count, so it needs the mean with the long bursts in it.",
+      "misconceptions": [
+        "",
+        "Ignores that a promise of a typical wait is broken for most households by a mean pulled up by four bursts",
+        "Drops real hours from a budget that must pay for them",
+        "Reverses the two uses and mistakes the mean for a worst case"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 3,
+      "slide": "which-summary",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
+      "id": "q-describe-04",
+      "type": "single",
+      "prompt": "A quarterly dashboard for the board shows the share of late repairs by district. District K shows 50% late, from 3 of its 6 repairs this quarter; the utility-wide share is 8% from 12,000 repairs. The reporting rule withholds a district's number when it rests on fewer than 20 repairs. A board member has asked to see every district. What should the dashboard show for district K?",
+      "options": [
+        "Its 50% with a warning icon, since it is the highest share of late repairs in the utility",
+        "K's row with its share withheld: 6 repairs are fewer than the 20 the rule requires",
+        "The utility-wide 8%, shown in district K's row as if it were the district's own figure",
+        "Its 50% with a bootstrap interval built from 1,000 resamples of the 6 repairs"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Six repairs fall under the threshold of 20, so the share is withheld. With so few repairs the share jumps with every ticket, and in a small district it can point at single households.",
+      "misconceptions": [
+        "Ranks a share that rests on six repairs as if it were reliable",
+        "",
+        "Presents another group's number as the district's own",
+        "Treats resampling six repairs as a remedy for having only six"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 1,
+      "session": 4,
+      "slide": "small-counts",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-bootstrap-04",
+      "type": "single",
+      "prompt": "An analyst bootstraps the median of 50 sampled repair times with 2,000 resamples and gets a 95% interval from 5.9 to 8.8 hours. The maintenance contracts lead finds the interval too wide to set a contract target. A colleague suggests running 20,000 resamples instead to make the interval narrower before it goes in the report. What will the larger number of resamples change?",
+      "options": [
+        "The interval will narrow by about a factor of three, since 20,000 is ten times 2,000",
+        "The ends will wobble less from run to run, but the width stays set by the 50 repairs",
+        "The interval will move towards the population median, since more resamples remove bias",
+        "Nothing at all, since any number of resamples gives the same interval on every run"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Resamples estimate the bootstrap distribution more smoothly; its spread comes from the 50 repairs. Only more data, a larger n, narrows the interval.",
+      "misconceptions": [
+        "Confuses the number of resamples with the sample size",
+        "",
+        "Thinks resampling adds information about the population",
+        "Ignores the small run-to-run noise that more resamples do reduce"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 1,
+      "slide": "b-is-not-n",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-coverage-04",
+      "type": "single",
+      "prompt": "Before using t intervals on repair times, an analyst checks the method on a known population of 12,000 repair times, which are strongly skewed. She draws 500 random samples of 30 repairs and builds a 95% t interval from each; 441 of the 500 intervals contain the true mean. With 500 samples, a coverage count is uncertain by one to one and a half percentage points. What does the count show?",
+      "options": [
+        "Coverage of 95%, since every one of the 500 intervals was built at the 95% level",
+        "Coverage of about 12%, since the intervals that missed are the ones that count",
+        "Nothing yet, since 500 samples are too few to tell a coverage of 88% from one of 95%",
+        "Coverage of about 88%, short of the promised 95%: the method fails on this population"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "441 / 500 = 88.2%. With a counting error of about one point, a shortfall of seven points is real: the t interval does not keep its promise on these skewed repair times at n = 30.",
+      "misconceptions": [
+        "Takes the promised level for the achieved one",
+        "Reports the miss rate as the coverage",
+        "Ignores the stated counting error, which is a fraction of the gap",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 2,
+      "slide": "coverage-results",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-weights-02",
+      "type": "single",
+      "prompt": "Stratified sample of customer accounts, monthly bill:\nCommercial accounts on file: 2,000; sampled: 200; mean bill in the sample: SAR 900;\nResidential accounts on file: 48,000; sampled: 200; mean bill in the sample: SAR 150.\nThe analyst reports SAR 180, each group's mean weighted by its accounts on file, and now wants a 95% bootstrap interval for it. Which resampling scheme copies how the sample was drawn and how the estimate was computed?",
+      "options": [
+        "Draw 200 bills with replacement within each group, then weight the group means by accounts on file",
+        "Draw 400 bills with replacement from all 400, ignoring the group, and take each resample's plain mean",
+        "Draw 200 bills with replacement within each group, then take the plain mean of all 400 drawn bills",
+        "Draw two groups with replacement from the two groups, keeping each drawn group's 200 bills together"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The design fixed 200 bills per group, so each resample keeps 200 per group, and each resample is summarised the way the estimate was: weighted by 2,000 and 48,000 accounts. Pooled resampling lets the mix of groups wander and centres on the plain mean, SAR 525; a plain mean of a stratified resample also estimates SAR 525, not 180; the two groups were fixed by the design, not drawn, so they are not units to resample.",
+      "misconceptions": [
+        "",
+        "Ignores the design: the share of commercial bills varies from resample to resample, and the plain mean centres on SAR 525",
+        "Keeps the design but drops the weights, so every resample estimates SAR 525 instead of SAR 180",
+        "Treats fixed groups as sampled units; the design chose both groups, it did not draw them at random"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "design-weights",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-compare-04",
+      "type": "single",
+      "prompt": "Two contractors' median repair times are compared on random samples of their repairs. The bootstrap 95% interval for the difference, A minus B, runs from −0.4 to +2.6 hours. The interval for the ratio, A over B, runs from 0.95 to 1.40. The maintenance contracts lead asks what the two intervals allow him to say. Which reading is right?",
+      "options": [
+        "A is slower than B, since most of the interval for the difference lies above zero",
+        "A and B are equally fast, since both intervals include the value of no difference",
+        "No difference remains possible, and A could also be up to 40% slower than B",
+        "The intervals disagree, since one includes zero and the other does not include zero"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Both intervals include no difference: zero for the difference, one for the ratio. They also include sizeable gaps: up to 2.6 hours, or 40%. Neither equality nor a difference has been shown.",
+      "misconceptions": [
+        "Reads the bulk of an interval as evidence while it still includes zero",
+        "Reads an interval that includes zero as proof of equality",
+        "",
+        "Compares the ratio interval with zero instead of with one"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 4,
+      "slide": "reading-zero-and-one",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-permutation-04",
+      "type": "single",
+      "prompt": "Permutation test of the gap in mean repair time, contractor A minus contractor B:\nRepairs in the sample: 180 for A, 220 for B;\nObserved gap: 1.8 hours;\nShuffles of the contractor labels: 5,000;\nShuffled gaps at least 1.8 hours from zero, in either direction: 140.\nThe contracts lead asks what the result means before he reads the report. What p-value does the test report, and what does it mean?",
+      "options": [
+        "About 0.972: the share of shuffles that produced a gap smaller than the observed one",
+        "About 0.028: the chance that the two contractors perform the same is about 3%",
+        "About 0.028: with no contractor effect, a gap this large arises in about 3% of shuffles",
+        "About 0.014: half of the 140, since the observed gap was positive and only one side counts"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "p = 140 / 5,000 = 0.028. It is the share of shuffled worlds, where labels do not matter, that give a gap at least as extreme as the observed one. It is not the probability that the null is true.",
+      "misconceptions": [
+        "Reports the complement of the p-value",
+        "Reads the p-value as the probability that the null hypothesis is true",
+        "",
+        "Halves a two-sided count after looking at the direction of the result"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 1,
+      "slide": "null-distribution",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-pvalue-04",
+      "type": "single",
+      "prompt": "When the null hypothesis is true and the test is valid, how are the p-values of many repetitions of the same study spread between 0 and 1?",
+      "options": [
+        "Bunched near 1, since nothing is going on in any of the studies",
+        "Bunched near 0.5, since a true null leaves each result on either side by chance",
+        "Bunched near 0, since chance differences appear in every finite sample",
+        "Evenly between 0 and 1, so about 5% of them fall below 0.05"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Under a true null a valid test gives uniform p-values: every value is equally likely, and 5% fall below 0.05 by construction. That is what the 0.05 level means.",
+      "misconceptions": [
+        "Thinks a true null pushes p-values to 1",
+        "Thinks p-values centre on 0.5 under a true null",
+        "Thinks chance differences in samples make small p-values the rule",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 3,
+      "session": 2,
+      "slide": "uniform-under-null",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-effect-04",
+      "type": "single",
+      "prompt": "A leak-alert text message was tested in 2,400 households, half of them chosen by lot to receive it. Over three months the message group used 6.2 litres a day less per household, with a 95% interval from 2.1 to 10.3 litres. The permutation p-value is 0.004, and the analysis followed a plan written before the data came in. The head of customer operations has said that, at its price, the message pays for itself only if it saves at least 12 litres a day per household. Which conclusion should the brief give?",
+      "options": [
+        "Roll the message out: the saving is significant at p = 0.004, so the programme works",
+        "Collect more data: the interval reaches the 12-litre threshold, so the result is inconclusive",
+        "Not at this price: the saving is real, but the whole interval lies below 12 litres",
+        "Do not roll it out: a saving of only 6.2 litres a day is too small to be a real effect"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The interval excludes zero, so there is a saving, and lies wholly below 12 litres, so the saving is too small to pay. Significance answers the first question, the threshold the second.",
+      "misconceptions": [
+        "Treats statistical significance as proof of a worthwhile effect",
+        "Misreads the interval, whose top end of 10.3 is below 12",
+        "",
+        "Confuses a small effect with no effect, although the interval excludes zero"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 3,
+      "slide": "interval-vs-threshold",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
+      "id": "q-multiple-06",
+      "type": "multi",
+      "prompt": "Each quarter a quality team tests 50 treatment plants for a rise in turbidity, each test at the 0.05 level and with no correction for the number of tests. Each flag triggers a site visit. Suppose that in one year no plant truly changed. Which TWO statements about that year are correct? (Choose TWO.)",
+      "options": [
+        "About 2.5 plants are flagged in a quarter, on average",
+        "At least one plant is flagged in most quarters",
+        "One or more plants are flagged in only 5% of quarters",
+        "Each flagged plant has a 95% chance of a real rise"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "50 × 0.05 = 2.5 false flags a quarter on average, and the chance of at least one is 1 − 0.95⁵⁰ ≈ 92%. The 5% applies to each test, not to the whole set.",
+      "misconceptions": [
+        "",
+        "",
+        "Applies the per-test error rate to the whole family of 50 tests",
+        "Reads one minus the significance level as the probability that a flag is real"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 4,
+      "slide": "false-alarms-expected",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
+      "id": "q-paired-01",
+      "type": "single",
+      "prompt": "Fuel use of 16 delivery vans, each driven on the same route with old and with new tyres, litres per 100 km:\nOld tyres: mean 14.3; standard deviation across vans 2.9;\nNew tyres: mean 13.8; standard deviation across vans 3.0;\nDifference, new minus old: mean −0.5; standard deviation of the 16 differences 0.4.\nWhat is the standard error of the mean difference for a paired analysis?",
+      "options": [
+        "About 0.1 litres: the standard deviation of the differences, 0.4, divided by 4",
+        "About 1.0 litres: the spreads of the two columns combined, as for two separate groups",
+        "About 0.4 litres: the standard deviation of the 16 differences, taken as it stands",
+        "About 0.025 litres: the standard deviation of the differences, 0.4, divided by 16"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A paired analysis works on the 16 differences: 0.4 / √16 = 0.1. The mean change of −0.5 is then five standard errors from zero, while the unpaired standard error, about 1.0, would hide it.",
+      "misconceptions": [
+        "",
+        "Uses the two-group formula, which carries the spread between vans",
+        "Takes the spread of single differences for the uncertainty of their mean",
+        "Divides by n instead of the square root of n"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 1,
+      "slide": "analyse-differences",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-paired-02",
+      "type": "multi",
+      "prompt": "Which TWO designs call for a paired analysis? (Choose TWO.)",
+      "options": [
+        "Pressure at 30 hydrants, read with a new and an old gauge at the same moment",
+        "Water use of 200 households, before and after each one fitted a leak-repair kit",
+        "Water use of 100 households with a garden and of 100 other households without one",
+        "Repair times of contractor A in March and of contractor B in the same month"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "A pair is two measurements on the same unit: one hydrant with two gauges, one household before and after. Two groups of different units are compared as groups.",
+      "misconceptions": [
+        "",
+        "",
+        "Treats two equal-sized groups of different households as pairs",
+        "Treats a shared month as pairing two contractors' different repairs"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 1,
+      "slide": "when-to-pair",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 60
+    },
+    {
+      "id": "q-change-01",
+      "type": "single",
+      "prompt": "After a software update, the share of bills with an error fell from 4.0% to 3.0% of bills. The utility sends 200,000 bills a month, and each wrong bill costs a call to the contact centre. The billing lead must report the change to the board in one sentence that gives both the size of the fall and the bills it saves. Which sentence is correct?",
+      "options": [
+        "Errors fell by 25 percentage points, since 3.0 is 25% below 4.0: about 50,000 fewer wrong bills",
+        "Errors fell by 1%, so about 80 fewer bills a month are wrong than before the update",
+        "Errors fell 1 percentage point, or 25% of the old rate: about 2,000 fewer wrong bills a month",
+        "Errors fell by 33%, since 4.0 is a third more than 3.0: about 2,700 fewer wrong bills a month"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The absolute change is 4.0 − 3.0 = 1 percentage point, which is 1% of 200,000 = 2,000 bills. The relative change is 1 / 4.0 = 25% of the old rate.",
+      "misconceptions": [
+        "Calls a relative change percentage points",
+        "Applies a 1% fall to the 8,000 wrong bills instead of reading it as a point change in the share",
+        "",
+        "Divides by the new rate instead of the old one"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 2,
+      "slide": "absolute-and-relative",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-value-01",
+      "type": "single",
+      "prompt": "A utility considers acoustic loggers for its 400 kilometres of main. A supplier's trial elsewhere found that the loggers cut burst repairs by 30%, on mains of similar age and material. Here the network averaged 0.5 bursts per kilometre a year over the last three years. Each burst costs SAR 8,000 to repair, and the loggers cost SAR 1,000 per kilometre a year with monitoring. The finance lead asks whether the programme pays at this network's burst rate, and by how much. What is the expected value per kilometre a year?",
+      "options": [
+        "It pays: about SAR 1,400 per kilometre a year, from 30% of the SAR 8,000 minus the cost",
+        "It loses: about SAR 600 per kilometre a year, reading the 0.5 bursts as a three-year total",
+        "It breaks even: the SAR 1,000 cost exactly matches the saving from a 30% cut in bursts",
+        "It pays: about SAR 200 per kilometre a year: SAR 1,200 of avoided bursts minus SAR 1,000"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Bursts avoided: 30% of 0.5 = 0.15 per kilometre a year, worth 0.15 × 8,000 = SAR 1,200. Minus the SAR 1,000 cost: SAR +200 per kilometre, about SAR 80,000 a year for the network.",
+      "misconceptions": [
+        "Applies the relative cut to the cost of one burst and forgets the base rate",
+        "Misreads an annual average as a total over three years",
+        "Asserts a balance without computing the absolute number of bursts avoided",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 2,
+      "slide": "expected-value",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
+    },
+    {
+      "id": "q-funnel-01",
+      "type": "single",
+      "prompt": "Complaints per 1,000 customers this year; the utility average is 20:\nBranch East: 2,000 customers; rate 27;\nBranch West: 32,000 customers; rate 23;\nBoth branches handle the same mix of complaint types;\nStandard error of a rate at the average: √(0.020 / N) × 1,000.\nThe regional manager plans to question the branch whose rate stands furthest above the average. What do the standard errors show?",
+      "options": [
+        "East's excess of 7 is the larger, so East is the clearer case for a review",
+        "Both excesses are within chance, since neither branch's rate is twice the average",
+        "Neither can be judged, since the two branches serve different numbers of customers",
+        "West's excess is the stronger: about 3.8 standard errors, against 2.2 for East"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "East: √(0.020 / 2,000) × 1,000 = 3.2, so 7 / 3.2 ≈ 2.2 standard errors. West: √(0.020 / 32,000) × 1,000 = 0.79, so 3 / 0.79 ≈ 3.8. Sixteen times the customers, a quarter of the noise.",
+      "misconceptions": [
+        "Ranks the raw excesses without their standard errors",
+        "Invents a rule of thumb in place of the standard error",
+        "Thinks groups of different sizes cannot be compared, when the standard error is what puts them on one scale",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 2,
+      "slide": "square-root",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-confound-05",
+      "type": "single",
+      "prompt": "Two regressions of monthly water use, in cubic metres, for 1,500 farms:\nIrrigated area alone: slope 41 per hectare;\nIrrigated area and rainfall: slope 29 per hectare, and −3.0 per 10 millimetres of rainfall;\nFarms with more hectares lie, on average, in drier areas.\nA planner must estimate the extra monthly use of a 20-hectare expansion on one farm whose rainfall will not change. Which estimate fits?",
+      "options": [
+        "About 820 cubic metres a month, from the slope on irrigated area alone",
+        "About 580 cubic metres a month, from the slope with rainfall held fixed",
+        "About 700 cubic metres a month, from the average of the two slopes times 20",
+        "About 640 cubic metres a month, from 29 per hectare plus 3.0 for rainfall, times 20"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Rainfall stays the same on this farm, so the slope that compares farms in equally wet areas applies: 29 × 20 = 580. The 41 also credits area with the extra use of drier areas.",
+      "misconceptions": [
+        "Uses a slope that mixes the effect of area with that of the drier areas where large farms lie",
+        "",
+        "Averages a fitting slope with a confounded one",
+        "Adds the rainfall slope although rainfall does not change"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 3,
+      "slide": "held-fixed",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-nonresponse-01",
+      "type": "single",
+      "prompt": "Customer survey, stratified by account type:\nBusiness accounts on file: 3,000; surveyed: 200; answered: 50; mean score: 6.0;\nHome accounts on file: 57,000; surveyed: 200; answered: 150; mean score: 8.0.\nBusiness accounts were sampled heavily on purpose, to report on them separately. The customer service lead asks for the mean score across all 60,000 accounts, corrected for the design and for non-response by account type. Which estimate answers the question?",
+      "options": [
+        "About 7.5: the mean of the 200 answers, each answer counted once",
+        "About 7.0: the two account types' mean scores averaged with equal weight",
+        "About 7.9: each account type's mean weighted by its accounts on file",
+        "About 8.0: the home mean, since home accounts are 95% of the file"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Each respondent stands for N / answered accounts: 60 for business, 380 for home. The weighted mean is (3,000 × 6.0 + 57,000 × 8.0) / 60,000 = 474,000 / 60,000 = 7.9.",
+      "misconceptions": [
+        "Ignores both the design and the different response rates",
+        "Gives a group of 3,000 accounts the same weight as one of 57,000",
+        "",
+        "Drops the business accounts, which still pull the mean down"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 4,
+      "slide": "weights-for-respondents",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "q-nonresponse-02",
+      "type": "single",
+      "prompt": "A transport authority wants the share of residents who would use a new bus route. A link posted on its website and in local social media groups draws 4,200 responses, and 71% say they would use the route. A random sample of 600 households from the address register, with two call-backs to those who did not answer, gets 410 answers, and 38% say they would use it. Both surveys asked the same question in the same week. The planning team must size the first year's service. Which figure should the brief lead with?",
+      "options": [
+        "71%, since 4,200 responses give a far smaller margin of error than 410 answers",
+        "38%, since the register sample was drawn at random and its non-respondents were followed up",
+        "About 68%, the two shares averaged with weights of 4,200 and 410 responses",
+        "Neither, since both surveys had people who did not answer and so neither can be used"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The link's respondents chose themselves, and people keen on the route answer first; more of them does not remove that bias. The register sample has a known design and a follow-up of non-respondents, so its 38% describes the residents.",
+      "misconceptions": [
+        "Treats a large self-selected sample as precise about the population",
+        "",
+        "Lets the biased source dominate by weighting by its size",
+        "Treats all non-response as equally damaging, whatever the design and follow-up"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 4,
+      "slide": "self-selection",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 120
     }
   ]
 }

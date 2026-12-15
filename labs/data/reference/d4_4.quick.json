@@ -1,22 +1,61 @@
 {
+ "callback": 7.249026562499999,
  "choice": {
   "estimand": "The difference between message and control neighbourhoods in the mean change of daily consumption per household, in litres a day.",
   "question": "q2",
   "unit": "neighbourhood"
  },
- "coverage": 0.91,
- "paragraph": "In a random sample of 400 of this year's 12,000 leak repairs, 94.5% were completed within the 24-hour standard (95% interval 92.2% to 96.5%). Contractor A met the standard more often than contractor B by 1.6 percentage points, a gap that could easily arise by chance (permutation p = 0.52; 95% interval -2.8 to +6.5 points). The population these numbers describe is the repairs logged this year at Zulal, including tickets that were closed late in the system. The sample cannot tell whether a late ticket was a late repair or a late entry, and it cannot show that the two contractors are equal: a gap of a few points either way remains possible.",
- "res": {
-  "gap": 0.016169808014818043,
-  "gap_interval": [
-   -0.027658882130609963,
-   0.06482941603464243
-  ],
-  "interval": [
-   0.9225,
-   0.965
-  ],
-  "p": 0.5244755244755245
+ "interval": [
+  6.9669709505208335,
+  7.526417074652778
+ ],
+ "optin": {
+  "low_optin": 0.11044520547945205,
+  "low_true": 0.05433333333333333,
+  "mean_optin": 7.2020547945205475,
+  "mean_true": 7.2495,
+  "n": 1168
  },
- "share": 0.945
+ "over_surveys": [
+  {
+   "__array__": [
+    -1.3884344637719925,
+    -0.3633557133653982,
+    0.04119314236110938
+   ]
+  },
+  {
+   "__array__": [
+    0.07442750412695401,
+    0.11171076778631635,
+    0.14971917640211455
+   ]
+  }
+ ],
+ "paragraph": "Of 600 repairs drawn for the audit survey, half from repairs that missed the 24-hour standard, the households of 341 answered. Weighted back to the repairs on file and corrected with a call-back of 80 non-respondents, mean satisfaction is 7.2 out of 10 (95% interval 7.0 to 7.5). The plain mean of the answers, 5.9, is far too low: the sample over-represents late repairs, and unhappy households answered more often. The population is the households behind this year's 12,000 repairs. The call-back cannot rule out that the few non-respondents who still refused differ again, and the scores cannot say why a household was dissatisfied.",
+ "response_table": {
+  "answered": {
+   "met the standard": 124,
+   "missed the standard": 217
+  },
+  "invited": {
+   "met the standard": 300,
+   "missed the standard": 300
+  },
+  "mean": {
+   "met the standard": 6.967741935483871,
+   "missed the standard": 5.216589861751152
+  },
+  "rate": {
+   "met the standard": 0.41333333333333333,
+   "missed the standard": 0.7233333333333334
+  }
+ },
+ "weighted": [
+  6.8838325652841785,
+  {
+   "met the standard": 92.13709677419355,
+   "missed the standard": 2.6497695852534564
+  }
+ ]
 }

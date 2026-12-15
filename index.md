@@ -1,7 +1,7 @@
 ---
 course: "Statistical Inference by Simulation"
 code: "DS-201"
-version: "2027.2.0"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-201/index.html"
@@ -15,7 +15,7 @@ Data Science Track · 4 teaching days + capstone day · 26 hours · Level 200
 
 Answer a manager's question with an estimate, an interval, a test and an effect size, each computed by simulation and checked against a known truth
 
-Participants learn inference by computing it. On synthetic data from a fictional water utility whose true population is known, they draw repeated samples, build bootstrap intervals, run permutation tests beside classical ones, and report effect sizes with intervals instead of bare p-values. They see how testing 30 districts at once produces false findings and correct for it, then fit and read a first linear regression.
+Participants learn inference by computing it. On synthetic data from a fictional water utility whose true population is known, they draw repeated samples, build bootstrap intervals, run permutation tests beside classical ones, and report effect sizes with intervals instead of bare p-values. They see how testing 30 districts at once produces false findings and correct for it. On the last day they analyse paired measurements, state changes in absolute and relative terms with their expected value, read a confounder in a regression, and correct a survey for non-response by weighting.
 
 **Who it is for:** Practitioners. Graduates and early-career analysts who have completed the FN courses or passed the placement test, and analysts moving into data science.
 
@@ -23,7 +23,7 @@ Participants learn inference by computing it. On synthetic data from a fictional
 
 ## The case study
 
-**Zulal Water Utility.** Zulal Water Utility (مرفق زلال للمياه) is a fictional regional water utility whose whole population is on file: 80,000 metered households, 12,000 leak repairs by two contractors, 9,000 survey responses and 30 districts of unequal size, all synthetic and generated with a fixed seed. Because the truth is known, every interval and test in the labs is checked against it: repair times are skewed and hold twelve tickets left open for weeks, the survey has a district effect, five districts truly differ in repair time, and larger households live in hotter districts. Participants work as a junior analyst answering questions from the head of customer operations; household keys are pseudonyms and results are reported by district only.
+**A regional water utility.** The case organisation is a fictional regional water utility whose whole population is on file: 80,000 metered households, 12,000 leak repairs by two contractors, 9,000 survey responses and 30 districts of unequal size, all synthetic and generated with a fixed seed. Because the truth is known, every interval and test in the labs is checked against it: repair times are skewed and hold twelve tickets left open for weeks, the survey has a district effect, five districts truly differ in repair time, and larger households live in hotter districts. Participants work as a junior analyst answering questions from the head of customer operations; household keys are pseudonyms and results are reported by district only.
 
 ## The course
 
@@ -99,33 +99,33 @@ Slides: https://sdaiaacademy.github.io/ds-201/slides/day3.md
 - **Session 4: Thirty districts, many false alarms**
   - Measure the false findings of 30 uncorrected tests
   - Apply the Holm and Benjamini-Hochberg corrections
-  - Explain why the smallest districts give the most extreme estimates
+  - Choose a correction from the cost of a false flag
   - [Lab 3.4: Thirty districts at once (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_4_thirty_districts.ipynb)
 
-### Day 4: Regression and reporting
+### Day 4: Fair comparisons
 
 Slides: https://sdaiaacademy.github.io/ds-201/slides/day4.md
 
-- **Session 1: Least squares as a summary**
-  - Fit a line by least squares and read its slope and intercept
-  - Translate a slope into the units a manager uses
-  - Separate a description of a pattern from a claim about cause
-  - [Lab 4.1: Consumption on household size (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_1_fit_line.ipynb)
-- **Session 2: Slopes with intervals**
-  - Bootstrap a regression slope by resampling households
-  - Compare a bootstrap standard error with the one a library reports
-  - Explain which assumption makes the two differ
-  - [Lab 4.2: An interval for the slope (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_2_slope_interval.ipynb)
+- **Session 1: Paired designs and the paired t-test**
+  - Recognise a paired design and the comparison it supports
+  - Compute a paired t-test and an interval from the within-pair differences
+  - Explain why analysing pairs as two groups hides a real difference
+  - [Lab 4.1: Two meters on one pipe (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_1_paired_meters.ipynb)
+- **Session 2: Relative change and small groups**
+  - State a change in absolute and relative terms and say which one a decision needs
+  - Compute the expected value of a decision from an absolute change and its costs
+  - Explain why the smallest groups reach both ends of a ranking, using limits that narrow with the square root of the size
+  - [Lab 4.2: Up 18%, in a district of 700 (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_2_rates_and_extremes.ipynb)
 - **Session 3: Residuals and confounding**
-  - Read a residual plot for curvature and unequal spread
-  - Add a second variable and explain why the first slope moved
-  - State what a regression on observed data cannot settle
+  - State a slope in the reader's units with an interval that does not assume equal spread
+  - Read a residual plot for a trend and for unequal spread
+  - Add a second variable, explain why the first slope moved, and state what a regression on observed data cannot settle
   - [Lab 4.3: Add temperature (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_3_residuals_confounding.ipynb)
-- **Session 4: Writing an inference brief**
-  - Turn a manager's question into an estimand
-  - Write an estimate, an interval and the limits in one paragraph
-  - State the population a conclusion applies to
-  - [Lab 4.4: One paragraph of a brief (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_4_brief_paragraph.ipynb)
+- **Session 4: Non-response and self-selection**
+  - Reweight a stratified sample with non-response to the population on file
+  - Explain what weighting fixes and what only data on the non-respondents can fix
+  - Write an estimate, an interval, the response and the limits in one paragraph for a named population
+  - [Lab 4.4: Who answered the survey? (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_4_nonresponse_brief.ipynb)
 
 ### Capstone: Capstone: the inference brief and its defence
 
@@ -142,7 +142,7 @@ An inference brief on one of three synthetic questions or an approved public dat
 - Question and estimand: 15%
 - Intervals and coverage: 25%
 - Tests and effect sizes: 25%
-- Regression and limits: 20%
+- Comparison and limits: 20%
 - Reproducibility: 15%
 
 ## Outcomes
@@ -151,7 +151,7 @@ An inference brief on one of three synthetic questions or an approved public dat
 - **LO2** Compute bootstrap intervals for a mean, a median and a group difference, resampling the correct unit, given skewed repair times with the population known (Applied) Evidence: each interval with its coverage over 1,000 simulated samples
 - **LO3** Implement a permutation test, compare it with the matching classical test and report an effect size with an interval, given satisfaction scores for two contractors (Applied) Evidence: a script reporting both p-values and the effect size
 - **LO4** Apply family-wise and false discovery rate corrections to many tests and measure the false findings without them, given 30 districts of unequal size, five with a planted difference (Applied) Evidence: true and false discoveries under no correction, Holm and Benjamini-Hochberg
-- **LO5** Analyse a linear regression of water consumption on household size and temperature, with slope intervals and residual checks, given 2,000 synthetic metered households (Applied) Evidence: a regression summary, a residual plot and a two-sentence interpretation
+- **LO5** Analyse comparisons that are easy to get wrong: paired readings with a paired test, changes in groups of unequal size in absolute and relative terms with their expected value, a regression slope moved by a confounder, and a survey estimate weighted for non-response, given the utility's meter, repair, household and survey data (Applied) Evidence: a paired test, a funnel of district rates with an expected value, a two-sentence regression interpretation and a weighted estimate, each checked against the truth
 - **LO6** Deliver an inference brief that answers a manager's question with an estimate, an interval, a test, an effect size and stated limits, given a question and a dataset not seen in class (Performance) Evidence: a two-page brief and a notebook that reruns from raw data, defended live
 
 ## Tools
@@ -201,4 +201,4 @@ An inference brief on one of three synthetic questions or an approved public dat
 
 SDAIA Academy · Data Science Track · Statistical Inference by Simulation
 
-Course version 2027.2.0 · engine 1.0.4 · built 2026-12-14 · commit cdea12a
+Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit c3dc698
