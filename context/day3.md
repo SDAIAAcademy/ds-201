@@ -140,7 +140,7 @@ Lab 3.1 · 25 min
 
 Test the difference in mean satisfaction between the two contractors by shuffling their labels 5,000 times, then run Welch's t-test on the same study and compare the two p-values.
 
-[D3_1_permutation_test.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_1_permutation_test.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_1_permutation_test.ipynb)
 
 - [ ] The observed difference in mean satisfaction (4 min)
 - [ ] One shuffle of the contractor labels (4 min)
@@ -239,7 +239,7 @@ Lab 3.2 · 25 min
 
 Mark eight sentences from the utility's district report right or wrong with a reason each, then check two of them by counting over 4,000 simulated studies whose truth is known.
 
-[D3_2_report_sentences.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_2_report_sentences.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_2_report_sentences.ipynb)
 
 - [ ] Mark the eight sentences with reasons, assistant off (10 min)
 - [ ] Simulate 4,000 studies with the truth known (5 min)
@@ -349,7 +349,7 @@ Lab 3.3 · 25 min
 
 Report the contractors' satisfaction gap as a raw and a standardised effect with a bootstrap interval, place it against the contract's threshold of 0.5 points, and measure the power of a study this size.
 
-[D3_3_effect_threshold.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_3_effect_threshold.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_3_effect_threshold.ipynb)
 
 - [ ] Raw effect and standardised effect (5 min)
 - [ ] Bootstrap interval for the difference (6 min)
@@ -459,7 +459,7 @@ Lab 3.4 · 25 min
 
 Test each of 30 districts against the others on an audit sample of repairs, count true and false discoveries with no correction, Holm and Benjamini-Hochberg over 200 audits, and plot the estimates against district size.
 
-[D3_4_thirty_districts.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_4_thirty_districts.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D3_4_thirty_districts.ipynb)
 
 - [ ] One audit sample: test each district against the others (6 min)
 - [ ] Count discoveries at 0.05, then open the planted five (4 min)

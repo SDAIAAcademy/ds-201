@@ -141,7 +141,7 @@ Lab 2.1 · 25 min
 
 Bootstrap the median repair time from one sample of 150 repairs, read the percentile interval, and compare both the interval and the bootstrap spread with the truth.
 
-[D2_1_bootstrap_median.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D2_1_bootstrap_median.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D2_1_bootstrap_median.ipynb)
 
 - [ ] One sample of 150 repairs and its median (4 min)
 - [ ] One resample, by hand (4 min)
@@ -244,7 +244,7 @@ Lab 2.2 · 25 min
 
 Run 500 studies of 40 repairs, count how often a t interval and a percentile bootstrap interval for the mean contain the true mean, then repeat with 200 repairs and with the late-entry tickets left in.
 
-[D2_2_coverage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D2_2_coverage.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D2_2_coverage.ipynb)
 
 - [ ] Two intervals for the mean from one study of 40 (6 min)
 - [ ] 500 studies: count the coverage of each method (8 min)
@@ -389,7 +389,7 @@ Lab 2.3 · 25 min
 
 Bootstrap mean satisfaction from a two-stage survey sample by household and by district, then count the coverage of both over 300 studies and explain the difference.
 
-[D2_3_resampling_unit.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D2_3_resampling_unit.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D2_3_resampling_unit.ipynb)
 
 - [ ] Draw the two-stage sample and estimate (4 min)
 - [ ] Bootstrap by household (5 min)
@@ -499,7 +499,7 @@ Lab 2.4 · 25 min
 
 Build bootstrap intervals for the difference and the ratio of the two contractors' median repair times, compare them with the truth and count the coverage of the ratio interval.
 
-[D2_4_difference_ratio.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D2_4_difference_ratio.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D2_4_difference_ratio.ipynb)
 
 - [ ] Sample 200 repairs for each contractor (4 min)
 - [ ] Bootstrap the difference of medians (7 min)

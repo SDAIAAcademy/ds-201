@@ -141,7 +141,7 @@ Lab 4.1 · 25 min
 
 Analyse 60 households that had an old and a new meter fitted in series, first wrongly as two groups, then as pairs with a paired t-test and a sign-flip test, and check the interval against the population.
 
-[D4_1_paired_meters.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_1_paired_meters.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_1_paired_meters.ipynb)
 
 - [ ] Look at the pairs: spread between households and within them (4 min)
 - [ ] The wrong analysis: two independent groups (4 min)
@@ -254,7 +254,7 @@ Lab 4.2 · 25 min
 
 Turn two years of repairs in 30 districts into rates and changes, draw limits that narrow with the square root of the size, and price a programme by its expected value.
 
-[D4_2_rates_and_extremes.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_2_rates_and_extremes.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_2_rates_and_extremes.ipynb)
 
 - [ ] Rates per 1,000 households, and the change in two units (4 min)
 - [ ] The largest relative changes and their district sizes (4 min)
@@ -377,7 +377,7 @@ Lab 4.3 · 25 min
 
 State the slope of consumption on household size in units with a robust interval, plot its residuals against temperature, add temperature to the model and explain why the slope on household size moved.
 
-[D4_3_residuals_confounding.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_3_residuals_confounding.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_3_residuals_confounding.ipynb)
 
 - [ ] The one-variable line: the slope in units, with a robust interval (4 min)
 - [ ] Residuals of the one-variable fit against temperature (4 min)
@@ -502,7 +502,7 @@ Lab 4.4 · 25 min
 
 Correct a stratified satisfaction survey for its design and non-response, check the correction against the truth, write the brief's paragraph and choose a capstone question.
 
-[D4_4_nonresponse_brief.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_4_nonresponse_brief.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-201/blob/main/labs/D4_4_nonresponse_brief.ipynb)
 
 - [ ] Who answered: response by stratum and the plain mean (4 min)
 - [ ] Weight the respondents back to the repairs on file (6 min)
