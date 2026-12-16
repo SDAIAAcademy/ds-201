@@ -7,7 +7,7 @@
   "lang": "en",
   "title": {
     "en": "Statistical Inference by Simulation",
-    "ar": "الاستدلال الإحصائي بالمحاكاة"
+    "ar": "الاستنتاج الإحصائي بالمحاكاة"
   },
   "tagline": "Answer a manager's question with an estimate, an interval, a test and an effect size, each computed by simulation and checked against a known truth",
   "description": "Participants learn inference by computing it. On synthetic data from a fictional water utility whose true population is known, they draw repeated samples, build bootstrap intervals, run permutation tests beside classical ones, and report effect sizes with intervals instead of bare p-values. They see how testing 30 districts at once produces false findings and correct for it. On the last day they analyse paired measurements, state changes in absolute and relative terms with their expected value, read a confounder in a regression, and correct a survey for non-response by weighting.",

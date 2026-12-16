@@ -1,7 +1,7 @@
 <!-- academy:title -->
 # Statistical Inference by Simulation
 
-الاستدلال الإحصائي بالمحاكاة
+الاستنتاج الإحصائي بالمحاكاة
 
 Data Science Track · SDAIA Academy · DS-201 · Level 200
 
