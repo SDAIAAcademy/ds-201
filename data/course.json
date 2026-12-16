@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T07:38:26Z",
-    "version": "2027.3.0",
-    "commit": "c3dc698"
+    "at": "2026-12-16T00:03:23Z",
+    "version": "2027.4.0",
+    "commit": "6452ab8"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-201",
     "code": "DS-201",
-    "version": "2027.3.0",
+    "version": "2027.4.0",
     "title": "Statistical Inference by Simulation",
     "tagline": "Answer a manager's question with an estimate, an interval, a test and an effect size, each computed by simulation and checked against a known truth",
     "description": "Participants learn inference by computing it. On synthetic data from a fictional water utility whose true population is known, they draw repeated samples, build bootstrap intervals, run permutation tests beside classical ones, and report effect sizes with intervals instead of bare p-values. They see how testing 30 districts at once produces false findings and correct for it. On the last day they analyse paired measurements, state changes in absolute and relative terms with their expected value, read a confounder in a regression, and correct a survey for non-response by weighting.",

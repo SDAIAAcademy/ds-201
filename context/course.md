@@ -1,7 +1,7 @@
 ---
 course: "Statistical Inference by Simulation"
 code: "DS-201"
-version: "2027.3.0"
+version: "2027.4.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -48,7 +48,21 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 3 · Skew, outliers and the median**: Repair times are skewed: the mean follows the tail and the median stays with the typical repair
 - **Session 4 · Describing a sample honestly**: A description a reader can trust: five numbers, a histogram with its choices stated, the count and what was left out
 
-#### [day1#the-utility] A regional water utility: a population you can see whole
+#### [day1#course-map] The course at a glance
+
+*Statistical Inference by Simulation*
+
+#### [day1#course-assumes] Three ideas this course takes as known
+
+*A refresher*
+
+- The standard deviation (SD) is the typical distance of values from their mean (the sum divided by the count).
+- A histogram shows how values spread: each bar counts the values in one equal-width bin.
+- A seed fixes where a random generator starts, so a simulation draws the same values on every run.
+
+Practised in the pre-work notebook, tasks 2 to 4.
+
+#### [day1#the-utility] A regional water utility with every record on file
 
 *The case study*
 
@@ -57,19 +71,19 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **9,000** survey responses, scored 1 to 10
 - **30** districts, from 700 to 10,079 households
 
-You work as a **junior analyst**. The **head of customer operations** asks the questions. The maintenance contracts lead owns the repair contracts; the district performance analyst writes the district report. Everything is fictional and generated with a fixed seed.
+You work as a **junior analyst**. The **head of customer operations** asks the questions. The maintenance contracts lead owns the repair contracts; the district performance analyst writes the district report. All fictional, generated with a fixed seed.
 
-#### [day1#method] Compute the inference, then check it against the truth
+#### [day1#method] Compute from one draw, then check against the truth
 
-*The method of this course*
+*The method*
 
-1. **1 · Draw** a sample from the population, with a seed
-2. **2 · Infer** an estimate, an interval or a test, from the sample alone
-3. **3 · Check** against the population, over hundreds of repeats
+1. **1 · Draw** rows at random from the file, with a seed
+2. **2 · Infer** an estimate, an interval or a test, from the draw alone
+3. **3 · Check** against the whole file, over hundreds of repeats
 
 | Part of the course | Assistant |
 | --- | --- |
-| Quizzes and each day's first core computation (labs 1.1, 2.1, 3.1, 4.1, and the marking in 3.2) | Off |
+| Quizzes and each day's first core computation | Off |
 | The other lab steps and the stretch items | A tutor that hints one step at a time and never writes the simulation |
 | The capstone | Free; the result is defended live |
 
@@ -83,9 +97,9 @@ You work as a **junior analyst**. The **head of customer operations** asks the q
   uv run jupyter lab
   ```
 - **Treated as personal data.** The survey is synthetic but handled as personal data under the Personal Data Protection Law:
-  - households appear only as pseudonymised keys
+  - households appear only as coded keys
   - results are reported by district or contractor, never by household
-  - every conclusion names the population it applies to
+  - every conclusion names the group it applies to
 
 ### Session 1: A sample is one draw of many
 
@@ -97,21 +111,23 @@ You work as a **junior analyst**. The **head of customer operations** asks the q
 - Draw repeated samples with a seed and collect a statistic from each
 - Describe a sampling distribution by its centre and its spread
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#four-words] Four words separate what is true from what you saw
 
 *The vocabulary*
 
 |  | All of it | What you measured |
 | --- | --- | --- |
-| **The units** | **Population**: 80,000 households | **Sample**: the 50 whose meters you read |
-| **The number** | **Parameter**: their mean, 470.4 litres a day | **Statistic**: the sample's mean, 458.8 |
+| **The units** | Population: 80,000 households | Sample: the 50 whose meters you read |
+| **The number** | Parameter: their mean, 470.4 litres a day | Statistic: the sample's mean, 458.8 |
 | **How many values it has** | One, fixed, usually unknown | One per sample: it varies |
 
-> **Inference** is a statement about the left column made from the right column, with a measure of how wrong it may be.
+> Inference is a statement about the left column made from the right column, with a measure of how wrong it may be.
 
 #### [day1#one-sample-misses] One sample of 50 lands near the truth, never on it
 
-*Lab 1.1, step 2*
+*One draw*
 
 - **470.4** the parameter: mean litres a day, all households
 - **458.8** the statistic: mean of one sample of 50
@@ -122,11 +138,11 @@ You work as a **junior analyst**. The **head of customer operations** asks the q
 
 #### [day1#sampling-distribution] Do it 1,000 times and the misses form a distribution
 
-*Lab 1.1, steps 3 and 4*
+*Many draws*
 
 Figure: 1,000 samples of 50 households each. One bar counts samples, not households.
 
-- This is the **sampling distribution** of the mean for n = 50.
+- These 1,000 means form the sampling distribution of the mean for n = 50.
 - Centre 471.1: on the truth.
 - Spread 29.6 litres, from 387.5 to 571.1.
 - 49% of samples within 20 litres of the truth; 94% within 57.
@@ -135,7 +151,7 @@ Figure: 1,000 samples of 50 households each. One bar counts samples, not househo
 
 *Do not mix them up*
 
-- **The population.** 80,000 households, from 30 to 1,536 litres a day. Standard deviation 206 litres. Skewed to the right.
+- **The population.** 80,000 households, from 30 to 1,536 litres a day. Standard deviation 206 litres. A long tail of heavy users.
 - **One sample.** 50 households, a rough copy of the population. Standard deviation near 206 too.
 - **The sampling distribution.** Means of many samples. Standard deviation 29.6 litres. Never seen in real work.
 
@@ -160,9 +176,9 @@ means = np.array([sample_mean(x, 50, gen)
 - `replace=False`: no meter is read twice within a sample.
 - The capstone asks for a seeded run log. The habit starts here.
 
-#### [day1#bigger-sample] Four times the sample halves the spread of the means
+#### [day1#bigger-sample] What does four times the sample buy?
 
-*Lab 1.1, stretch*
+*Sample size*
 
 | Item | Value |
 | --- | --- |
@@ -170,7 +186,7 @@ means = np.array([sample_mean(x, 50, gen)
 | samples of 200 | 14.8 litres |
 
 - The population did not change. Only the precision of the estimate did.
-- The ratio is 2.00: session 2 gives the rule behind it.
+- The ratio is 2.00: half the spread. Session 2 gives the rule behind it.
 
 #### [day1#check-sampling-distribution] Which sentence describes a sampling distribution?
 
@@ -208,18 +224,18 @@ Draw one sample of 50 households, then 1,000 of them, and plot the 1,000 mean co
 - Compute the standard error of a mean from one sample
 - Separate the standard deviation of households from the standard error of a mean
 
-#### [day1#se-is-a-spread] The standard error is the standard deviation of a statistic
+Course map: Day 1 of 4, session 2 of 4
+
+#### [day1#se-is-a-spread] The standard error (SE) is the standard deviation of a statistic
 
 *A name for the spread*
 
 - It is the spread of the sampling distribution: 29.6 litres for the mean of 50 households.
-- Every statistic has one: a mean, a median, a difference, a slope.
-
-- **You met a cousin in FN-103.** The Monte Carlo error of a simulated average was a spread divided by √N: the same idea.
+- Every statistic has one: a mean, a share, a gap between two groups.
 
 #### [day1#se-by-simulation] By simulation: draw 2,000 samples at each size and measure
 
-*Lab 1.2, step 1*
+*Measuring it*
 
 ```python
 def simulated_se(x, n, reps, gen):
@@ -237,7 +253,7 @@ def simulated_se(x, n, reps, gen):
 
 #### [day1#se-by-formula] By formula: the spread of households divided by √n
 
-*Lab 1.2, steps 2 and 3*
+*Computing it*
 
 | n | simulated | σ / √n, population known | s / √n, from one sample |
 | --- | --- | --- | --- |
@@ -260,7 +276,7 @@ def simulated_se(x, n, reps, gen):
 
 #### [day1#sqrt-law-samples] Half the error costs four times the sample
 
-*Lab 1.2, step 4*
+*Planning a sample*
 
 | n | standard error | × √n |
 | --- | --- | --- |
@@ -270,17 +286,15 @@ def simulated_se(x, n, reps, gen):
 
 - The last column is nearly constant: it is σ, 206.4.
 - From 25 to 400 households, 16 times the work, the error fell 4.1 times.
-- Precision has a price list. A manager can read it before the survey is commissioned.
+- Precision has a price list, readable before the survey is commissioned.
 
 #### [day1#estimate-plus-minus] Estimate ± 2 standard errors is the first interval
 
 *Where this leads*
 
-- In lab 1.1, 94% of sample means lay within 57 litres of the truth: about 2 standard errors.
+- 94% of the 1,000 sample means of session 1 lay within 57 litres of the truth: about 2 standard errors.
 - Turn it around: the truth lies within 2 standard errors of most sample means.
 - For the sample of 100: 490 ± 2 × 20, from 450 to 530 litres; the truth, 470.4, is inside.
-
-- **Not every statistic has a formula.** The median's standard error at n = 100 is 25.5 litres by simulation. Day 2 gets it from one sample by resampling.
 
 #### [day1#check-sd-or-se] Which number answers the manager?
 
@@ -318,13 +332,15 @@ Measure the standard error of mean consumption by simulation at 25, 100 and 400 
 - Measure the effect of one extreme value on the mean, the median and a trimmed mean
 - Choose the summary that answers the question asked, and say why
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#repairs-are-skewed] Repair times are skewed: most are short, a few are very long
 
 *A different kind of data*
 
 Figure: All 12,000 leak repairs of the year.
 
-- Median 6.5 hours, mean 9.9 hours.
+- The median, the middle repair once sorted: 6.5 hours. The mean: 9.9 hours.
 - 70% of repairs are shorter than the mean.
 - Durations, costs, waiting times and consumption in litres are usually skewed like this.
 
@@ -335,11 +351,11 @@ Figure: All 12,000 leak repairs of the year.
 - **Mean.** Every hour of every ticket counts, so one long ticket moves it. Mean × count = total hours.
 - **Median.** The middle ticket. Only the order counts: a ticket of 50 hours and one of 2,000 pull equally.
 
-Sample of 200 regular repairs (lab 1.3): mean 8.11 hours, median 6.40 hours, 63% of repairs shorter than the mean.
+Sample of 200 regular repairs: mean 8.11 hours, median 6.40 hours, 63% of repairs shorter than the mean.
 
-#### [day1#one-open-ticket] One ticket left open for two months nearly doubles the mean
+#### [day1#one-open-ticket] A ticket left open for two months is an outlier, far from all other values
 
-*Lab 1.3, step 2*
+*One extreme value*
 
 |  | mean, hours | median, hours |
 | --- | --- | --- |
@@ -353,7 +369,7 @@ Sample of 200 regular repairs (lab 1.3): mean 8.11 hours, median 6.40 hours, 63%
 
 #### [day1#sweep-extreme] The mean follows the extreme value without limit; the median stops caring
 
-*Lab 1.3, step 3*
+*Mean against median*
 
 | the extra ticket, hours | 10 | 50 | 100 | 500 | 1,000 | 2,000 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -361,17 +377,17 @@ Sample of 200 regular repairs (lab 1.3): mean 8.11 hours, median 6.40 hours, 63%
 | median of the 201 repairs | 6.50 | 6.50 | 6.50 | 6.50 | 6.50 | 6.50 |
 
 - Each extra hour on the one ticket adds 1/201 of an hour to the mean.
-- It takes 27 such tickets, 12% of the sample, to move the median by one hour (stretch).
+- It takes 27 such tickets, 12% of the sample, to move the median by one hour.
 
 #### [day1#which-summary] The question decides the summary
 
-*Lab 1.3, steps 4 and 5*
+*Choosing a summary*
 
 | The question | The summary | Why |
 | --- | --- | --- |
 | How long does a typical repair take? | **Median** | Half the repairs are shorter, half longer |
 | How many crew hours do we pay for? | **Mean** | A total is the mean times the count |
-| A stable mean when a few records are suspect? | **Trimmed mean** | Drops the top and bottom 5%: 7.29 hours, and 7.37 with the open ticket |
+| A stable mean when a few records are suspect? | Trimmed mean | Drops the top and bottom 5%: 7.29 hours, and 7.37 with the open ticket |
 
 > **What goes wrong.** Deleting the long tickets in silence. An extreme value is reported and explained, then kept or set aside in the open.
 
@@ -380,8 +396,8 @@ Sample of 200 regular repairs (lab 1.3): mean 8.11 hours, median 6.40 hours, 63%
 *Why this matters tomorrow*
 
 - A sample of 40 repairs usually contains none of the rare long tickets, so its mean runs low and its standard error looks small.
-- Intervals for the mean then miss the truth more often than they promise. Lab 2.2 counts how often.
-- The median has no σ/√n formula. Lab 2.1 gets its interval by resampling.
+- Intervals for the mean then miss the truth more often than they promise. Day 2 counts how often.
+- The median has no σ/√n formula. Day 2 gets its interval from the sample itself.
 
 #### [day1#check-which-summary] Which summary goes in the monthly report?
 
@@ -419,9 +435,11 @@ Add one repair ticket left open for weeks to a sample of 200 repairs and measure
 - Draw a histogram and state the bin width and the axis
 - Write a description that gives the count, the exclusions and the population
 
+Course map: Day 1 of 4, session 4 of 4
+
 #### [day1#five-numbers] Five numbers describe a skewed sample without pretending it is a bell
 
-*Lab 1.4, step 1*
+*Describing skewed data*
 
 | 300 repairs | hours |
 | --- | --- |
@@ -431,13 +449,14 @@ Add one repair ticket left open for weeks to a sample of 200 repairs and measure
 | third quartile | 10.4 |
 | maximum | 663.5 |
 
-- The **interquartile range**, 6.7 hours, is the width of the middle half.
+- A quarter of the repairs lie below the first quartile, a quarter above the third.
+- The interquartile range, 6.7 hours, is the width of the middle half.
 - The same sample as "mean ± SD": 10.4 ± 38.4 hours, a range that starts below zero.
 - The maximum is one late-entry ticket. The five numbers show it without being bent by it.
 
 #### [day1#histogram-choices] A histogram is a set of choices: state them
 
-*Lab 1.4, steps 2 and 3*
+*Drawing a histogram*
 
 - **Bin width.** 2 hours here. Too wide hides the peak; too narrow draws noise.
 - **Where the axis ends.** The plot stops at 40 hours. The title says "4 longer than 40 hours not shown".
@@ -447,7 +466,7 @@ Add one repair ticket left open for weeks to a sample of 200 repairs and measure
 
 #### [day1#groups-with-counts] A group summary always carries its count
 
-*Lab 1.4, step 4*
+*Comparing groups*
 
 | contractor | n | median | quartiles |
 | --- | --- | --- | --- |
@@ -460,7 +479,7 @@ Add one repair ticket left open for weeks to a sample of 200 repairs and measure
 
 #### [day1#small-counts] By district only, and not when the count is small
 
-*Lab 1.4, stretch*
+*Small groups*
 
 - The utility reports by district or contractor, never by household.
 - A district's number is withheld when it rests on fewer than 20 repairs.
@@ -470,7 +489,7 @@ Add one repair ticket left open for weeks to a sample of 200 repairs and measure
 
 #### [day1#honest-description] An honest description can be checked line by line
 
-*Lab 1.4, step 5*
+*The description*
 
 - "We looked at **300** leak repairs drawn at random from the utility's **12,000** repairs of the year. The median repair took **6.2** hours; the middle half took between **3.7** and **10.4** hours. **One** ticket in the sample was closed in the system weeks late and is reported separately; the longest regular repair took 42.8 hours. These numbers describe the 300 sampled repairs, by contractor and never by household."
 
@@ -481,7 +500,7 @@ Add one repair ticket left open for weeks to a sample of 200 repairs and measure
 
 #### [day1#description-is-not-inference] A description is about the sample; an inference is about the population
 
-*The line between today and tomorrow*
+*Two kinds of statement*
 
 - **Description, today.** "In these 300 repairs the median was 6.2 hours." True by arithmetic. No uncertainty needed.
 - **Inference, from tomorrow.** "The median of all 12,000 repairs is between two stated values." A claim that can be wrong, and whose error rate can be measured.
@@ -573,7 +592,9 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Compute a percentile bootstrap interval for a median
 - Compare a bootstrap distribution with the real sampling distribution
 
-#### [day2#one-sample-only] A real analyst has one sample and no population to resample
+Course map: Day 2 of 4, session 1 of 4
+
+#### [day2#one-sample-only] A real analyst has one sample and no population to draw from again
 
 *The problem*
 
@@ -584,18 +605,18 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 #### [day2#bootstrap-idea] Treat the sample as the population and sample from it
 
-*The bootstrap idea*
+*The sample as a stand-in*
 
 1. **1 · One sample** 150 repair times, the best picture of the population you have
-2. **2 · Resample** draw 150 from the 150, with replacement
+2. **2 · Resample** draw 150 from the 150 with replacement: each drawn ticket goes back
 3. **3 · Recompute** the median of the resample
 4. **4 · Repeat** 2,000 times: an imitation of the sampling distribution
 
-> **With replacement** is the whole trick. Without it, every resample is the sample itself.
+> This is the bootstrap; the 2,000 medians form the bootstrap distribution. Without replacement, every resample is the sample itself.
 
 #### [day2#one-resample] One resample repeats some tickets and leaves others out
 
-*Lab 2.1, step 2*
+*By hand*
 
 ```python
 def resample(v, gen):
@@ -603,8 +624,8 @@ def resample(v, gen):
                       replace=True)
 
 one = resample(sample, gen)
-len(np.unique(one))   # 77 distinct values
-np.median(one)        # 6.40 hours
+len(np.unique(one))
+np.median(one)
 ```
 
 - 150 values drawn, 77 distinct values. Many tickets appear twice or more; many do not appear.
@@ -613,17 +634,17 @@ np.median(one)        # 6.40 hours
 
 #### [day2#bootstrap-distribution] The middle 95% of the resampled medians is the interval
 
-*Lab 2.1, steps 3 and 4*
+*The interval*
 
 Figure: 2,000 bootstrap medians from one sample of 150 repairs.
 
-- **Percentile interval**: from the 2.5th to the 97.5th percentile, 5.00 to 7.50 hours.
+- Percentile interval: cut 2.5% of the 2,000 medians off each end: 5.00 to 7.50 hours.
 - The true median, 6.50 hours, is inside.
 - The histogram is lumpy: a median of 150 tickets can only take values in the sample, or halfway between two of them.
 
-#### [day2#width-not-centre] The bootstrap gets the width right, not the centre
+#### [day2#width-not-centre] The bootstrap's spread and centre, against the truth
 
-*Lab 2.1, step 5*
+*Bootstrap and truth*
 
 - **0.553** standard error of the median by bootstrap, from one sample
 - **0.513** the real one, from 2,000 samples of the population
@@ -632,7 +653,7 @@ Figure: 2,000 bootstrap medians from one sample of 150 repairs.
 - The bootstrap cannot repair a sample that landed low. It can tell you how far samples land.
 - That is exactly what an interval needs.
 
-#### [day2#b-is-not-n] More resamples smooth the picture; only more data narrow the interval
+#### [day2#b-is-not-n] The sample size n and the number of resamples B
 
 *Two numbers people confuse*
 
@@ -680,18 +701,20 @@ Bootstrap the median repair time from one sample of 150 repairs, read the percen
 - Measure the coverage of two interval methods over simulated studies
 - Name two situations in which the bootstrap fails
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#what-95-promises] 95% is a promise about the method, not about one interval
 
 *What the number means*
 
-- **The promise.** "Use this method on many studies and about 95 in 100 of the intervals it produces will contain the true value." That share is the **coverage**.
+- **The promise.** "Use this method on many studies and about 95 in 100 of the intervals it produces will contain the true value." That share is the coverage; an interval with this promise is a 95% confidence interval.
 - **Not the promise.** "There is a 95% chance that the truth is between 5.0 and 7.5." The truth is a fixed number. This one interval contains it or it does not.
 
 > **At the utility the promise can be checked:** 500 studies, 500 intervals, a count.
 
 #### [day2#two-methods] Two ways to an interval for a mean
 
-*Lab 2.2, step 1*
+*Interval methods*
 
 - **The t interval.** mean ± t × s / √n, with t about 2.02 for 40 tickets. Symmetric by construction. One study of 40: **5.83 to 10.76** hours.
 - **The bootstrap interval.** Percentiles of 1,000 resampled means. Follows the skew of the sample. The same study: **6.16 to 10.91** hours.
@@ -700,7 +723,7 @@ Mean of the 40 tickets: 8.29 hours; true mean of tickets closed on time: 8.86. B
 
 #### [day2#coverage-loop] Coverage is measured by a loop and a count
 
-*Lab 2.2, step 2*
+*Counting coverage*
 
 ```python
 hits = 0
@@ -716,9 +739,9 @@ coverage = hits / 500
 - The count has its own error: with 500 studies, a true 95% shows as 95% give or take 1.9 points.
 - The capstone asks for this loop on your own method.
 
-#### [day2#coverage-results] The promise holds for ordinary skew and collapses with rare extremes
+#### [day2#coverage-results] Two methods, four populations, 500 studies each
 
-*Lab 2.2, steps 2 to 4*
+*Coverage counted*
 
 | The population sampled | tickets per study | t interval | bootstrap |
 | --- | --- | --- | --- |
@@ -729,15 +752,17 @@ coverage = hits / 500
 
 Share of 500 studies whose 95% interval for the mean contained the true mean.
 
+The promise holds for ordinary skew and collapses with rare extremes.
+
 #### [day2#when-bootstrap-fails] The bootstrap fails where the sample cannot stand in for the population
 
 *Know the limits*
 
-- **Rare extreme values.** The sample usually misses them. Coverage for the mean fell to 62% (lab 2.2).
-- **Statistics at the edge.** A resample never exceeds the sample's maximum. Coverage for the maximum repair time: 1.3% (stretch).
+- **Rare extreme values.** The sample usually misses them. Coverage for the mean fell to 62%.
+- **Statistics at the edge.** A resample never exceeds the sample's maximum. Coverage for the maximum repair time: 1.3%.
 - **Very small samples.** Ten tickets hold too few distinct values to imitate a population. Intervals come out too short.
 
-> **And one more, next session:** resampling rows that were not sampled independently.
+> **Next session:** resampling rows that were not sampled independently.
 
 #### [day2#what-to-do-about-it] When coverage fails, change the question or say so
 
@@ -783,7 +808,9 @@ Run 500 studies of 40 repairs, count how often a t interval and a percentile boo
 - Bootstrap by household and by district and compare the intervals
 - Show by coverage which unit keeps the promise
 
-#### [day2#two-stage-sample] The survey team drew districts first, then households
+Course map: Day 2 of 4, session 3 of 4
+
+#### [day2#two-stage-sample] A two-stage sample draws districts first, then households in them
 
 *How the data were collected*
 
@@ -809,28 +836,28 @@ Run 500 studies of 40 repairs, count how often a t interval and a percentile boo
 
 - **The estimate.** 6.60 from this sample. Truth, all 9,000 responses: 6.67. The question is the width of the interval.
 
-#### [day2#two-bootstraps] Same data, two resampling units, two different intervals
+#### [day2#two-bootstraps] Same data, two ways to resample, two different intervals
 
-*Lab 2.3, steps 2 and 3*
+*Choosing the unit*
 
 Figure: 95% bootstrap intervals for mean satisfaction from the same 360 responses.
 
 - **By household:** resample the 360 rows. Width 0.38 points.
 - **By district:** resample the 6 districts, each with all its rows. Width 0.79 points.
-- Both contain the truth this time. Which width is honest?
+- What each draw picks is the resampling unit. Both intervals contain the truth this time. Which width is honest?
 
-#### [day2#unit-coverage] Counted over 300 surveys, only the district bootstrap keeps the promise
+#### [day2#unit-coverage] Over 300 surveys, how often does each interval hold the truth?
 
-*Lab 2.3, step 4*
+*Coverage by unit*
 
 | Item | Value |
 | --- | --- |
+| promised | 95% |
 | resampling households | 72.3% |
 | resampling districts | 93.7% |
-| promised | 95% |
 
 - The household interval misses the truth in more than one survey in four.
-- Six districts are few, so even the right unit falls a little short. It is honest about the size of the uncertainty.
+- Only the district bootstrap keeps the promise, a little short because six districts are few.
 
 #### [day2#find-the-unit] Resample the unit that was drawn at random
 
@@ -843,11 +870,11 @@ Figure: 95% bootstrap intervals for mean satisfaction from the same 360 response
 | Five pressure readings on each of 40 pumps | readings | **pump** |
 | Twelve monthly bills for each of 500 customers | bills | **customer** |
 
-> **Design beats arithmetic.** The same 360 calls spread over 12 districts of 30 give a narrower honest interval: 0.64 against 0.79 points (stretch).
+> **Design beats arithmetic.** The same 360 calls spread over 12 districts of 30 give a narrower honest interval: 0.64 against 0.79 points.
 
 #### [day2#unit-in-the-file] In code the change is one line: what you index
 
-*Lab 2.3, step 3*
+*One line of code*
 
 ```python
 # by household: index the rows
@@ -873,12 +900,12 @@ With 60 responses in every district, the mean of a resample of districts is the 
 | 9+ people, 150 | 1,809 | 12.1 | 970.5 |
 | 1 to 8, 250 | 78,191 | 312.8 | 460.7 |
 
-N: households on file. n: households drawn. N / n: the design weight. Mean: sample mean consumption, litres a day.
+N: households on file. n: households drawn. Mean: sample mean consumption, litres a day.
 
 - The largest households are 2.3% of the region: a plain random 400 would hold about 9.
-- So the design draws 150 on purpose: good for the group, a trap for the regional mean.
+- A stratified sample draws each group on its own: here 150 large households on purpose. Good for the group, a trap for the regional mean.
 
-#### [day2#design-weights] Weight each row by N / n and the regional mean comes back
+#### [day2#design-weights] Weight each row by N / n, then compare with the truth
 
 *Restoring the population*
 
@@ -888,11 +915,11 @@ N: households on file. n: households drawn. N / n: the design weight. Mean: samp
 | weighted mean | 472.2 |
 | truth, all 80,000 | 470.4 |
 
-- **The weighted mean.** (12.1 × 150 × 970.5 + 312.8 × 250 × 460.7) ÷ (12.1 × 150 + 312.8 × 250): each group counts as many households as it has on file. Over 1,000 such samples the plain mean averages 653.6 and the weighted 470.1.
+- **The weighted mean.** Each row's design weight, N / n, is the households on file it stands for: 12.1 or 312.8. Over 1,000 samples the plain mean averages 653.6: a bias, the average estimate minus the truth, of 183. The weighted averages 470.1.
 
 > **Not more data, a different question.** The plain mean averages the rows drawn; the weighted mean answers the regional question. Weights go with every row into every resample.
 
-#### [day2#check-unit] What is the unit to resample?
+#### [day2#check-unit] Which unit should the bootstrap resample?
 
 *Checkpoint*
 
@@ -928,6 +955,8 @@ Bootstrap mean satisfaction from a two-stage survey sample by household and by d
 - Compute a bootstrap interval for a ratio
 - Read an interval for a comparison against no difference
 
+Course map: Day 2 of 4, session 4 of 4
+
 #### [day2#managers-ask-gaps] Managers rarely ask for a level; they ask for a gap
 
 *The question behind most questions*
@@ -945,7 +974,7 @@ Bootstrap mean satisfaction from a two-stage survey sample by household and by d
 
 #### [day2#resample-each-group] Resample each group on its own, then recompute the comparison
 
-*Lab 2.4, step 2*
+*Two groups*
 
 ```python
 ia = gen.integers(0, len(a), size=(B, len(a)))
@@ -963,7 +992,7 @@ ratio_boot = mb / ma      # ratio
 
 #### [day2#difference-and-ratio] Two intervals, one story, in two units
 
-*Lab 2.4, steps 2 to 4*
+*Difference and ratio*
 
 |  | estimate | 95% interval | "no gap" is | truth |
 | --- | --- | --- | --- | --- |
@@ -983,9 +1012,9 @@ ratio_boot = mb / ma      # ratio
 
 > **And do not compare two separate intervals by eye.** Whether the interval for A and the interval for B overlap is not a test. Build the interval for the difference itself.
 
-#### [day2#ratio-coverage] Counted against the truth, both intervals keep their promise
+#### [day2#ratio-coverage] Both gap intervals, counted against the truth
 
-*Lab 2.4, step 5 and stretch*
+*Coverage of a gap*
 
 - **95.0%** coverage of the ratio of medians, over 300 studies of 200 repairs per contractor
 - **94.3%** coverage of the difference of means on tickets closed on time, over 1,000 studies
@@ -1043,7 +1072,7 @@ Build bootstrap intervals for the difference and the ratio of the two contractor
 "Could this gap be luck?" A test answers by building the world in which it is luck.
 
 - Tomorrow starts with a shuffle, not a formula.
-- Bring one sentence about a p-value from a report you have read. Lab 3.2 marks eight of them.
+- Bring one sentence from a report that claims a gap is real. Tomorrow marks eight such sentences.
 
 ## Day 3: Tests
 
@@ -1087,6 +1116,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Implement a permutation test for a difference in means
 - Compare the permutation p-value with the matching classical test
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#could-it-be-luck] Contractor A scores higher. Could that be luck?
 
 *The contracts lead's question*
@@ -1102,28 +1133,28 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 #### [day3#null-as-shuffle] If the contractor makes no difference, the labels are arbitrary
 
-*The null hypothesis*
+*Assume no difference*
 
 1. **1 · Assume** the contractor has nothing to do with the score
 2. **2 · Shuffle** the 800 labels: any 400 could have been "A"
 3. **3 · Recompute** the difference in means under the shuffled labels
 4. **4 · Repeat** 5,000 times and see where 0.295 falls
 
-> **The null hypothesis is a rule for generating data:** here, shuffle the labels.
+> The assumption of step 1 is the null hypothesis, run as a rule for generating data. The four steps are a permutation test.
 
-#### [day3#null-distribution] Under shuffled labels a gap of 0.295 is rare
+#### [day3#null-distribution] 5,000 shuffles of the labels, and the gap you observed
 
-*Lab 3.1, steps 3 and 4*
+*Where 0.295 falls*
 
 Figure: 5,000 shuffles of the contractor labels.
 
-- Centred on zero, spread 0.135.
+- This is the null distribution: centred on zero, spread 0.135.
 - Gaps of 0.295 or more, in either direction: about 31 in every 1,000 shuffles.
-- That share is the **p-value**: 0.031.
+- That share is the p-value: 0.031.
 
 #### [day3#classical-approximation] The t-test is a formula for the histogram you just drew
 
-*Lab 3.1, step 5*
+*The classical shortcut*
 
 |  | by shuffling | by formula (Welch) |
 | --- | --- | --- |
@@ -1146,7 +1177,7 @@ Figure: 5,000 shuffles of the contractor labels.
 
 > **What goes wrong.** Shuffling the wrong thing. If districts were assigned to a programme, shuffle district labels, not household labels.
 
-#### [day3#test-says-little] The test was right, and it said very little
+#### [day3#test-says-little] The test's verdict, against the truth
 
 *Checked against the truth*
 
@@ -1165,7 +1196,7 @@ Figure: 5,000 shuffles of the contractor labels.
 
 - A. That the layout has no effect, so any 60 customers could carry the new label
 - B. That the new layout shortens hold time for every customer
-- C. That hold times follow a normal distribution
+- C. That hold times follow a bell-shaped curve
 - D. That the 120 customers are replaced by new ones each time
 
 #### [day3#lab-3-1] Shuffle the contractor labels
@@ -1193,6 +1224,8 @@ Test the difference in mean satisfaction between the two contractors by shufflin
 - Identify five common misreadings of p-values and intervals
 - Check a claim about p-values by simulating studies with the truth known
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#p-value-definition] A p-value is the share of null worlds at least as extreme as yours
 
 *One sentence to keep*
@@ -1203,6 +1236,8 @@ Test the difference in mean satisfaction between the two contractors by shufflin
 - **It is about data.** How unusual this result is, not how likely a hypothesis is.
 - **It knows nothing of size.** Small gap, huge sample: tiny p-value.
 
+A result with a p-value below a threshold set in advance, usually 0.05, is called statistically significant.
+
 #### [day3#five-misreadings] Five misreadings turn up again and again
 
 *What reports get wrong*
@@ -1211,13 +1246,13 @@ Test the difference in mean satisfaction between the two contractors by shufflin
 | --- | --- |
 | "p = 0.03: a 3% chance of no effect" | The 3% is computed assuming no effect |
 | "p = 0.40: proves no effect" | A small study gives a large p-value too |
-| "p = 0.001: a large effect" | A p-value mixes effect size with sample size |
+| "p = 0.001: a large effect" | A p-value mixes the size of the gap with sample size |
 | "The 95% interval for the mean holds 95% of the repairs" | The interval is about the mean, not about single repairs |
 | "30 tests, 2 significant: each has a 5% chance of being false" | With 30 tests, one or two false alarms are expected |
 
 #### [day3#simulate-the-truth] Settle the argument by simulating studies whose truth you know
 
-*Lab 3.2, step 2*
+*Known truth*
 
 1. **2,000 studies, null true** both groups of 100 drawn from contractor A
 2. **2,000 studies, null false** one group from A, one from B: true gap 0.46
@@ -1228,24 +1263,24 @@ Test the difference in mean satisfaction between the two contractors by shufflin
 | studies whose null is true | 4.7% |
 | studies whose null is false | 42.2% |
 
-#### [day3#p-is-not-prob-null] Near p = 0.03, the null was true in 13% of studies, not 3%
+#### [day3#p-is-not-prob-null] Near p = 0.03, how often was the null true?
 
-*Lab 3.2, step 3*
+*Counted in the simulation*
 
-**13%** of the 248 studies with p between 0.02 and 0.04 had two identical groups
+- 248 of the 4,000 studies gave a p-value between 0.02 and 0.04.
+- The share with a true null depends on what the p-value cannot know: how many tested nulls are true (here half), and how often real gaps are detected.
 
-- The share depends on what the p-value cannot know: how many tested nulls are true (here half), and the study's power.
-- If only one hypothesis in ten were false, the share would be far higher.
+**13%** of those 248 studies had two identical groups: not 3%
 
 #### [day3#uniform-under-null] When nothing is going on, every p-value is equally likely
 
-*Lab 3.2, step 4 and stretch*
+*No effect at all*
 
 - The 2,000 p-values under a true null fall evenly between 0 and 1: about 200 in each tenth.
 - So 5% fall below 0.05 by construction: all that "significant at 0.05" guarantees.
 - In batches of 30 such tests: 1.38 flagged on average; at least one flag in 80% of batches.
 
-- **Sentence 7, counted.** "30 districts tested, two significant, each with a 5% chance of being a false alarm." Where nothing differs, two or more flags appeared in 41% of batches, all false.
+- **A report sentence, counted.** "30 districts tested, two significant, each with a 5% chance of being a false alarm." Where nothing differs, two or more flags appeared in 41% of batches, all false.
 
 #### [day3#what-to-write] Write what the p-value says, then give the reader what it cannot
 
@@ -1292,21 +1327,23 @@ Mark eight sentences from the utility's district report right or wrong with a re
 - Place an interval against zero and against a practical threshold
 - Estimate Type I error and power by simulation
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#how-big] The useful question is how big, and whether that matters
 
 *After "is there a gap?"*
 
 - The repair contract says a gap of **0.5 points or more** triggers a review.
 - So the decision hangs on the size of the gap, with its uncertainty.
-- An **effect size** is the gap in units someone can judge.
+- An effect size is the gap in units someone can judge.
 
 - **Statistical significance.** The gap is unlikely to be exactly zero.
   ##### Practical significance
   The gap is large enough to act on. The threshold comes from the business, never from the data.
 
-#### [day3#raw-and-standardised] Report the raw effect for the decision, the standardised one for comparison
+#### [day3#raw-and-standardised] Report the raw effect for the decision, a scale-free one for comparison
 
-*Lab 3.3, step 1*
+*Two effect sizes*
 
 - **Raw effect: 0.295 points.** In the units of the scale. This is what the contract's 0.5 is written in.
 - **Standardised effect: d = 0.154.** The gap divided by the standard deviation of the scores, 1.91.
@@ -1315,7 +1352,7 @@ Mark eight sentences from the utility's district report right or wrong with a re
 
 #### [day3#interval-vs-threshold] Place the interval against zero and against the threshold
 
-*Lab 3.3, steps 2 and 3*
+*Reading the interval*
 
 Figure: Bootstrap interval for the satisfaction gap, 400 responses per contractor.
 
@@ -1341,15 +1378,15 @@ A fifth case, an interval that includes both 0 and the threshold, settles nothin
 
 |  | The test says "gap" | The test says "no gap shown" |
 | --- | --- | --- |
-| **In truth, no gap** | *Type I error*: a false alarm. Rate set by the threshold, 5% | Correct |
-| **In truth, a gap** | Correct. Its rate is the **power** | *Type II error*: a miss. Rate = 1 - power |
+| **In truth, no gap** | Type I error: a false alarm. Rate set by the threshold, 5% | Correct |
+| **In truth, a gap** | Correct. Its rate is the power | Type II error: a miss. Rate = 1 - power |
 
 - The 5% is chosen. The power is not: it depends on the size of the true gap and on the sample size.
-- In lab 3.2, groups of 100 detected the true gap of 0.46 in 42% of studies: they missed it more often than not.
+- Earlier today, groups of 100 detected the true gap of 0.46 in 42% of studies: they missed it more often than not.
 
 #### [day3#power-for-a-question] A study is powered for a question, not in general
 
-*Lab 3.3, step 4*
+*Planning for a question*
 
 | responses per contractor | detects that a gap exists | can show the gap is below 0.5 |
 | --- | --- | --- |
@@ -1358,11 +1395,11 @@ A fifth case, an interval that includes both 0 and the threshold, settles nothin
 | 1,600 | 100.0% | 7.6% |
 
 - The true gap, 0.46, sits just under the threshold: easy to detect, very hard to place on one side of 0.5.
-- For an interval narrower than 0.3 points: about 1,170 responses per contractor (stretch).
+- For an interval narrower than 0.3 points: about 1,170 responses per contractor.
 
 #### [day3#three-sentence-report] Three sentences: the estimate, the test, what is settled
 
-*Lab 3.3, step 5*
+*For the contracts lead*
 
 - "In a study of 400 responses per contractor, households rated contractor A **0.29** points higher than contractor B on the 10-point scale (95% interval **0.03 to 0.55**). A gap of this size would be unusual if the contractors were the same, so we conclude that A is rated higher. Whether the gap reaches the contract's threshold of **0.5** points is **not settled**: the interval includes it. The study covers surveyed households of this year only."
 
@@ -1402,6 +1439,8 @@ Report the contractors' satisfaction gap as a raw and a standardised effect with
 - Apply the Holm and Benjamini-Hochberg corrections
 - Choose a correction from the cost of a false flag
 
+Course map: Day 3 of 4, session 4 of 4
+
 #### [day3#thirty-tests] The analyst tests all 30 districts every quarter
 
 *The quarterly audit*
@@ -1412,9 +1451,13 @@ Report the contractors' satisfaction gap as a raw and a standardised effect with
 
 - **The truth, on file.** Five districts truly differ: three slower by about 20%, two faster by about 14%. You open the list after testing.
 
-#### [day3#false-alarms-expected] One audit flags seven districts, and three of them are false alarms
+#### [day3#false-alarms-expected] One audit flags seven districts: how many are false alarms?
 
-*Lab 3.4, steps 1 and 2*
+*One audit*
+
+- 25 districts that do not differ × 5% = 1.25 false flags expected per audit.
+- 4 true discoveries, 3 false, and one planted district (D16) missed.
+- Each test works as designed; running thirty at once is the problem of multiple comparisons.
 
 | district | repairs | ratio | p | truth |
 | --- | --- | --- | --- | --- |
@@ -1422,13 +1465,9 @@ Report the contractors' satisfaction gap as a raw and a standardised effect with
 | D05 | 426 | 0.85 | 0.0001 | differs |
 | D29 | 91 | 0.74 | 0.0009 | differs |
 | D19 | 37 | 1.43 | 0.0030 | differs |
-| D23 | 44 | 0.76 | 0.0091 | no difference |
-| D04 | 52 | 1.32 | 0.0169 | no difference |
-| D28 | 153 | 0.87 | 0.0355 | no difference |
-
-- 4 true discoveries, 3 false, and one planted district (D16) missed.
-- 25 districts that do not differ × 5% = 1.25 false flags per audit.
-- Each test works as designed; thirty of them are the problem.
+| D23 | 44 | 0.76 | 0.0091 | **no difference** |
+| D04 | 52 | 1.32 | 0.0169 | **no difference** |
+| D28 | 153 | 0.87 | 0.0355 | **no difference** |
 
 #### [day3#forking-paths] Every choice made after seeing the data is another test
 
@@ -1437,11 +1476,11 @@ Report the contractors' satisfaction gap as a raw and a standardised effect with
 - Mean or median? All tickets or closed ones? This quarter or the last two? Districts or zones?
 - An analyst who tries a few and reports the one that "works" has run many tests and shown one.
 
-- **The remedy: a plan before the data.** Write the question, estimand, unit, test and list of comparisons first. Report them all; mark later additions as exploration.
+- **The remedy: a plan before the data.** Write the question, the quantity to estimate, the unit, the test and the list of comparisons first. Report them all; mark later additions as exploration.
 
 #### [day3#two-promises] Two corrections make two different promises
 
-*Lab 3.4, step 3*
+*Correcting for thirty tests*
 
 - **Holm: family-wise error.** "The chance of **even one** false flag among the 30 stays below 5%." Sort the p-values. Compare the smallest with 0.05/30, the next with 0.05/29, and so on. Stop at the first that fails.
 - **Benjamini-Hochberg: false discovery rate.** "Among the districts flagged, the expected **share** of false ones stays below 5%." Compare the k-th smallest p-value with 0.05 × k/30. Flag everything up to the last one that passes.
@@ -1453,7 +1492,7 @@ reject = multipletests(p, alpha=0.05, method="holm")[0]      # or method="fdr_bh
 
 #### [day3#count-discoveries] Counted over 200 audits against the planted truth
 
-*Lab 3.4, step 4*
+*Promises counted*
 
 | method | true discoveries per audit, of 5 | false discoveries per audit | audits with a false flag | false share of all flags |
 | --- | --- | --- | --- | --- |
@@ -1473,8 +1512,6 @@ reject = multipletests(p, alpha=0.05, method="holm")[0]      # or method="fdr_bh
 | Each flag triggers a costly or embarrassing action: an inspection, a penalty | **Holm** | Even one false flag is expensive |
 | Flags are a first screen; each gets a cheap second look | **Benjamini-Hochberg** | A few false leads are acceptable; misses are not |
 | One question, one test, planned before the data | No correction | There is one test |
-
-> **Where this continues.** Many segments and many metrics in live experiments are the subject of DS-302.
 
 #### [day3#check-correction] Which correction fits the audit?
 
@@ -1514,7 +1551,7 @@ Test each of 30 districts against the others on an audit sample of repairs, coun
 
 *Next*
 
-Paired readings, changes in groups of unequal size, a slope with a confounder, a survey with non-response, and the paragraph a manager can act on.
+Meters read twice, changes in groups of unequal size, a slope moved by a hidden factor, a survey with missing answers, and the paragraph a manager can act on.
 
 - Tomorrow's last lab ends with your choice of capstone question. Read the three questions in `labs/capstone/README.md` tonight.
 
@@ -1560,6 +1597,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Compute a paired t-test and an interval from the within-pair differences
 - Explain why analysing pairs as two groups hides a real difference
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#meter-question] "Does the new meter read higher than the old one?"
 
 *The maintenance contracts lead's question*
@@ -1569,9 +1608,9 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 - **The trial.** 60 random households, both meters in series on one pipe for a month.
 
-#### [day4#unpaired-hides] Treated as two groups, the trial finds nothing
+#### [day4#unpaired-hides] Compare the 60 new readings with the 60 old ones
 
-*Lab 4.1, steps 1 and 2*
+*A first analysis*
 
 | Welch two-sample test | value |
 | --- | --- |
@@ -1581,10 +1620,11 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 - Households differ by 173 litres a day; the two meters of one household by 9.1.
 - The two-group standard error is built from the 173, and the 5 litres disappear in it.
+- Treated as two groups, the trial finds nothing.
 
 #### [day4#analyse-differences] Analyse the 60 differences: the paired t-test is a one-sample test on them
 
-*Lab 4.1, step 3*
+*One difference per household*
 
 ```python
 d = new - old    # one per household
@@ -1602,24 +1642,24 @@ stats.ttest_rel(new, old)  # same t
 
 #### [day4#sign-flip] The paired shuffle flips signs; it never swaps households
 
-*Lab 4.1, step 4*
+*Shuffling within pairs*
 
 - Null: the meters agree, so each difference was as likely +d as −d.
 - Flip each sign at random and recompute the mean, 10,000 times.
 - No flip reached +5.03: p ≤ 0.0001.
 
-- Day 3: a test is a shuffling rule. Shuffle only where chance could have put the labels: here, inside each household.
+- Shuffle only where chance could have put the labels: here, inside each household.
 
-#### [day4#pairing-bought] Pairing bought the precision of about 43,000 households per meter
+#### [day4#pairing-bought] What did pairing buy?
 
-*Lab 4.1, step 5*
+*The gain*
 
 - Standard error: 31.6 unpaired, 1.17 paired, from the same 120 readings.
 - An unpaired trial needs 2 × 172.6² / 1.172² ≈ 43,400 households per meter type.
 - Truth, all 80,000 households: +3.73 litres a day, inside the paired interval.
 - Coverage of the paired interval over 500 trials: 95.2%.
 
-#### [day4#when-to-pair] Pairs come from the design, not from the analyst
+#### [day4#when-to-pair] In a paired design every reading has a partner, from the same unit or a matched one
 
 *In practice*
 
@@ -1629,7 +1669,7 @@ stats.ttest_rel(new, old)  # same t
 | One district before and after a change | yes | the district, not what else changed over time |
 | Two groups of different households | no | nothing: compare the groups |
 
-> **Before and after** also holds the season and the news: pair, and keep a control group.
+> **Before and after** also holds the season and the news: keep a control group too.
 
 #### [day4#check-paired] What should the analyst do next?
 
@@ -1640,7 +1680,7 @@ stats.ttest_rel(new, old)  # same t
 - A. Report that the two laboratories agree
 - B. Collect more samples and repeat the two-sample test
 - C. Test the 40 within-sample differences with a paired test
-- D. Repeat the two-sample test as a one-sided test
+- D. Repeat the two-sample test in one direction only
 
 #### [day4#lab-4-1] Two meters on one pipe
 
@@ -1667,6 +1707,8 @@ Analyse 60 households that had an old and a new meter fitted in series, first wr
 - Compute the expected value of a decision from an absolute change and its costs
 - Explain why the smallest groups reach both ends of a ranking, using limits that narrow with the square root of the size
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#report-says] "Leak repairs rose 18% in D18, the largest rise in the utility"
 
 *The monthly report*
@@ -1678,7 +1720,7 @@ Analyse 60 households that had an old and a new meter fitted in series, first wr
 
 - Which changed more depends on the unit; neither unit says whether anything changed.
 
-#### [day4#absolute-and-relative] Absolute change in the rate's units; relative change in percent of the base
+#### [day4#absolute-and-relative] Absolute change is in the rate's units; relative change in percent of the base
 
 *Every change has two sizes*
 
@@ -1687,9 +1729,9 @@ Analyse 60 households that had an old and a new meter fitted in series, first wr
 
 - Costs and benefits follow the absolute change. Report both, with the base and the group's size.
 
-#### [day4#expected-value] Price a decision by its expected value
+#### [day4#expected-value] Price a programme per household a year
 
-*Lab 4.2, step 4*
+*A decision in money*
 
 - Pressure management cuts repairs by 20% for SAR 30 per household a year; a repair costs SAR 1,100.
 - value = 0.20 × rate × 1,100 − 30.
@@ -1698,7 +1740,7 @@ Analyse 60 households that had an old and a new meter fitted in series, first wr
 - **136.4** break-even rate per 1,000
 - **−16.80** SAR at 60 per 1,000
 
-#### [day4#ev-is-a-mean] Expected value is an average over what could happen
+#### [day4#ev-is-a-mean] The expected value is the probability-weighted average of what could happen
 
 *When the effect itself is uncertain*
 
@@ -1714,17 +1756,17 @@ Analyse 60 households that had an old and a new meter fitted in series, first wr
 
 #### [day4#funnel-limits] Chance alone spreads the small districts widest
 
-*Lab 4.2, step 3*
+*Rate against size*
 
 Figure: This year's repairs per 1,000 households in the 30 districts.
 
-- Limits: rate ± z × √(rate / N).
+- A funnel plot: each rate against its group's size, limits rate ± z × √(rate / N).
 - 3 of 30 districts outside the 2-standard-error limits; chance gives about 1.5.
 - None outside 3 standard errors.
 
 #### [day4#square-root] The standard error shrinks with the square root of the size
 
-*Lab 4.2, steps 2 and 3*
+*Size and noise*
 
 | households | standard error, per 1,000 |
 | --- | --- |
@@ -1739,7 +1781,7 @@ Figure: This year's repairs per 1,000 households in the 30 districts.
 
 *In practice*
 
-- **What goes wrong.** A "worst five" list names small districts, different ones each year. Districts below break-even this year are dropped by chance.
+- **What goes wrong.** A "worst five" list names small districts, different ones each year. Districts below break-even are dropped by chance.
 - **What to do.** Show the funnel and act beyond its limits. If no group stands out, use the network rate.
 
 A small district's rate comes close to pointing at households: report districts, never households.
@@ -1780,18 +1822,22 @@ Turn two years of repairs in 30 districts into rates and changes, draw limits th
 - Read a residual plot for a trend and for unequal spread
 - Add a second variable, explain why the first slope moved, and state what a regression on observed data cannot settle
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#planning-question] "How much more water for each additional person?"
 
 *The head of customer operations' question*
 
 - A housing scheme for large families is planned in a mild coastal district.
-- The least-squares line of FN-103 through 2,000 metered households: consumption = 63.7 + 98.48 × people.
+- Fitting this line to the 2,000 is a linear regression: consumption = 63.7 + 98.48 × people.
 
 - **The data.** 2,000 households drawn at random: size, summer temperature, litres a day.
 
-#### [day4#slope-in-units] A slope in the reader's units, with an interval that does not assume equal spread
+> **Recap.** The least-squares line makes the sum of squared vertical gaps to the points smallest; its slope is the change per unit.
 
-*Lab 4.3, step 1*
+#### [day4#slope-in-units] A slope in the reader's units, with an interval that allows unequal spread
+
+*The slope in units*
 
 | standard error | value | 95% interval |
 | --- | --- | --- |
@@ -1799,7 +1845,7 @@ Turn two years of repairs in 30 districts into rates and changes, draw limits th
 | robust (HC3) | 1.40 | 95.7 to 101.2 |
 
 - 98 litres a day per person: 3.0 m³ a month.
-- Households of 8 scatter twice as widely around the line as households of 1. The default formula assumes they do not.
+- Households of 8 scatter twice as widely as households of 1; a robust standard error allows for that, the default formula does not.
 - A comparison between households, not the effect of one more person.
 
 #### [day4#residuals-are-evidence] A residual is what the model missed, and patterns in residuals are evidence
@@ -1810,11 +1856,11 @@ Turn two years of repairs in 30 districts into rates and changes, draw limits th
 - **A trend or a curve.** Something systematic is missing.
 - **A funnel.** Unequal spread: use robust standard errors.
 
-residual = observed - fitted. Plot the residuals against the fitted values, against each variable in the model, and against variables you left out.
+residual = observed - fitted. Plot them against the fitted values, each variable in the model, and variables left out.
 
 #### [day4#residuals-vs-temperature] The residuals of the one-variable line rise with temperature
 
-*Lab 4.3, step 2*
+*A pattern*
 
 **17.0** litres of residual for each degree of summer temperature
 
@@ -1822,48 +1868,47 @@ residual = observed - fitted. Plot the residuals against the fitted values, agai
 - Hot districts use more water per household: cooling, gardens, evaporation.
 - Temperature was in the file all along. The model never asked.
 
-#### [day4#slope-moved] Add temperature, and the slope on household size drops by 12 litres
+#### [day4#slope-moved] Add temperature to the line, then read the slope on household size again
 
-*Lab 4.3, step 3*
+*A second variable*
 
-| model | litres per person | litres per degree | R² |
+| model | litres per person | litres per degree | R², share explained |
 | --- | --- | --- | --- |
 | household size alone | 98.48 |  | 0.792 |
 | household size and temperature | 86.19 | 19.84 | 0.865 |
 
-- The move, 12.3 litres, is about nine times the slope's standard error (1.32, robust).
+- The move, 12.3 litres, is about nine times the slope's robust standard error, 1.32.
 - No interval around 98 warned of it: an interval measures sampling error, and this is not sampling error.
-- It is a different question getting a different answer.
+- The slope dropped because a different question got a different answer.
 
-#### [day4#confounding] Household size and temperature travel together: that is confounding
+#### [day4#confounding] Household size and temperature travel together, and both push consumption: that is confounding
 
-*Lab 4.3, step 5*
+*Two influences at once*
 
 1. **Summer temperature** hot areas have larger households (5.19 people against 3.37 in mild areas)
 2. **Household size** the variable you looked at
 3. **Consumption** pushed up by both
 
-- Correlation of household size with temperature: 0.38.
+- The two move together: correlation 0.38, where 1 means in exact step.
 - The one-variable slope credited people with litres that belong to the heat.
 - The move is predictable: 19.84 litres per degree × 0.619 degrees per person = 12.3.
 
-#### [day4#held-fixed] Both slopes are right, for different questions
+#### [day4#held-fixed] Which slope is right?
 
-*Which slope is right?*
+*Two slopes*
 
 | The question | The slope | Why |
 | --- | --- | --- |
 | How much more water for a family of 6 than of 4 **in the coastal scheme**? | 86 per person: about 172 litres a day | One area, so temperature is held fixed |
 | How much more do the utility's large households use than its small ones, **wherever they live**? | 98 per person | That comparison includes where large households live |
 
-> **"Holding temperature fixed":** 86 litres compares households of different sizes in areas equally hot.
+> **Both are right, for different questions.** Holding temperature fixed, 86 litres compares households of different sizes in areas equally hot.
 
 #### [day4#what-regression-cannot] The new residuals are flat; the list of confounders is never known to be complete
 
-*Lab 4.3, steps 4 and 6*
+*Limits of the fit*
 
 - New residual trend in temperature: 0.0 litres per degree.
-- A variable nobody measured may still be mixed in.
 
 - "Among households in areas of the same summer temperature, one more person goes with about **86** litres more a day (95% interval **84 to 89**). This compares different households, not the effect of adding a person, and differences between areas we did not measure may still be mixed in."
 
@@ -1904,9 +1949,11 @@ State the slope of consumption on household size in units with a robust interval
 - Explain what weighting fixes and what only data on the non-respondents can fix
 - Write an estimate, an interval, the response and the limits in one paragraph for a named population
 
+Course map: Day 4 of 4, session 4 of 4
+
 #### [day4#audit-survey] "How satisfied are households with our repairs?"
 
-*Lab 4.4, step 1*
+*The audit survey*
 
 | repairs that | on file | surveyed | answered | mean score |
 | --- | --- | --- | --- | --- |
@@ -1914,23 +1961,23 @@ State the slope of consumption on household size in units with a robust interval
 | met the standard | 11,425 | 300 | 124 (41%) | 6.97 |
 
 - Plain mean of the 341 answers: **5.85** out of 10.
-- Late repairs are 5% of the file and half of the sample; their households answered more often.
+- Late repairs are 5% of the file and half of the sample, and their households answered more often. Not answering, non-response, differs by group.
 
 #### [day4#weights-for-respondents] Weight each respondent by the repairs it stands for
 
-*Lab 4.4, step 2*
+*Weighting back*
 
 | stratum | N on file | answered | weight N / answered |
 | --- | --- | --- | --- |
 | missed the standard | 575 | 217 | 2.6 |
 | met the standard | 11,425 | 124 | 92.1 |
 
-- Day 2's design weight, N / n, with n the respondents.
+- Each stratum, a group sampled on its own, gets the design weight N / n, with n its respondents.
 - Weighted mean: **6.88**, up a full point from 5.85.
 
-#### [day4#what-weighting-cannot] Weights fix what the strata explain, not who answered inside them
+#### [day4#what-weighting-cannot] Call back a random set of the households that did not answer
 
-*Lab 4.4, step 3*
+*A call-back*
 
 | stratum | answered | called back |
 | --- | --- | --- |
@@ -1938,10 +1985,11 @@ State the slope of consumption on household size in units with a robust interval
 | met | 6.97 | 7.60 |
 
 - Inside each stratum, unhappy households answered more often.
-- A call-back of 40 random non-respondents per stratum: estimate **7.25** (95% interval 7.0 to 7.5).
+- 40 random non-respondents per stratum: estimate **7.25** (95% interval 7.0 to 7.5).
 - Truth, all 12,000 repairs: 7.25.
+- Weights fix what the strata explain, not who answered inside them.
 
-#### [day4#self-selection] Self-selected answers can land near the truth by luck and still mislead
+#### [day4#self-selection] Self-selected answers, given by choice, can land near the truth by luck and still mislead
 
 *The "rate your repair" link*
 
@@ -1951,23 +1999,23 @@ State the slope of consumption on household size in units with a robust interval
 | scores 1 to 4 | 11.0% | 5.4% |
 | scores 9 or 10 | 35.0% | 24.4% |
 
-- Strong views press the link; no weight can undo a choice made by the households themselves.
+- Strong views press the link; no weight undoes a choice households made themselves.
 
-#### [day4#precision-reweighted] A leak flag checked on 300 leaks and 300 sound households: weight back before reporting precision
+#### [day4#precision-reweighted] A leak flag checked on 300 leaks and 300 sound households
 
-*The same design in a test set*
+*Known cases*
 
-| test set | flagged | N on file | flagged × N / 300 |
+| known cases | flagged | N on file | flagged × N / 300 |
 | --- | --- | --- | --- |
 | confirmed leak | 243 | 2,400 | 1,944 |
 | no leak | 28 | 77,600 | 7,243 |
 
-- **On the half-and-half set.** 243 / 271 = **89.7%** of flags are leaks.
-- **In the region, 3% leaks.** 1,944 / (1,944 + 7,243) = **21.2%**. Truth: 19.8%.
+- **On the half-and-half set.** Precision, the share of flags that are leaks: 243 / 271 = **89.7%**.
+- **Weighted to the region's 3% leaks.** 1,944 / (1,944 + 7,243) = **21.2%**. Truth: 19.8%.
 
 #### [day4#brief-paragraph] The brief's paragraph: estimate, interval, response, population, limits
 
-*Lab 4.4, step 4*
+*The brief*
 
 - "Of **600** repairs drawn for the audit survey, the households of **341** answered. Weighted back to the repairs on file and corrected with a call-back of 80 non-respondents, mean satisfaction is **7.2** out of 10 (95% interval **7.0 to 7.5**). The plain mean of the answers, 5.9, is far too low: the sample over-represents late repairs, and unhappy households answered more often. The **population** is the households behind this year's 12,000 repairs. The call-back **cannot** rule out that the non-respondents who still refused differ again."
 
@@ -1978,19 +2026,19 @@ State the slope of consumption on household size in units with a robust interval
 - **Population.** Who the conclusion applies to: this year, these districts.
 - **Sampling.** How units were drawn, who answered, what a sample this size cannot detect.
 - **Measurement.** A ticket closed late is not always a repair done late.
-- **Comparison.** Was assignment by lot or by rota, or are the groups different in other ways?
+- **Comparison.** Assigned by lot or rota, or groups that differ in other ways?
 
 > **What goes wrong.** A ritual "interpret with caution". A limit names what could be wrong, and in which direction.
 
-#### [day4#capstone-questions] Three questions you have not seen, each with a trap you have
+#### [day4#capstone-questions] Three new questions, each with a trap you have met
 
-*Lab 4.4, step 5*
+*Your capstone*
 
 - **q1 · Meter replacement.** Did smart meters reduce estimated bills? 8 of 20 districts.
 - **q2 · Conservation message.** Did a monthly message cut consumption by at least 10 litres a day? 40 neighbourhoods, 20 by lot.
 - **q3 · Call-back change.** Faster resolution after the new rule, for which of six types?
 
-First write the estimand: one number in a named population, and the unit you will resample. In the defence the assessor names another unit: predict its effect on your interval, then show it.
+First write the estimand, the number you want in a named population, and the unit you will resample.
 
 #### [day4#check-nonresponse] What does the 8.1 describe?
 
@@ -2000,7 +2048,7 @@ First write the estimand: one number in a named population, and the unit you wil
 
 - A. 8.1 is unbiased for all members, since every member was invited
 - B. 8.1 describes those who replied, among whom recent visitors are over-represented
-- C. With 900 replies the margin of error is small, so 8.1 is accurate
+- C. With 900 replies the interval is narrow, so 8.1 is accurate
 - D. Weighting the replies by recent visits removes every bias
 
 #### [day4#lab-4-4] Who answered the survey?

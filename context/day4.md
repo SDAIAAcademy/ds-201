@@ -1,7 +1,7 @@
 ---
 course: "Statistical Inference by Simulation"
 code: "DS-201"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Compute a paired t-test and an interval from the within-pair differences
 - Explain why analysing pairs as two groups hides a real difference
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#meter-question] "Does the new meter read higher than the old one?"
 
 *The maintenance contracts lead's question*
@@ -62,9 +64,9 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 - **The trial.** 60 random households, both meters in series on one pipe for a month.
 
-#### [day4#unpaired-hides] Treated as two groups, the trial finds nothing
+#### [day4#unpaired-hides] Compare the 60 new readings with the 60 old ones
 
-*Lab 4.1, steps 1 and 2*
+*A first analysis*
 
 | Welch two-sample test | value |
 | --- | --- |
@@ -74,10 +76,11 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 - Households differ by 173 litres a day; the two meters of one household by 9.1.
 - The two-group standard error is built from the 173, and the 5 litres disappear in it.
+- Treated as two groups, the trial finds nothing.
 
 #### [day4#analyse-differences] Analyse the 60 differences: the paired t-test is a one-sample test on them
 
-*Lab 4.1, step 3*
+*One difference per household*
 
 ```python
 d = new - old    # one per household
@@ -95,24 +98,24 @@ stats.ttest_rel(new, old)  # same t
 
 #### [day4#sign-flip] The paired shuffle flips signs; it never swaps households
 
-*Lab 4.1, step 4*
+*Shuffling within pairs*
 
 - Null: the meters agree, so each difference was as likely +d as −d.
 - Flip each sign at random and recompute the mean, 10,000 times.
 - No flip reached +5.03: p ≤ 0.0001.
 
-- Day 3: a test is a shuffling rule. Shuffle only where chance could have put the labels: here, inside each household.
+- Shuffle only where chance could have put the labels: here, inside each household.
 
-#### [day4#pairing-bought] Pairing bought the precision of about 43,000 households per meter
+#### [day4#pairing-bought] What did pairing buy?
 
-*Lab 4.1, step 5*
+*The gain*
 
 - Standard error: 31.6 unpaired, 1.17 paired, from the same 120 readings.
 - An unpaired trial needs 2 × 172.6² / 1.172² ≈ 43,400 households per meter type.
 - Truth, all 80,000 households: +3.73 litres a day, inside the paired interval.
 - Coverage of the paired interval over 500 trials: 95.2%.
 
-#### [day4#when-to-pair] Pairs come from the design, not from the analyst
+#### [day4#when-to-pair] In a paired design every reading has a partner, from the same unit or a matched one
 
 *In practice*
 
@@ -122,7 +125,7 @@ stats.ttest_rel(new, old)  # same t
 | One district before and after a change | yes | the district, not what else changed over time |
 | Two groups of different households | no | nothing: compare the groups |
 
-> **Before and after** also holds the season and the news: pair, and keep a control group.
+> **Before and after** also holds the season and the news: keep a control group too.
 
 #### [day4#check-paired] What should the analyst do next?
 
@@ -133,7 +136,7 @@ stats.ttest_rel(new, old)  # same t
 - A. Report that the two laboratories agree
 - B. Collect more samples and repeat the two-sample test
 - C. Test the 40 within-sample differences with a paired test
-- D. Repeat the two-sample test as a one-sided test
+- D. Repeat the two-sample test in one direction only
 
 #### [day4#lab-4-1] Two meters on one pipe
 
@@ -160,6 +163,8 @@ Analyse 60 households that had an old and a new meter fitted in series, first wr
 - Compute the expected value of a decision from an absolute change and its costs
 - Explain why the smallest groups reach both ends of a ranking, using limits that narrow with the square root of the size
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#report-says] "Leak repairs rose 18% in D18, the largest rise in the utility"
 
 *The monthly report*
@@ -171,7 +176,7 @@ Analyse 60 households that had an old and a new meter fitted in series, first wr
 
 - Which changed more depends on the unit; neither unit says whether anything changed.
 
-#### [day4#absolute-and-relative] Absolute change in the rate's units; relative change in percent of the base
+#### [day4#absolute-and-relative] Absolute change is in the rate's units; relative change in percent of the base
 
 *Every change has two sizes*
 
@@ -180,9 +185,9 @@ Analyse 60 households that had an old and a new meter fitted in series, first wr
 
 - Costs and benefits follow the absolute change. Report both, with the base and the group's size.
 
-#### [day4#expected-value] Price a decision by its expected value
+#### [day4#expected-value] Price a programme per household a year
 
-*Lab 4.2, step 4*
+*A decision in money*
 
 - Pressure management cuts repairs by 20% for SAR 30 per household a year; a repair costs SAR 1,100.
 - value = 0.20 × rate × 1,100 − 30.
@@ -191,7 +196,7 @@ Analyse 60 households that had an old and a new meter fitted in series, first wr
 - **136.4** break-even rate per 1,000
 - **−16.80** SAR at 60 per 1,000
 
-#### [day4#ev-is-a-mean] Expected value is an average over what could happen
+#### [day4#ev-is-a-mean] The expected value is the probability-weighted average of what could happen
 
 *When the effect itself is uncertain*
 
@@ -207,17 +212,17 @@ Analyse 60 households that had an old and a new meter fitted in series, first wr
 
 #### [day4#funnel-limits] Chance alone spreads the small districts widest
 
-*Lab 4.2, step 3*
+*Rate against size*
 
 Figure: This year's repairs per 1,000 households in the 30 districts.
 
-- Limits: rate ± z × √(rate / N).
+- A funnel plot: each rate against its group's size, limits rate ± z × √(rate / N).
 - 3 of 30 districts outside the 2-standard-error limits; chance gives about 1.5.
 - None outside 3 standard errors.
 
 #### [day4#square-root] The standard error shrinks with the square root of the size
 
-*Lab 4.2, steps 2 and 3*
+*Size and noise*
 
 | households | standard error, per 1,000 |
 | --- | --- |
@@ -232,7 +237,7 @@ Figure: This year's repairs per 1,000 households in the 30 districts.
 
 *In practice*
 
-- **What goes wrong.** A "worst five" list names small districts, different ones each year. Districts below break-even this year are dropped by chance.
+- **What goes wrong.** A "worst five" list names small districts, different ones each year. Districts below break-even are dropped by chance.
 - **What to do.** Show the funnel and act beyond its limits. If no group stands out, use the network rate.
 
 A small district's rate comes close to pointing at households: report districts, never households.
@@ -273,18 +278,22 @@ Turn two years of repairs in 30 districts into rates and changes, draw limits th
 - Read a residual plot for a trend and for unequal spread
 - Add a second variable, explain why the first slope moved, and state what a regression on observed data cannot settle
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#planning-question] "How much more water for each additional person?"
 
 *The head of customer operations' question*
 
 - A housing scheme for large families is planned in a mild coastal district.
-- The least-squares line of FN-103 through 2,000 metered households: consumption = 63.7 + 98.48 × people.
+- Fitting this line to the 2,000 is a linear regression: consumption = 63.7 + 98.48 × people.
 
 - **The data.** 2,000 households drawn at random: size, summer temperature, litres a day.
 
-#### [day4#slope-in-units] A slope in the reader's units, with an interval that does not assume equal spread
+> **Recap.** The least-squares line makes the sum of squared vertical gaps to the points smallest; its slope is the change per unit.
 
-*Lab 4.3, step 1*
+#### [day4#slope-in-units] A slope in the reader's units, with an interval that allows unequal spread
+
+*The slope in units*
 
 | standard error | value | 95% interval |
 | --- | --- | --- |
@@ -292,7 +301,7 @@ Turn two years of repairs in 30 districts into rates and changes, draw limits th
 | robust (HC3) | 1.40 | 95.7 to 101.2 |
 
 - 98 litres a day per person: 3.0 m³ a month.
-- Households of 8 scatter twice as widely around the line as households of 1. The default formula assumes they do not.
+- Households of 8 scatter twice as widely as households of 1; a robust standard error allows for that, the default formula does not.
 - A comparison between households, not the effect of one more person.
 
 #### [day4#residuals-are-evidence] A residual is what the model missed, and patterns in residuals are evidence
@@ -303,11 +312,11 @@ Turn two years of repairs in 30 districts into rates and changes, draw limits th
 - **A trend or a curve.** Something systematic is missing.
 - **A funnel.** Unequal spread: use robust standard errors.
 
-residual = observed - fitted. Plot the residuals against the fitted values, against each variable in the model, and against variables you left out.
+residual = observed - fitted. Plot them against the fitted values, each variable in the model, and variables left out.
 
 #### [day4#residuals-vs-temperature] The residuals of the one-variable line rise with temperature
 
-*Lab 4.3, step 2*
+*A pattern*
 
 **17.0** litres of residual for each degree of summer temperature
 
@@ -315,48 +324,47 @@ residual = observed - fitted. Plot the residuals against the fitted values, agai
 - Hot districts use more water per household: cooling, gardens, evaporation.
 - Temperature was in the file all along. The model never asked.
 
-#### [day4#slope-moved] Add temperature, and the slope on household size drops by 12 litres
+#### [day4#slope-moved] Add temperature to the line, then read the slope on household size again
 
-*Lab 4.3, step 3*
+*A second variable*
 
-| model | litres per person | litres per degree | R² |
+| model | litres per person | litres per degree | R², share explained |
 | --- | --- | --- | --- |
 | household size alone | 98.48 |  | 0.792 |
 | household size and temperature | 86.19 | 19.84 | 0.865 |
 
-- The move, 12.3 litres, is about nine times the slope's standard error (1.32, robust).
+- The move, 12.3 litres, is about nine times the slope's robust standard error, 1.32.
 - No interval around 98 warned of it: an interval measures sampling error, and this is not sampling error.
-- It is a different question getting a different answer.
+- The slope dropped because a different question got a different answer.
 
-#### [day4#confounding] Household size and temperature travel together: that is confounding
+#### [day4#confounding] Household size and temperature travel together, and both push consumption: that is confounding
 
-*Lab 4.3, step 5*
+*Two influences at once*
 
 1. **Summer temperature** hot areas have larger households (5.19 people against 3.37 in mild areas)
 2. **Household size** the variable you looked at
 3. **Consumption** pushed up by both
 
-- Correlation of household size with temperature: 0.38.
+- The two move together: correlation 0.38, where 1 means in exact step.
 - The one-variable slope credited people with litres that belong to the heat.
 - The move is predictable: 19.84 litres per degree × 0.619 degrees per person = 12.3.
 
-#### [day4#held-fixed] Both slopes are right, for different questions
+#### [day4#held-fixed] Which slope is right?
 
-*Which slope is right?*
+*Two slopes*
 
 | The question | The slope | Why |
 | --- | --- | --- |
 | How much more water for a family of 6 than of 4 **in the coastal scheme**? | 86 per person: about 172 litres a day | One area, so temperature is held fixed |
 | How much more do the utility's large households use than its small ones, **wherever they live**? | 98 per person | That comparison includes where large households live |
 
-> **"Holding temperature fixed":** 86 litres compares households of different sizes in areas equally hot.
+> **Both are right, for different questions.** Holding temperature fixed, 86 litres compares households of different sizes in areas equally hot.
 
 #### [day4#what-regression-cannot] The new residuals are flat; the list of confounders is never known to be complete
 
-*Lab 4.3, steps 4 and 6*
+*Limits of the fit*
 
 - New residual trend in temperature: 0.0 litres per degree.
-- A variable nobody measured may still be mixed in.
 
 - "Among households in areas of the same summer temperature, one more person goes with about **86** litres more a day (95% interval **84 to 89**). This compares different households, not the effect of adding a person, and differences between areas we did not measure may still be mixed in."
 
@@ -397,9 +405,11 @@ State the slope of consumption on household size in units with a robust interval
 - Explain what weighting fixes and what only data on the non-respondents can fix
 - Write an estimate, an interval, the response and the limits in one paragraph for a named population
 
+Course map: Day 4 of 4, session 4 of 4
+
 #### [day4#audit-survey] "How satisfied are households with our repairs?"
 
-*Lab 4.4, step 1*
+*The audit survey*
 
 | repairs that | on file | surveyed | answered | mean score |
 | --- | --- | --- | --- | --- |
@@ -407,23 +417,23 @@ State the slope of consumption on household size in units with a robust interval
 | met the standard | 11,425 | 300 | 124 (41%) | 6.97 |
 
 - Plain mean of the 341 answers: **5.85** out of 10.
-- Late repairs are 5% of the file and half of the sample; their households answered more often.
+- Late repairs are 5% of the file and half of the sample, and their households answered more often. Not answering, non-response, differs by group.
 
 #### [day4#weights-for-respondents] Weight each respondent by the repairs it stands for
 
-*Lab 4.4, step 2*
+*Weighting back*
 
 | stratum | N on file | answered | weight N / answered |
 | --- | --- | --- | --- |
 | missed the standard | 575 | 217 | 2.6 |
 | met the standard | 11,425 | 124 | 92.1 |
 
-- Day 2's design weight, N / n, with n the respondents.
+- Each stratum, a group sampled on its own, gets the design weight N / n, with n its respondents.
 - Weighted mean: **6.88**, up a full point from 5.85.
 
-#### [day4#what-weighting-cannot] Weights fix what the strata explain, not who answered inside them
+#### [day4#what-weighting-cannot] Call back a random set of the households that did not answer
 
-*Lab 4.4, step 3*
+*A call-back*
 
 | stratum | answered | called back |
 | --- | --- | --- |
@@ -431,10 +441,11 @@ State the slope of consumption on household size in units with a robust interval
 | met | 6.97 | 7.60 |
 
 - Inside each stratum, unhappy households answered more often.
-- A call-back of 40 random non-respondents per stratum: estimate **7.25** (95% interval 7.0 to 7.5).
+- 40 random non-respondents per stratum: estimate **7.25** (95% interval 7.0 to 7.5).
 - Truth, all 12,000 repairs: 7.25.
+- Weights fix what the strata explain, not who answered inside them.
 
-#### [day4#self-selection] Self-selected answers can land near the truth by luck and still mislead
+#### [day4#self-selection] Self-selected answers, given by choice, can land near the truth by luck and still mislead
 
 *The "rate your repair" link*
 
@@ -444,23 +455,23 @@ State the slope of consumption on household size in units with a robust interval
 | scores 1 to 4 | 11.0% | 5.4% |
 | scores 9 or 10 | 35.0% | 24.4% |
 
-- Strong views press the link; no weight can undo a choice made by the households themselves.
+- Strong views press the link; no weight undoes a choice households made themselves.
 
-#### [day4#precision-reweighted] A leak flag checked on 300 leaks and 300 sound households: weight back before reporting precision
+#### [day4#precision-reweighted] A leak flag checked on 300 leaks and 300 sound households
 
-*The same design in a test set*
+*Known cases*
 
-| test set | flagged | N on file | flagged × N / 300 |
+| known cases | flagged | N on file | flagged × N / 300 |
 | --- | --- | --- | --- |
 | confirmed leak | 243 | 2,400 | 1,944 |
 | no leak | 28 | 77,600 | 7,243 |
 
-- **On the half-and-half set.** 243 / 271 = **89.7%** of flags are leaks.
-- **In the region, 3% leaks.** 1,944 / (1,944 + 7,243) = **21.2%**. Truth: 19.8%.
+- **On the half-and-half set.** Precision, the share of flags that are leaks: 243 / 271 = **89.7%**.
+- **Weighted to the region's 3% leaks.** 1,944 / (1,944 + 7,243) = **21.2%**. Truth: 19.8%.
 
 #### [day4#brief-paragraph] The brief's paragraph: estimate, interval, response, population, limits
 
-*Lab 4.4, step 4*
+*The brief*
 
 - "Of **600** repairs drawn for the audit survey, the households of **341** answered. Weighted back to the repairs on file and corrected with a call-back of 80 non-respondents, mean satisfaction is **7.2** out of 10 (95% interval **7.0 to 7.5**). The plain mean of the answers, 5.9, is far too low: the sample over-represents late repairs, and unhappy households answered more often. The **population** is the households behind this year's 12,000 repairs. The call-back **cannot** rule out that the non-respondents who still refused differ again."
 
@@ -471,19 +482,19 @@ State the slope of consumption on household size in units with a robust interval
 - **Population.** Who the conclusion applies to: this year, these districts.
 - **Sampling.** How units were drawn, who answered, what a sample this size cannot detect.
 - **Measurement.** A ticket closed late is not always a repair done late.
-- **Comparison.** Was assignment by lot or by rota, or are the groups different in other ways?
+- **Comparison.** Assigned by lot or rota, or groups that differ in other ways?
 
 > **What goes wrong.** A ritual "interpret with caution". A limit names what could be wrong, and in which direction.
 
-#### [day4#capstone-questions] Three questions you have not seen, each with a trap you have
+#### [day4#capstone-questions] Three new questions, each with a trap you have met
 
-*Lab 4.4, step 5*
+*Your capstone*
 
 - **q1 · Meter replacement.** Did smart meters reduce estimated bills? 8 of 20 districts.
 - **q2 · Conservation message.** Did a monthly message cut consumption by at least 10 litres a day? 40 neighbourhoods, 20 by lot.
 - **q3 · Call-back change.** Faster resolution after the new rule, for which of six types?
 
-First write the estimand: one number in a named population, and the unit you will resample. In the defence the assessor names another unit: predict its effect on your interval, then show it.
+First write the estimand, the number you want in a named population, and the unit you will resample.
 
 #### [day4#check-nonresponse] What does the 8.1 describe?
 
@@ -493,7 +504,7 @@ First write the estimand: one number in a named population, and the unit you wil
 
 - A. 8.1 is unbiased for all members, since every member was invited
 - B. 8.1 describes those who replied, among whom recent visitors are over-represented
-- C. With 900 replies the margin of error is small, so 8.1 is accurate
+- C. With 900 replies the interval is narrow, so 8.1 is accurate
 - D. Weighting the replies by recent visits removes every bias
 
 #### [day4#lab-4-4] Who answered the survey?

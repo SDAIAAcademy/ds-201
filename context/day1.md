@@ -1,7 +1,7 @@
 ---
 course: "Statistical Inference by Simulation"
 code: "DS-201"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -32,7 +32,21 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 3 · Skew, outliers and the median**: Repair times are skewed: the mean follows the tail and the median stays with the typical repair
 - **Session 4 · Describing a sample honestly**: A description a reader can trust: five numbers, a histogram with its choices stated, the count and what was left out
 
-#### [day1#the-utility] A regional water utility: a population you can see whole
+#### [day1#course-map] The course at a glance
+
+*Statistical Inference by Simulation*
+
+#### [day1#course-assumes] Three ideas this course takes as known
+
+*A refresher*
+
+- The standard deviation (SD) is the typical distance of values from their mean (the sum divided by the count).
+- A histogram shows how values spread: each bar counts the values in one equal-width bin.
+- A seed fixes where a random generator starts, so a simulation draws the same values on every run.
+
+Practised in the pre-work notebook, tasks 2 to 4.
+
+#### [day1#the-utility] A regional water utility with every record on file
 
 *The case study*
 
@@ -41,19 +55,19 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **9,000** survey responses, scored 1 to 10
 - **30** districts, from 700 to 10,079 households
 
-You work as a **junior analyst**. The **head of customer operations** asks the questions. The maintenance contracts lead owns the repair contracts; the district performance analyst writes the district report. Everything is fictional and generated with a fixed seed.
+You work as a **junior analyst**. The **head of customer operations** asks the questions. The maintenance contracts lead owns the repair contracts; the district performance analyst writes the district report. All fictional, generated with a fixed seed.
 
-#### [day1#method] Compute the inference, then check it against the truth
+#### [day1#method] Compute from one draw, then check against the truth
 
-*The method of this course*
+*The method*
 
-1. **1 · Draw** a sample from the population, with a seed
-2. **2 · Infer** an estimate, an interval or a test, from the sample alone
-3. **3 · Check** against the population, over hundreds of repeats
+1. **1 · Draw** rows at random from the file, with a seed
+2. **2 · Infer** an estimate, an interval or a test, from the draw alone
+3. **3 · Check** against the whole file, over hundreds of repeats
 
 | Part of the course | Assistant |
 | --- | --- |
-| Quizzes and each day's first core computation (labs 1.1, 2.1, 3.1, 4.1, and the marking in 3.2) | Off |
+| Quizzes and each day's first core computation | Off |
 | The other lab steps and the stretch items | A tutor that hints one step at a time and never writes the simulation |
 | The capstone | Free; the result is defended live |
 
@@ -67,9 +81,9 @@ You work as a **junior analyst**. The **head of customer operations** asks the q
   uv run jupyter lab
   ```
 - **Treated as personal data.** The survey is synthetic but handled as personal data under the Personal Data Protection Law:
-  - households appear only as pseudonymised keys
+  - households appear only as coded keys
   - results are reported by district or contractor, never by household
-  - every conclusion names the population it applies to
+  - every conclusion names the group it applies to
 
 ### Session 1: A sample is one draw of many
 
@@ -81,21 +95,23 @@ You work as a **junior analyst**. The **head of customer operations** asks the q
 - Draw repeated samples with a seed and collect a statistic from each
 - Describe a sampling distribution by its centre and its spread
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#four-words] Four words separate what is true from what you saw
 
 *The vocabulary*
 
 |  | All of it | What you measured |
 | --- | --- | --- |
-| **The units** | **Population**: 80,000 households | **Sample**: the 50 whose meters you read |
-| **The number** | **Parameter**: their mean, 470.4 litres a day | **Statistic**: the sample's mean, 458.8 |
+| **The units** | Population: 80,000 households | Sample: the 50 whose meters you read |
+| **The number** | Parameter: their mean, 470.4 litres a day | Statistic: the sample's mean, 458.8 |
 | **How many values it has** | One, fixed, usually unknown | One per sample: it varies |
 
-> **Inference** is a statement about the left column made from the right column, with a measure of how wrong it may be.
+> Inference is a statement about the left column made from the right column, with a measure of how wrong it may be.
 
 #### [day1#one-sample-misses] One sample of 50 lands near the truth, never on it
 
-*Lab 1.1, step 2*
+*One draw*
 
 - **470.4** the parameter: mean litres a day, all households
 - **458.8** the statistic: mean of one sample of 50
@@ -106,11 +122,11 @@ You work as a **junior analyst**. The **head of customer operations** asks the q
 
 #### [day1#sampling-distribution] Do it 1,000 times and the misses form a distribution
 
-*Lab 1.1, steps 3 and 4*
+*Many draws*
 
 Figure: 1,000 samples of 50 households each. One bar counts samples, not households.
 
-- This is the **sampling distribution** of the mean for n = 50.
+- These 1,000 means form the sampling distribution of the mean for n = 50.
 - Centre 471.1: on the truth.
 - Spread 29.6 litres, from 387.5 to 571.1.
 - 49% of samples within 20 litres of the truth; 94% within 57.
@@ -119,7 +135,7 @@ Figure: 1,000 samples of 50 households each. One bar counts samples, not househo
 
 *Do not mix them up*
 
-- **The population.** 80,000 households, from 30 to 1,536 litres a day. Standard deviation 206 litres. Skewed to the right.
+- **The population.** 80,000 households, from 30 to 1,536 litres a day. Standard deviation 206 litres. A long tail of heavy users.
 - **One sample.** 50 households, a rough copy of the population. Standard deviation near 206 too.
 - **The sampling distribution.** Means of many samples. Standard deviation 29.6 litres. Never seen in real work.
 
@@ -144,9 +160,9 @@ means = np.array([sample_mean(x, 50, gen)
 - `replace=False`: no meter is read twice within a sample.
 - The capstone asks for a seeded run log. The habit starts here.
 
-#### [day1#bigger-sample] Four times the sample halves the spread of the means
+#### [day1#bigger-sample] What does four times the sample buy?
 
-*Lab 1.1, stretch*
+*Sample size*
 
 | Item | Value |
 | --- | --- |
@@ -154,7 +170,7 @@ means = np.array([sample_mean(x, 50, gen)
 | samples of 200 | 14.8 litres |
 
 - The population did not change. Only the precision of the estimate did.
-- The ratio is 2.00: session 2 gives the rule behind it.
+- The ratio is 2.00: half the spread. Session 2 gives the rule behind it.
 
 #### [day1#check-sampling-distribution] Which sentence describes a sampling distribution?
 
@@ -192,18 +208,18 @@ Draw one sample of 50 households, then 1,000 of them, and plot the 1,000 mean co
 - Compute the standard error of a mean from one sample
 - Separate the standard deviation of households from the standard error of a mean
 
-#### [day1#se-is-a-spread] The standard error is the standard deviation of a statistic
+Course map: Day 1 of 4, session 2 of 4
+
+#### [day1#se-is-a-spread] The standard error (SE) is the standard deviation of a statistic
 
 *A name for the spread*
 
 - It is the spread of the sampling distribution: 29.6 litres for the mean of 50 households.
-- Every statistic has one: a mean, a median, a difference, a slope.
-
-- **You met a cousin in FN-103.** The Monte Carlo error of a simulated average was a spread divided by √N: the same idea.
+- Every statistic has one: a mean, a share, a gap between two groups.
 
 #### [day1#se-by-simulation] By simulation: draw 2,000 samples at each size and measure
 
-*Lab 1.2, step 1*
+*Measuring it*
 
 ```python
 def simulated_se(x, n, reps, gen):
@@ -221,7 +237,7 @@ def simulated_se(x, n, reps, gen):
 
 #### [day1#se-by-formula] By formula: the spread of households divided by √n
 
-*Lab 1.2, steps 2 and 3*
+*Computing it*
 
 | n | simulated | σ / √n, population known | s / √n, from one sample |
 | --- | --- | --- | --- |
@@ -244,7 +260,7 @@ def simulated_se(x, n, reps, gen):
 
 #### [day1#sqrt-law-samples] Half the error costs four times the sample
 
-*Lab 1.2, step 4*
+*Planning a sample*
 
 | n | standard error | × √n |
 | --- | --- | --- |
@@ -254,17 +270,15 @@ def simulated_se(x, n, reps, gen):
 
 - The last column is nearly constant: it is σ, 206.4.
 - From 25 to 400 households, 16 times the work, the error fell 4.1 times.
-- Precision has a price list. A manager can read it before the survey is commissioned.
+- Precision has a price list, readable before the survey is commissioned.
 
 #### [day1#estimate-plus-minus] Estimate ± 2 standard errors is the first interval
 
 *Where this leads*
 
-- In lab 1.1, 94% of sample means lay within 57 litres of the truth: about 2 standard errors.
+- 94% of the 1,000 sample means of session 1 lay within 57 litres of the truth: about 2 standard errors.
 - Turn it around: the truth lies within 2 standard errors of most sample means.
 - For the sample of 100: 490 ± 2 × 20, from 450 to 530 litres; the truth, 470.4, is inside.
-
-- **Not every statistic has a formula.** The median's standard error at n = 100 is 25.5 litres by simulation. Day 2 gets it from one sample by resampling.
 
 #### [day1#check-sd-or-se] Which number answers the manager?
 
@@ -302,13 +316,15 @@ Measure the standard error of mean consumption by simulation at 25, 100 and 400 
 - Measure the effect of one extreme value on the mean, the median and a trimmed mean
 - Choose the summary that answers the question asked, and say why
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#repairs-are-skewed] Repair times are skewed: most are short, a few are very long
 
 *A different kind of data*
 
 Figure: All 12,000 leak repairs of the year.
 
-- Median 6.5 hours, mean 9.9 hours.
+- The median, the middle repair once sorted: 6.5 hours. The mean: 9.9 hours.
 - 70% of repairs are shorter than the mean.
 - Durations, costs, waiting times and consumption in litres are usually skewed like this.
 
@@ -319,11 +335,11 @@ Figure: All 12,000 leak repairs of the year.
 - **Mean.** Every hour of every ticket counts, so one long ticket moves it. Mean × count = total hours.
 - **Median.** The middle ticket. Only the order counts: a ticket of 50 hours and one of 2,000 pull equally.
 
-Sample of 200 regular repairs (lab 1.3): mean 8.11 hours, median 6.40 hours, 63% of repairs shorter than the mean.
+Sample of 200 regular repairs: mean 8.11 hours, median 6.40 hours, 63% of repairs shorter than the mean.
 
-#### [day1#one-open-ticket] One ticket left open for two months nearly doubles the mean
+#### [day1#one-open-ticket] A ticket left open for two months is an outlier, far from all other values
 
-*Lab 1.3, step 2*
+*One extreme value*
 
 |  | mean, hours | median, hours |
 | --- | --- | --- |
@@ -337,7 +353,7 @@ Sample of 200 regular repairs (lab 1.3): mean 8.11 hours, median 6.40 hours, 63%
 
 #### [day1#sweep-extreme] The mean follows the extreme value without limit; the median stops caring
 
-*Lab 1.3, step 3*
+*Mean against median*
 
 | the extra ticket, hours | 10 | 50 | 100 | 500 | 1,000 | 2,000 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -345,17 +361,17 @@ Sample of 200 regular repairs (lab 1.3): mean 8.11 hours, median 6.40 hours, 63%
 | median of the 201 repairs | 6.50 | 6.50 | 6.50 | 6.50 | 6.50 | 6.50 |
 
 - Each extra hour on the one ticket adds 1/201 of an hour to the mean.
-- It takes 27 such tickets, 12% of the sample, to move the median by one hour (stretch).
+- It takes 27 such tickets, 12% of the sample, to move the median by one hour.
 
 #### [day1#which-summary] The question decides the summary
 
-*Lab 1.3, steps 4 and 5*
+*Choosing a summary*
 
 | The question | The summary | Why |
 | --- | --- | --- |
 | How long does a typical repair take? | **Median** | Half the repairs are shorter, half longer |
 | How many crew hours do we pay for? | **Mean** | A total is the mean times the count |
-| A stable mean when a few records are suspect? | **Trimmed mean** | Drops the top and bottom 5%: 7.29 hours, and 7.37 with the open ticket |
+| A stable mean when a few records are suspect? | Trimmed mean | Drops the top and bottom 5%: 7.29 hours, and 7.37 with the open ticket |
 
 > **What goes wrong.** Deleting the long tickets in silence. An extreme value is reported and explained, then kept or set aside in the open.
 
@@ -364,8 +380,8 @@ Sample of 200 regular repairs (lab 1.3): mean 8.11 hours, median 6.40 hours, 63%
 *Why this matters tomorrow*
 
 - A sample of 40 repairs usually contains none of the rare long tickets, so its mean runs low and its standard error looks small.
-- Intervals for the mean then miss the truth more often than they promise. Lab 2.2 counts how often.
-- The median has no σ/√n formula. Lab 2.1 gets its interval by resampling.
+- Intervals for the mean then miss the truth more often than they promise. Day 2 counts how often.
+- The median has no σ/√n formula. Day 2 gets its interval from the sample itself.
 
 #### [day1#check-which-summary] Which summary goes in the monthly report?
 
@@ -403,9 +419,11 @@ Add one repair ticket left open for weeks to a sample of 200 repairs and measure
 - Draw a histogram and state the bin width and the axis
 - Write a description that gives the count, the exclusions and the population
 
+Course map: Day 1 of 4, session 4 of 4
+
 #### [day1#five-numbers] Five numbers describe a skewed sample without pretending it is a bell
 
-*Lab 1.4, step 1*
+*Describing skewed data*
 
 | 300 repairs | hours |
 | --- | --- |
@@ -415,13 +433,14 @@ Add one repair ticket left open for weeks to a sample of 200 repairs and measure
 | third quartile | 10.4 |
 | maximum | 663.5 |
 
-- The **interquartile range**, 6.7 hours, is the width of the middle half.
+- A quarter of the repairs lie below the first quartile, a quarter above the third.
+- The interquartile range, 6.7 hours, is the width of the middle half.
 - The same sample as "mean ± SD": 10.4 ± 38.4 hours, a range that starts below zero.
 - The maximum is one late-entry ticket. The five numbers show it without being bent by it.
 
 #### [day1#histogram-choices] A histogram is a set of choices: state them
 
-*Lab 1.4, steps 2 and 3*
+*Drawing a histogram*
 
 - **Bin width.** 2 hours here. Too wide hides the peak; too narrow draws noise.
 - **Where the axis ends.** The plot stops at 40 hours. The title says "4 longer than 40 hours not shown".
@@ -431,7 +450,7 @@ Add one repair ticket left open for weeks to a sample of 200 repairs and measure
 
 #### [day1#groups-with-counts] A group summary always carries its count
 
-*Lab 1.4, step 4*
+*Comparing groups*
 
 | contractor | n | median | quartiles |
 | --- | --- | --- | --- |
@@ -444,7 +463,7 @@ Add one repair ticket left open for weeks to a sample of 200 repairs and measure
 
 #### [day1#small-counts] By district only, and not when the count is small
 
-*Lab 1.4, stretch*
+*Small groups*
 
 - The utility reports by district or contractor, never by household.
 - A district's number is withheld when it rests on fewer than 20 repairs.
@@ -454,7 +473,7 @@ Add one repair ticket left open for weeks to a sample of 200 repairs and measure
 
 #### [day1#honest-description] An honest description can be checked line by line
 
-*Lab 1.4, step 5*
+*The description*
 
 - "We looked at **300** leak repairs drawn at random from the utility's **12,000** repairs of the year. The median repair took **6.2** hours; the middle half took between **3.7** and **10.4** hours. **One** ticket in the sample was closed in the system weeks late and is reported separately; the longest regular repair took 42.8 hours. These numbers describe the 300 sampled repairs, by contractor and never by household."
 
@@ -465,7 +484,7 @@ Add one repair ticket left open for weeks to a sample of 200 repairs and measure
 
 #### [day1#description-is-not-inference] A description is about the sample; an inference is about the population
 
-*The line between today and tomorrow*
+*Two kinds of statement*
 
 - **Description, today.** "In these 300 repairs the median was 6.2 hours." True by arithmetic. No uncertainty needed.
 - **Inference, from tomorrow.** "The median of all 12,000 repairs is between two stated values." A claim that can be wrong, and whose error rate can be measured.

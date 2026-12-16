@@ -1,7 +1,7 @@
 ---
 course: "Statistical Inference by Simulation"
 code: "DS-201"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -53,7 +53,9 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Compute a percentile bootstrap interval for a median
 - Compare a bootstrap distribution with the real sampling distribution
 
-#### [day2#one-sample-only] A real analyst has one sample and no population to resample
+Course map: Day 2 of 4, session 1 of 4
+
+#### [day2#one-sample-only] A real analyst has one sample and no population to draw from again
 
 *The problem*
 
@@ -64,18 +66,18 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 #### [day2#bootstrap-idea] Treat the sample as the population and sample from it
 
-*The bootstrap idea*
+*The sample as a stand-in*
 
 1. **1 · One sample** 150 repair times, the best picture of the population you have
-2. **2 · Resample** draw 150 from the 150, with replacement
+2. **2 · Resample** draw 150 from the 150 with replacement: each drawn ticket goes back
 3. **3 · Recompute** the median of the resample
 4. **4 · Repeat** 2,000 times: an imitation of the sampling distribution
 
-> **With replacement** is the whole trick. Without it, every resample is the sample itself.
+> This is the bootstrap; the 2,000 medians form the bootstrap distribution. Without replacement, every resample is the sample itself.
 
 #### [day2#one-resample] One resample repeats some tickets and leaves others out
 
-*Lab 2.1, step 2*
+*By hand*
 
 ```python
 def resample(v, gen):
@@ -83,8 +85,8 @@ def resample(v, gen):
                       replace=True)
 
 one = resample(sample, gen)
-len(np.unique(one))   # 77 distinct values
-np.median(one)        # 6.40 hours
+len(np.unique(one))
+np.median(one)
 ```
 
 - 150 values drawn, 77 distinct values. Many tickets appear twice or more; many do not appear.
@@ -93,17 +95,17 @@ np.median(one)        # 6.40 hours
 
 #### [day2#bootstrap-distribution] The middle 95% of the resampled medians is the interval
 
-*Lab 2.1, steps 3 and 4*
+*The interval*
 
 Figure: 2,000 bootstrap medians from one sample of 150 repairs.
 
-- **Percentile interval**: from the 2.5th to the 97.5th percentile, 5.00 to 7.50 hours.
+- Percentile interval: cut 2.5% of the 2,000 medians off each end: 5.00 to 7.50 hours.
 - The true median, 6.50 hours, is inside.
 - The histogram is lumpy: a median of 150 tickets can only take values in the sample, or halfway between two of them.
 
-#### [day2#width-not-centre] The bootstrap gets the width right, not the centre
+#### [day2#width-not-centre] The bootstrap's spread and centre, against the truth
 
-*Lab 2.1, step 5*
+*Bootstrap and truth*
 
 - **0.553** standard error of the median by bootstrap, from one sample
 - **0.513** the real one, from 2,000 samples of the population
@@ -112,7 +114,7 @@ Figure: 2,000 bootstrap medians from one sample of 150 repairs.
 - The bootstrap cannot repair a sample that landed low. It can tell you how far samples land.
 - That is exactly what an interval needs.
 
-#### [day2#b-is-not-n] More resamples smooth the picture; only more data narrow the interval
+#### [day2#b-is-not-n] The sample size n and the number of resamples B
 
 *Two numbers people confuse*
 
@@ -160,18 +162,20 @@ Bootstrap the median repair time from one sample of 150 repairs, read the percen
 - Measure the coverage of two interval methods over simulated studies
 - Name two situations in which the bootstrap fails
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#what-95-promises] 95% is a promise about the method, not about one interval
 
 *What the number means*
 
-- **The promise.** "Use this method on many studies and about 95 in 100 of the intervals it produces will contain the true value." That share is the **coverage**.
+- **The promise.** "Use this method on many studies and about 95 in 100 of the intervals it produces will contain the true value." That share is the coverage; an interval with this promise is a 95% confidence interval.
 - **Not the promise.** "There is a 95% chance that the truth is between 5.0 and 7.5." The truth is a fixed number. This one interval contains it or it does not.
 
 > **At the utility the promise can be checked:** 500 studies, 500 intervals, a count.
 
 #### [day2#two-methods] Two ways to an interval for a mean
 
-*Lab 2.2, step 1*
+*Interval methods*
 
 - **The t interval.** mean ± t × s / √n, with t about 2.02 for 40 tickets. Symmetric by construction. One study of 40: **5.83 to 10.76** hours.
 - **The bootstrap interval.** Percentiles of 1,000 resampled means. Follows the skew of the sample. The same study: **6.16 to 10.91** hours.
@@ -180,7 +184,7 @@ Mean of the 40 tickets: 8.29 hours; true mean of tickets closed on time: 8.86. B
 
 #### [day2#coverage-loop] Coverage is measured by a loop and a count
 
-*Lab 2.2, step 2*
+*Counting coverage*
 
 ```python
 hits = 0
@@ -196,9 +200,9 @@ coverage = hits / 500
 - The count has its own error: with 500 studies, a true 95% shows as 95% give or take 1.9 points.
 - The capstone asks for this loop on your own method.
 
-#### [day2#coverage-results] The promise holds for ordinary skew and collapses with rare extremes
+#### [day2#coverage-results] Two methods, four populations, 500 studies each
 
-*Lab 2.2, steps 2 to 4*
+*Coverage counted*
 
 | The population sampled | tickets per study | t interval | bootstrap |
 | --- | --- | --- | --- |
@@ -209,15 +213,17 @@ coverage = hits / 500
 
 Share of 500 studies whose 95% interval for the mean contained the true mean.
 
+The promise holds for ordinary skew and collapses with rare extremes.
+
 #### [day2#when-bootstrap-fails] The bootstrap fails where the sample cannot stand in for the population
 
 *Know the limits*
 
-- **Rare extreme values.** The sample usually misses them. Coverage for the mean fell to 62% (lab 2.2).
-- **Statistics at the edge.** A resample never exceeds the sample's maximum. Coverage for the maximum repair time: 1.3% (stretch).
+- **Rare extreme values.** The sample usually misses them. Coverage for the mean fell to 62%.
+- **Statistics at the edge.** A resample never exceeds the sample's maximum. Coverage for the maximum repair time: 1.3%.
 - **Very small samples.** Ten tickets hold too few distinct values to imitate a population. Intervals come out too short.
 
-> **And one more, next session:** resampling rows that were not sampled independently.
+> **Next session:** resampling rows that were not sampled independently.
 
 #### [day2#what-to-do-about-it] When coverage fails, change the question or say so
 
@@ -263,7 +269,9 @@ Run 500 studies of 40 repairs, count how often a t interval and a percentile boo
 - Bootstrap by household and by district and compare the intervals
 - Show by coverage which unit keeps the promise
 
-#### [day2#two-stage-sample] The survey team drew districts first, then households
+Course map: Day 2 of 4, session 3 of 4
+
+#### [day2#two-stage-sample] A two-stage sample draws districts first, then households in them
 
 *How the data were collected*
 
@@ -289,28 +297,28 @@ Run 500 studies of 40 repairs, count how often a t interval and a percentile boo
 
 - **The estimate.** 6.60 from this sample. Truth, all 9,000 responses: 6.67. The question is the width of the interval.
 
-#### [day2#two-bootstraps] Same data, two resampling units, two different intervals
+#### [day2#two-bootstraps] Same data, two ways to resample, two different intervals
 
-*Lab 2.3, steps 2 and 3*
+*Choosing the unit*
 
 Figure: 95% bootstrap intervals for mean satisfaction from the same 360 responses.
 
 - **By household:** resample the 360 rows. Width 0.38 points.
 - **By district:** resample the 6 districts, each with all its rows. Width 0.79 points.
-- Both contain the truth this time. Which width is honest?
+- What each draw picks is the resampling unit. Both intervals contain the truth this time. Which width is honest?
 
-#### [day2#unit-coverage] Counted over 300 surveys, only the district bootstrap keeps the promise
+#### [day2#unit-coverage] Over 300 surveys, how often does each interval hold the truth?
 
-*Lab 2.3, step 4*
+*Coverage by unit*
 
 | Item | Value |
 | --- | --- |
+| promised | 95% |
 | resampling households | 72.3% |
 | resampling districts | 93.7% |
-| promised | 95% |
 
 - The household interval misses the truth in more than one survey in four.
-- Six districts are few, so even the right unit falls a little short. It is honest about the size of the uncertainty.
+- Only the district bootstrap keeps the promise, a little short because six districts are few.
 
 #### [day2#find-the-unit] Resample the unit that was drawn at random
 
@@ -323,11 +331,11 @@ Figure: 95% bootstrap intervals for mean satisfaction from the same 360 response
 | Five pressure readings on each of 40 pumps | readings | **pump** |
 | Twelve monthly bills for each of 500 customers | bills | **customer** |
 
-> **Design beats arithmetic.** The same 360 calls spread over 12 districts of 30 give a narrower honest interval: 0.64 against 0.79 points (stretch).
+> **Design beats arithmetic.** The same 360 calls spread over 12 districts of 30 give a narrower honest interval: 0.64 against 0.79 points.
 
 #### [day2#unit-in-the-file] In code the change is one line: what you index
 
-*Lab 2.3, step 3*
+*One line of code*
 
 ```python
 # by household: index the rows
@@ -353,12 +361,12 @@ With 60 responses in every district, the mean of a resample of districts is the 
 | 9+ people, 150 | 1,809 | 12.1 | 970.5 |
 | 1 to 8, 250 | 78,191 | 312.8 | 460.7 |
 
-N: households on file. n: households drawn. N / n: the design weight. Mean: sample mean consumption, litres a day.
+N: households on file. n: households drawn. Mean: sample mean consumption, litres a day.
 
 - The largest households are 2.3% of the region: a plain random 400 would hold about 9.
-- So the design draws 150 on purpose: good for the group, a trap for the regional mean.
+- A stratified sample draws each group on its own: here 150 large households on purpose. Good for the group, a trap for the regional mean.
 
-#### [day2#design-weights] Weight each row by N / n and the regional mean comes back
+#### [day2#design-weights] Weight each row by N / n, then compare with the truth
 
 *Restoring the population*
 
@@ -368,11 +376,11 @@ N: households on file. n: households drawn. N / n: the design weight. Mean: samp
 | weighted mean | 472.2 |
 | truth, all 80,000 | 470.4 |
 
-- **The weighted mean.** (12.1 × 150 × 970.5 + 312.8 × 250 × 460.7) ÷ (12.1 × 150 + 312.8 × 250): each group counts as many households as it has on file. Over 1,000 such samples the plain mean averages 653.6 and the weighted 470.1.
+- **The weighted mean.** Each row's design weight, N / n, is the households on file it stands for: 12.1 or 312.8. Over 1,000 samples the plain mean averages 653.6: a bias, the average estimate minus the truth, of 183. The weighted averages 470.1.
 
 > **Not more data, a different question.** The plain mean averages the rows drawn; the weighted mean answers the regional question. Weights go with every row into every resample.
 
-#### [day2#check-unit] What is the unit to resample?
+#### [day2#check-unit] Which unit should the bootstrap resample?
 
 *Checkpoint*
 
@@ -408,6 +416,8 @@ Bootstrap mean satisfaction from a two-stage survey sample by household and by d
 - Compute a bootstrap interval for a ratio
 - Read an interval for a comparison against no difference
 
+Course map: Day 2 of 4, session 4 of 4
+
 #### [day2#managers-ask-gaps] Managers rarely ask for a level; they ask for a gap
 
 *The question behind most questions*
@@ -425,7 +435,7 @@ Bootstrap mean satisfaction from a two-stage survey sample by household and by d
 
 #### [day2#resample-each-group] Resample each group on its own, then recompute the comparison
 
-*Lab 2.4, step 2*
+*Two groups*
 
 ```python
 ia = gen.integers(0, len(a), size=(B, len(a)))
@@ -443,7 +453,7 @@ ratio_boot = mb / ma      # ratio
 
 #### [day2#difference-and-ratio] Two intervals, one story, in two units
 
-*Lab 2.4, steps 2 to 4*
+*Difference and ratio*
 
 |  | estimate | 95% interval | "no gap" is | truth |
 | --- | --- | --- | --- | --- |
@@ -463,9 +473,9 @@ ratio_boot = mb / ma      # ratio
 
 > **And do not compare two separate intervals by eye.** Whether the interval for A and the interval for B overlap is not a test. Build the interval for the difference itself.
 
-#### [day2#ratio-coverage] Counted against the truth, both intervals keep their promise
+#### [day2#ratio-coverage] Both gap intervals, counted against the truth
 
-*Lab 2.4, step 5 and stretch*
+*Coverage of a gap*
 
 - **95.0%** coverage of the ratio of medians, over 300 studies of 200 repairs per contractor
 - **94.3%** coverage of the difference of means on tickets closed on time, over 1,000 studies
@@ -523,4 +533,4 @@ Build bootstrap intervals for the difference and the ratio of the two contractor
 "Could this gap be luck?" A test answers by building the world in which it is luck.
 
 - Tomorrow starts with a shuffle, not a formula.
-- Bring one sentence about a p-value from a report you have read. Lab 3.2 marks eight of them.
+- Bring one sentence from a report that claims a gap is real. Tomorrow marks eight such sentences.
