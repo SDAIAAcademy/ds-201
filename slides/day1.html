@@ -14,12 +14,12 @@
   <div class="kicker">A refresher</div>
   <h2>Three ideas this course takes as known</h2>
   <ul class="bullets">
-    <li class="frag">The <dfn data-term="standard deviation|SD">standard deviation</dfn> (SD) is the typical distance of values from their mean, the sum divided by the count.</li>
+    <li class="frag">The <dfn data-term="standard deviation|SD">standard deviation</dfn> (SD) is the typical distance of values from their mean (the sum divided by the count).</li>
     <li class="frag">A <dfn>histogram</dfn> shows how values spread: each bar counts the values in one equal-width bin.</li>
     <li class="frag">A <dfn>seed</dfn> fixes where a random generator starts, so a simulation draws the same values on every run.</li>
   </ul>
   <p class="small muted mt">Practised in the pre-work notebook, tasks 2 to 4.</p>
-  <aside class="notes"><p>A refresher, not a lesson: one line each, about a minute in all. Before each press, ask the room for the idea in their own words, then show the line. Press 1: the standard deviation, which today's session 2 sets against a new number, the standard error. Press 2: the histogram, the picture of every distribution this week. Press 3: the seed, which makes every simulation in the labs repeatable. If several people struggle with a line, point them to the pre-work task that practises it; depth on seeds and spread is in FN-103.</p></aside>
+  <aside class="notes"><p>A refresher, not a lesson: one line each, about a minute in all. Before each press, say the term and ask the room for it in their own words, then show the line. Press 1: the standard deviation, which today's session 2 sets against a new number, the standard error. Press 2: the histogram, the picture of every distribution this week. Press 3: the seed, which makes every simulation in the labs repeatable. If several people struggle with a line, point them to the pre-work task that practises it; depth on seeds and spread is in FN-103.</p></aside>
 </section>
 
 <section class="slide" id="the-utility" data-label="The case">
@@ -168,7 +168,7 @@ uv run jupyter lab</code></pre></div>
     <div class="card c-coral frag"><h4>The sampling distribution</h4><p class="small mb0">Means of many samples. Standard deviation 29.6 litres. Never seen in real work.</p></div>
   </div>
   <div class="callout warn mt frag"><b>What goes wrong.</b> A report quotes the narrow third spread as if it described households, or the wide first one as if it described the estimate.</div>
-  <aside class="notes"><p>Draw the three on the whiteboard one under another on the same axis as the presses come. The population shows first. Press 1: one sample, a rough copy. Ask what the spread of the third will be before press 2: the sampling distribution, seven times narrower. Press 3: what goes wrong. The third exists only because we can draw from the population again and again here. Tomorrow's method gets an imitation of the third from the second alone.</p></aside>
+  <aside class="notes"><p>Draw the three on the whiteboard one under another on the same axis as the presses come. The population shows first. Press 1: one sample, a rough copy. Before press 2, ask which spread from the last slide goes here: the sampling distribution, seven times narrower. Press 3: what goes wrong. The third exists only because we can draw from the population again and again here. Tomorrow's method gets an imitation of the third from the second alone.</p></aside>
 </section>
 
 <section class="slide" id="seeded-draws" data-lo="LO1" data-label="Seeds">
@@ -414,7 +414,7 @@ means = np.array([sample_mean(x, 50, gen)
 
 <section class="slide" id="one-open-ticket" data-lo="LO1" data-label="One ticket">
   <div class="kicker">One extreme value</div>
-  <h2>One ticket left open for two months nearly doubles the mean</h2>
+  <h2>A ticket left open for two months is an <dfn data-term="outlier|outliers">outlier</dfn>, far from all other values</h2>
   <div class="cols cols-2">
     <table class="t">
       <tr><th></th><th class="num">mean, hours</th><th class="num">median, hours</th></tr>
@@ -428,7 +428,7 @@ means = np.array([sample_mean(x, 50, gen)
       <li class="frag">In the whole population they lift the mean from 8.86 to 9.86 hours and leave the median at 6.5.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Solution run of lab 1.3, step 2. The 200 regular repairs show first. Press 1: one more ticket, and how far each summary moves. Press 2: what the ticket really was. Press 3: how many such tickets the utility has. Press 4: their effect on the whole population. The headline "average repair time rose from 8 to 15 hours" would be written about a month in which one clerk forgot one ticket. Ask the room what they would check before forwarding such a headline.</p></aside>
+  <aside class="notes"><p>Solution run of lab 1.3, step 2. The heading gives the name: an outlier is a value far from all the others. The 200 regular repairs show first; ask how far the mean and the median will move. Press 1: one more ticket, and how far each summary moves. Press 2: what the ticket really was. Press 3: how many such tickets the utility has. Press 4: their effect on the whole population. The headline "average repair time rose from 8 to 15 hours" would be written about a month in which one clerk forgot one ticket. Ask the room what they would check before forwarding such a headline.</p></aside>
 </section>
 
 <section class="slide" id="sweep-extreme" data-lo="LO1" data-label="The sweep">
@@ -452,11 +452,11 @@ means = np.array([sample_mean(x, 50, gen)
   <table class="t">
     <tr><th>The question</th><th>The summary</th><th>Why</th></tr>
     <tr><td>How long does a typical repair take?</td><td><b>Median</b></td><td>Half the repairs are shorter, half longer</td></tr>
-    <tr class="frag"><td>How many crew hours do we pay for?</td><td><b>Mean</b></td><td>A total is the mean times the count</td></tr>
-    <tr class="frag"><td>A stable mean when a few records are suspect?</td><td><dfn>Trimmed mean</dfn></td><td>Drops the top and bottom 5%: 7.29 hours, and 7.37 with the open ticket</td></tr>
+    <tr><td>How many crew hours do we pay for?</td><td class="frag" data-frag="r2"><b>Mean</b></td><td class="frag" data-frag="r2">A total is the mean times the count</td></tr>
+    <tr><td>A stable mean when a few records are suspect?</td><td class="frag" data-frag="r3"><dfn>Trimmed mean</dfn></td><td class="frag" data-frag="r3">Drops the top and bottom 5%: 7.29 hours, and 7.37 with the open ticket</td></tr>
   </table>
   <div class="callout warn mt frag"><b>What goes wrong.</b> Deleting the long tickets in silence. An extreme value is reported and explained, then kept or set aside in the open.</div>
-  <aside class="notes"><p>Lab 1.3, steps 4 and 5. One question per press: read the question in each row aloud and let the room name the summary before it shows. Press 1: crew hours, the mean. Press 2: a stable mean, the trimmed mean, with its two numbers. Press 3: what goes wrong. Statistics cannot say whether the 1,450 hours is an error; the crew log can. The analyst's duty is to make the choice visible: "12 tickets closed late, shown separately". Session 4 turns this into the rules of an honest description.</p></aside>
+  <aside class="notes"><p>Lab 1.3, steps 4 and 5. The three questions and the first answer show first. Before each press, read the next question aloud and let the room name the summary. Press 1: crew hours, the mean. Press 2: a stable mean, the trimmed mean, with its two numbers. Press 3: what goes wrong. Statistics cannot say whether the 1,450 hours is an error; the crew log can. The analyst's duty is to make the choice visible: "12 tickets closed late, shown separately". Session 4 turns this into the rules of an honest description.</p></aside>
 </section>
 
 <section class="slide" id="skew-and-inference" data-lo="LO2" data-label="Skew and inference">

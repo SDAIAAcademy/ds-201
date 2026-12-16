@@ -63,8 +63,8 @@
                       replace=True)
 
 one = resample(sample, gen)
-len(np.unique(one))   # 77 distinct values
-np.median(one)        # 6.40 hours</code></pre>
+len(np.unique(one))
+np.median(one)</code></pre>
     <ul class="bullets">
       <li class="frag">150 values drawn, 77 distinct values. Many tickets appear twice or more; many do not appear.</li>
       <li class="frag">Its median is 6.40 hours; the sample's was 6.15.</li>
@@ -131,12 +131,12 @@ np.median(one)        # 6.40 hours</code></pre>
       <li class="frag">The histogram is lumpy: a median of 150 tickets can only take values in the sample, or halfway between two of them.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 2.1, steps 3 and 4. The bootstrap distribution shows first; let the room find its middle. Press 1: the interval and its name. Press 2: the truth inside. Press 3: why the histogram is lumpy. The sentence for the contracts lead: "The typical repair takes about 6.2 hours; the data are consistent with anything from 5.0 to 7.5." Do not say yet what 95% means: session 2 defines it and tests it.</p></aside>
+  <aside class="notes"><p>Lab 2.1, steps 3 and 4. The bootstrap distribution shows first; let the room read the two cut points off the figure. Press 1: the interval and its name. Press 2: the truth inside. Press 3: why the histogram is lumpy. The sentence for the contracts lead: "The typical repair takes about 6.2 hours; the data are consistent with anything from 5.0 to 7.5." Do not say yet what 95% means: session 2 defines it and tests it.</p></aside>
 </section>
 
 <section class="slide" id="width-not-centre" data-lo="LO2" data-label="What the bootstrap gets right">
   <div class="kicker">Bootstrap and truth</div>
-  <h2>The bootstrap gets the width right, not the centre</h2>
+  <h2>The bootstrap's spread and centre, against the truth</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">0.553</div><div class="lbl">standard error of the median by bootstrap, from one sample</div></div>
     <div class="stat frag"><div class="big">0.513</div><div class="lbl">the real one, from 2,000 samples of the population</div></div>
@@ -151,7 +151,7 @@ np.median(one)        # 6.40 hours</code></pre>
 
 <section class="slide" id="b-is-not-n" data-lo="LO2" data-label="B is not n">
   <div class="kicker">Two numbers people confuse</div>
-  <h2>More resamples smooth the picture; only more data narrow the interval</h2>
+  <h2>The sample size n and the number of resamples B</h2>
   <table class="t">
     <tr><th></th><th>n, the sample size</th><th>B, the number of resamples</th></tr>
     <tr><td>What it is</td><td>150 tickets you collected</td><td>2,000 loops your laptop ran</td></tr>
@@ -193,7 +193,7 @@ np.median(one)        # 6.40 hours</code></pre>
     <div class="card c-coral frag"><h4>Not the promise</h4><p class="small mb0">"There is a 95% chance that the truth is between 5.0 and 7.5." The truth is a fixed number. This one interval contains it or it does not.</p></div>
   </div>
   <div class="callout tip mt frag"><b>At the utility the promise can be checked:</b> 500 studies, 500 intervals, a count.</div>
-  <aside class="notes"><p>The promise shows first, with its two names. Press 1: what the promise is not; this is the sentence almost everyone says. Press 2: here the promise can be checked. The distinction sounds pedantic until the next slides, where the same method delivers 93%, 81% or 62% depending on the data. A promise about a method can be broken; this session counts when.</p></aside>
+  <aside class="notes"><p>The promise shows first, with its two names. Press 1: what the promise is not; this is the sentence almost everyone says. Press 2: here the promise can be checked. The distinction sounds pedantic until the next slides, where the same method sometimes keeps its promise and sometimes falls far short, depending on the data. A promise about a method can be broken; this session counts when.</p></aside>
 </section>
 
 <section class="slide" id="two-methods" data-lo="LO2" data-label="Two methods">
@@ -224,7 +224,7 @@ coverage = hits / 500</code></pre>
       <li class="frag">The capstone asks for this loop on your own method.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 2.2, step 2. The code shows first. Press 1: one pass, one study. Press 2: the count's own error. The give or take is two standard errors of a share: the square root of 0.95 times 0.05 over 500, doubled. So 93.4% is not evidence of a broken method; 81% is. Press 3: the capstone. Make the room say which results on the next slide are outside the counting error.</p></aside>
+  <aside class="notes"><p>Lab 2.2, step 2. The code shows first. Press 1: one pass, one study. Press 2: the count's own error. The give or take is two standard errors of a share: the square root of 0.95 times 0.05 over 500, doubled. So a count a point or two short is not evidence of a broken method; one ten points short is. Press 3: the capstone. Make the room say which results on the next slide are outside the counting error.</p></aside>
 </section>
 
 <section class="slide" id="coverage-results" data-lo="LO2" data-label="What the count shows">
@@ -250,7 +250,7 @@ coverage = hits / 500</code></pre>
     <div class="card c-coral frag"><h4>Statistics at the edge</h4><p class="small mb0">A resample never exceeds the sample's maximum. Coverage for the maximum repair time: 1.3%.</p></div>
     <div class="card c-coral frag"><h4>Very small samples</h4><p class="small mb0">Ten tickets hold too few distinct values to imitate a population. Intervals come out too short.</p></div>
   </div>
-  <div class="callout tip mt frag"><b>And one more, next session:</b> resampling rows that were not sampled independently.</div>
+  <div class="callout tip mt frag"><b>Next session:</b> resampling rows that were not sampled independently.</div>
   <aside class="notes"><p>One failure per press. Rare extremes show first: the 62% of lab 2.2. Press 1: statistics at the edge (the 1.3% is the stretch of lab 2.2). Press 2: very small samples. Press 3: the failure of the next session. The honest summary of the method: it works for statistics from the middle of the data (means without wild tails, medians, differences, slopes) at moderate sample sizes, and you can check any particular use by simulation. Improved variants exist, for example BCa intervals; they are named here and not taught.</p></aside>
 </section>
 
@@ -388,12 +388,12 @@ coverage = hits / 500</code></pre>
   <table class="t">
     <tr><th>The data</th><th>Rows</th><th>Unit to resample</th></tr>
     <tr><td>360 households phoned at random across the region</td><td>households</td><td>household</td></tr>
-    <tr class="frag"><td>60 households in each of 6 districts chosen at random</td><td>households</td><td><b>district</b></td></tr>
-    <tr class="frag"><td>Five pressure readings on each of 40 pumps</td><td>readings</td><td><b>pump</b></td></tr>
-    <tr class="frag"><td>Twelve monthly bills for each of 500 customers</td><td>bills</td><td><b>customer</b></td></tr>
+    <tr><td>60 households in each of 6 districts chosen at random</td><td>households</td><td class="frag"><b>district</b></td></tr>
+    <tr><td>Five pressure readings on each of 40 pumps</td><td>readings</td><td class="frag"><b>pump</b></td></tr>
+    <tr><td>Twelve monthly bills for each of 500 customers</td><td>bills</td><td class="frag"><b>customer</b></td></tr>
   </table>
   <div class="callout tip mt frag"><b>Design beats arithmetic.</b> The same 360 calls spread over 12 districts of 30 give a narrower honest interval: 0.64 against 0.79 points.</div>
-  <aside class="notes"><p>One dataset per press; read the data aloud and let the room name the unit before the row shows. Press 4: design beats arithmetic (the stretch of lab 2.3). In the capstone defence the assessor names a different resampling unit and the participant predicts what will happen. The prediction rule: a larger unit that groups similar rows widens the interval; if rows within the unit are no more alike than rows anywhere, nothing changes.</p></aside>
+  <aside class="notes"><p>The four datasets and the first unit show first. Before each press, read the next dataset aloud and let the room name its unit. Press 4: design beats arithmetic (the stretch of lab 2.3). In the capstone defence the assessor names a different resampling unit and the participant predicts what will happen. The prediction rule: a larger unit that groups similar rows widens the interval; if rows within the unit are no more alike than rows anywhere, nothing changes.</p></aside>
 </section>
 
 <section class="slide" id="unit-in-the-file" data-lo="LO2" data-label="In code">
@@ -430,17 +430,17 @@ boot = dm.to_numpy()[idx].mean(axis=1)</code></pre>
 
 <section class="slide" id="design-weights" data-lo="LO2" data-label="Design weights">
   <div class="kicker">Restoring the population</div>
-  <h2>Weight each row by N / n and the regional mean comes back</h2>
+  <h2>Weight each row by N / n, then compare with the truth</h2>
   <div class="cols cols-2">
     <div class="bars">
       <div class="row"><span>plain mean of the 400</span><div class="bar c-coral" style="--w:100%"></div><span class="val">651.9</span></div>
       <div class="row frag" data-frag="b"><span>weighted mean</span><div class="bar c-teal" style="--w:72.4%"></div><span class="val">472.2</span></div>
       <div class="row frag" data-frag="b"><span>truth, all 80,000</span><div class="bar c-navy" style="--w:72.2%"></div><span class="val">470.4</span></div>
     </div>
-    <div class="card c-navy frag" data-frag="b"><h4>The weighted mean</h4><p class="small mb0">Each row's <dfn>design weight</dfn>, N / n, is the households on file it stands for: 12.1 or 312.8.</p><p class="small mb0">Over 1,000 such samples the plain mean averages 653.6 and the weighted 470.1.</p></div>
+    <div class="card c-navy frag" data-frag="b"><h4>The weighted mean</h4><p class="small mb0">Each row's <dfn>design weight</dfn>, N / n, is the households on file it stands for: 12.1 or 312.8.</p><p class="small mb0">Over 1,000 samples the plain mean averages 653.6: a <dfn data-term="bias|biased|unbiased|biases">bias</dfn>, the average estimate minus the truth, of 183. The weighted averages 470.1.</p></div>
   </div>
   <div class="callout warn mt frag"><b>Not more data, a different question.</b> The plain mean averages the rows drawn; the weighted mean answers the regional question. Weights go with every row into every resample.</div>
-  <aside class="notes"><p>Same script, 1,000 samples (seed offset 212). The plain mean shows first, far above the truth. Press 1: the weighted mean, the truth, and the design weight; the full sum is (12.1 × 150 × 970.5 + 312.8 × 250 × 460.7) ÷ (12.1 × 150 + 312.8 × 250). Press 2: a different question, not more data. The bias of the plain mean, 183 litres, does not shrink with more data: it is built into the design. Stretch 2 of lab 2.3 does the same with the survey and the six smallest districts. A bootstrap of such a sample resamples within each group and carries the weights.</p></aside>
+  <aside class="notes"><p>Same script, 1,000 samples (seed offset 212). The plain mean shows first, far above the truth. Press 1: the weighted mean, the truth, the design weight and the bias; the full sum is (12.1 × 150 × 970.5 + 312.8 × 250 × 460.7) ÷ (12.1 × 150 + 312.8 × 250). Press 2: a different question, not more data. The bias of the plain mean, 183 litres, does not shrink with more data: it is built into the design. The weighted mean averages 470.1 against a truth of 470.4: no bias worth the name. Stretch 2 of lab 2.3 does the same with the survey and the six smallest districts. A bootstrap of such a sample resamples within each group and carries the weights.</p></aside>
 </section>
 
 <section class="slide" id="check-unit" data-lo="LO2">
@@ -472,7 +472,7 @@ boot = dm.to_numpy()[idx].mean(axis=1)</code></pre>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>"Is contractor B slower than A, and by how much?"</li>
-      <li class="frag">A gap can be said two ways: a <b>difference</b> (hours) or a <b>ratio</b> (percent).</li>
+      <li class="frag" data-frag="a">A gap can be said two ways: a <b>difference</b> (hours) or a <b>ratio</b> (percent).</li>
       <li class="frag">Either way it is a statistic, computed from two samples, with its own sampling distribution.</li>
     </ul>
     <table class="t">
@@ -535,7 +535,7 @@ ratio_boot = mb / ma      # ratio</code></pre>
 
 <section class="slide" id="ratio-coverage" data-lo="LO2" data-label="Checked">
   <div class="kicker">Coverage of a gap</div>
-  <h2>Counted against the truth, both intervals keep their promise</h2>
+  <h2>Both gap intervals, counted against the truth</h2>
   <div class="cols cols-2">
     <div class="stat"><div class="big">95.0%</div><div class="lbl">coverage of the ratio of medians, over 300 studies of 200 repairs per contractor</div></div>
     <div class="stat frag"><div class="big">94.3%</div><div class="lbl">coverage of the difference of means on tickets closed on time, over 1,000 studies</div></div>

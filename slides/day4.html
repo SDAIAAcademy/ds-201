@@ -92,7 +92,7 @@ stats.ttest_rel(new, old)  # same t</code></pre>
 
 <section class="slide" id="pairing-bought" data-lo="LO5" data-label="What pairing bought">
   <div class="kicker">The gain</div>
-  <h2>Pairing bought the precision of about 43,000 households per meter</h2>
+  <h2>What did pairing buy?</h2>
   <ul class="bullets">
     <li>Standard error: 31.6 unpaired, 1.17 paired, from the same 120 readings.</li>
     <li class="frag">An unpaired trial needs 2 × 172.6² / 1.172² ≈ 43,400 households per meter type.</li>
@@ -104,15 +104,15 @@ stats.ttest_rel(new, old)  # same t</code></pre>
 
 <section class="slide" id="when-to-pair" data-lo="LO5" data-label="Which designs pair">
   <div class="kicker">In practice</div>
-  <h2>Pairs come from the design, not from the analyst</h2>
+  <h2>In a <dfn data-term="paired design|paired designs">paired design</dfn> every reading has a partner: the same unit or a matched one</h2>
   <table class="t">
     <tr><th>Design</th><th>Paired?</th><th>What the difference removes</th></tr>
     <tr><td>Two meters on one pipe</td><td>yes</td><td>everything about the household</td></tr>
-    <tr class="frag"><td>One district before and after a change</td><td>yes</td><td>the district, not what else changed over time</td></tr>
-    <tr class="frag"><td>Two groups of different households</td><td>no</td><td>nothing: compare the groups</td></tr>
+    <tr><td>One district before and after a change</td><td class="frag" data-frag="r2">yes</td><td class="frag" data-frag="r2">the district, not what else changed over time</td></tr>
+    <tr><td>Two groups of different households</td><td class="frag" data-frag="r3">no</td><td class="frag" data-frag="r3">nothing: compare the groups</td></tr>
   </table>
   <div class="callout warn mt frag"><b>Before and after</b> also holds the season and the news: keep a control group too.</div>
-  <aside class="notes"><p>One design per press; ask the room whether it is paired before the row shows. Press 3: the warning about before and after. Capstone q2 has both: the same households before and after, and neighbourhoods chosen by lot to receive the message or not. The difference of the changes removes the household and the season.</p></aside>
+  <aside class="notes"><p>Pairs come from the design, not from the analyst. The three designs and the first answer show first. Before each press, read the next design aloud and ask the room whether it is paired. Press 3: the warning about before and after. Capstone q2 has both: the same households before and after, and neighbourhoods chosen by lot to receive the message or not. The difference of the changes removes the household and the season.</p></aside>
 </section>
 
 <section class="slide" id="check-paired" data-lo="LO5">
@@ -124,7 +124,7 @@ stats.ttest_rel(new, old)  # same t</code></pre>
       <div class="opt" data-why="Reads a test that ignored the design as evidence of agreement">Report that the two laboratories agree</div>
       <div class="opt" data-why="Buys precision with more samples when the pairing already offers it">Collect more samples and repeat the two-sample test</div>
       <div class="opt" data-ok>Test the 40 within-sample differences with a paired test</div>
-      <div class="opt" data-why="Changes the direction of the test, not the source of the noise">Repeat the two-sample test as a one-sided test</div>
+      <div class="opt" data-why="Changes the direction of the test, not the source of the noise">Repeat the two-sample test in one direction only</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Each sample was measured twice; the differences remove the spread between samples that hid any gap.</div>
   </div>
@@ -162,7 +162,7 @@ stats.ttest_rel(new, old)  # same t</code></pre>
   <ul class="bullets mt">
     <li class="frag">Costs and benefits follow the absolute change. Report both, with the base and the group's size.</li>
   </ul>
-  <aside class="notes"><p>The first card shows with the heading. Press 1: percentage points; ask the room by how much a share from 5% to 6% rises before reading it. Press 2: which change the money follows. A supplier quotes relative changes because they travel well between networks. A decision needs the absolute change where the programme will run.</p></aside>
+  <aside class="notes"><p>The first card shows with the heading. Before press 1, ask: a share goes from 5% to 6%; by how much did it rise? Press 1: percentage points. Press 2: which change the money follows. A supplier quotes relative changes because they travel well between networks. A decision needs the absolute change where the programme will run.</p></aside>
 </section>
 
 <section class="slide" id="expected-value" data-lo="LO5" data-label="Pricing a decision">
@@ -294,7 +294,7 @@ stats.ttest_rel(new, old)  # same t</code></pre>
   <div class="kicker">In practice</div>
   <h2>Before ranking groups of unequal size, plot each rate against its size</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>What goes wrong</h4><p class="small mb0">A "worst five" list names small districts, different ones each year. Districts below break-even this year are dropped by chance.</p></div>
+    <div class="card c-coral"><h4>What goes wrong</h4><p class="small mb0">A "worst five" list names small districts, different ones each year. Districts below break-even are dropped by chance.</p></div>
     <div class="card c-teal frag"><h4>What to do</h4><p class="small mb0">Show the funnel and act beyond its limits. If no group stands out, use the network rate.</p></div>
   </div>
   <p class="small mt frag">A small district's rate comes close to pointing at households: report districts, never households.</p>
@@ -330,12 +330,12 @@ stats.ttest_rel(new, old)  # same t</code></pre>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>A housing scheme for large families is planned in a mild coastal district.</li>
-      <li class="frag">The line through the 2,000: consumption = 63.7 + 98.48 × people.</li>
+      <li class="frag">Fitting this line to the 2,000 is a linear <dfn data-term="regression|regressed|regress|regressions">regression</dfn>: consumption = 63.7 + 98.48 × people.</li>
     </ul>
     <div class="card c-teal"><h4>The data</h4><p class="small mb0">2,000 households drawn at random: size, summer temperature, litres a day.</p></div>
   </div>
   <div class="callout recap mt"><b>Recap.</b> The <dfn data-term="least-squares line|least squares">least-squares line</dfn> makes the sum of squared vertical gaps to the points smallest; its slope is the change per unit.</div>
-  <aside class="notes"><p>The question, the data and the recap show first; the recap is all that is assumed about fitting a line (depth is in FN-103), and nothing more of it is repeated. Press: the fitted line. What is new here is the slope's interval, its residuals and a second variable. Temperature is in the file from the start and is ignored until the residuals point at it.</p></aside>
+  <aside class="notes"><p>The question, the data and the recap show first; the recap is all that is assumed about fitting a line (depth is in FN-103), and nothing more of it is repeated. Press: the fitted line, and the name for fitting it, linear regression, used from here on. What is new here is the slope's interval, its residuals and a second variable. Temperature is in the file from the start and is ignored until the residuals point at it.</p></aside>
 </section>
 
 <section class="slide" id="slope-in-units" data-lo="LO5" data-label="The slope in units">
@@ -361,11 +361,11 @@ stats.ttest_rel(new, old)  # same t</code></pre>
   <h2>A <dfn>residual</dfn> is what the model missed, and patterns in residuals are evidence</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>No pattern</h4><p class="small mb0">A level band around zero.</p></div>
-    <div class="card c-coral frag"><h4>A trend or a curve</h4><p class="small mb0">Something systematic is missing.</p></div>
-    <div class="card c-purple frag"><h4>A funnel</h4><p class="small mb0">Unequal spread: use robust standard errors.</p></div>
+    <div class="card c-coral"><h4>A trend or a curve</h4><p class="small mb0 frag">Something systematic is missing.</p></div>
+    <div class="card c-purple"><h4>A funnel</h4><p class="small mb0 frag">Unequal spread: use robust standard errors.</p></div>
   </div>
   <p class="small mt frag">residual = observed - fitted. Plot them against the fitted values, each variable in the model, and variables left out.</p>
-  <aside class="notes"><p>One pattern per press; ask the room what each would mean before its card shows. Press 3: what to plot against what. The third instruction is the one people skip and the one that pays today. Step 1 found the funnel; step 2 finds a trend against a variable that is not in the model.</p></aside>
+  <aside class="notes"><p>The three patterns and the first meaning show first. Before each press, ask the room what the next pattern would mean. Press 3: what to plot against what. The third instruction is the one people skip and the one that pays today. Step 1 found the funnel; step 2 finds a trend against a variable that is not in the model.</p></aside>
 </section>
 
 <section class="slide" id="residuals-vs-temperature" data-lo="LO5" data-label="A trend">
@@ -410,7 +410,7 @@ stats.ttest_rel(new, old)  # same t</code></pre>
       <div class="step c-cyan"><b>Consumption</b>pushed up by both</div>
     </div>
     <ul class="bullets">
-      <li class="frag">Correlation of household size with temperature (−1 to 1): 0.38.</li>
+      <li class="frag">The two move together: correlation 0.38, where 1 means in exact step.</li>
       <li class="frag">The one-variable slope credited people with litres that belong to the heat.</li>
       <li class="frag">The move is predictable: 19.84 litres per degree × 0.619 degrees per person = 12.3.</li>
     </ul>
@@ -418,16 +418,16 @@ stats.ttest_rel(new, old)  # same t</code></pre>
   <aside class="notes"><p>Lab 4.3, step 5. The chain shows first. Press 1: how strongly the two travel together. Press 2: what the one-variable slope did. Press 3: the move, predicted exactly. A confounder is tied to both the variable of interest and the outcome. The arithmetic in the last bullet is the stretch of lab 4.3 and is exact for least squares. Temperature also pushes consumption directly, which the flow shows as one chain for simplicity; say so.</p></aside>
 </section>
 
-<section class="slide" id="held-fixed" data-lo="LO5" data-label="Two right answers">
-  <div class="kicker">Which slope is right?</div>
-  <h2>Both slopes are right, for different questions</h2>
+<section class="slide" id="held-fixed" data-lo="LO5" data-label="Which slope">
+  <div class="kicker">Two slopes</div>
+  <h2>Which slope is right?</h2>
   <table class="t">
     <tr><th>The question</th><th>The slope</th><th>Why</th></tr>
     <tr><td>How much more water for a family of 6 than of 4 <b>in the coastal scheme</b>?</td><td>86 per person: about 172 litres a day</td><td>One area, so temperature is held fixed</td></tr>
     <tr class="frag"><td>How much more do the utility's large households use than its small ones, <b>wherever they live</b>?</td><td>98 per person</td><td>That comparison includes where large households live</td></tr>
   </table>
-  <div class="callout tip mt frag"><b>"Holding temperature fixed":</b> 86 litres compares households of different sizes in areas equally hot.</div>
-  <aside class="notes"><p>The scheme's question shows first. Press 1: the utility-wide question. Press 2: what "held fixed" means. The scheme of the head of customer operations is in a mild coastal district, so the answer is 86 with its interval, 84 to 89. The 98 would have over-supplied the scheme by about 12 litres per person per day.</p></aside>
+  <div class="callout tip mt frag"><b>Both are right, for different questions.</b> Holding temperature fixed, 86 litres compares households of different sizes in areas equally hot.</div>
+  <aside class="notes"><p>The scheme's question shows first; ask which slope is right. Press 1: the utility-wide question. Press 2: the verdict, both are right, and what "held fixed" means. The scheme of the head of customer operations is in a mild coastal district, so the answer is 86 with its interval, 84 to 89. The 98 would have over-supplied the scheme by about 12 litres per person per day.</p></aside>
 </section>
 
 <section class="slide" id="what-regression-cannot" data-lo="LO5 LO6" data-label="Limits">
@@ -475,7 +475,7 @@ stats.ttest_rel(new, old)  # same t</code></pre>
   </table>
   <ul class="bullets mt">
     <li class="frag">Plain mean of the 341 answers: <b>5.85</b> out of 10.</li>
-    <li class="frag">Late repairs are 5% of the file and half of the sample, and their households answered more often: <dfn data-term="non-response|non-respondent|non-respondents">non-response</dfn>, not answering, differs by group.</li>
+    <li class="frag">Late repairs are 5% of the file and half of the sample, and their households answered more often. Not answering, <dfn data-term="non-response|non-respondent|non-respondents">non-response</dfn>, differs by group.</li>
   </ul>
   <aside class="notes"><p>Solution run of lab 4.4, step 1, seed offset 68. The table shows first. Press 1: the plain mean. Ask: which way is the plain mean wrong? Press 2: two reasons, the design and who answered. The audit drew 300 repairs from each group on purpose, to have enough late repairs to say something about them.</p></aside>
 </section>
@@ -530,10 +530,10 @@ stats.ttest_rel(new, old)  # same t</code></pre>
 </section>
 
 <section class="slide" id="precision-reweighted" data-lo="LO6" data-label="A leak flag">
-  <div class="kicker">A flag on a test set</div>
+  <div class="kicker">Known cases</div>
   <h2>A leak flag checked on 300 leaks and 300 sound households</h2>
   <table class="t">
-    <tr><th>test set</th><th class="num">flagged</th><th class="num">N on file</th><th class="num">flagged × N / 300</th></tr>
+    <tr><th>known cases</th><th class="num">flagged</th><th class="num">N on file</th><th class="num">flagged × N / 300</th></tr>
     <tr><td>confirmed leak</td><td class="num">243</td><td class="num">2,400</td><td class="num">1,944</td></tr>
     <tr><td>no leak</td><td class="num">28</td><td class="num">77,600</td><td class="num">7,243</td></tr>
   </table>
@@ -541,7 +541,7 @@ stats.ttest_rel(new, old)  # same t</code></pre>
     <div class="card c-coral frag"><h4>On the half-and-half set</h4><p class="mb0">Precision, the share of flags that are leaks: 243 / 271 = <b>89.7%</b>.</p></div>
     <div class="card c-teal frag"><h4>Weighted to the region's 3% leaks</h4><p class="mb0">1,944 / (1,944 + 7,243) = <b>21.2%</b>. Truth: 19.8%.</p></div>
   </div>
-  <aside class="notes"><p>The test set shows first. Ask the room what share of flags are leaks, the flag's precision. Press 1: on the test set. Ask whether that share holds in the region before press 2: weighted back, it does not. Computed by labs/_tools/weights_and_extremes.py (seed offset 231) on a synthetic leak status for the 80,000 households: 3% leak, and the flag catches 80% of leaks and fires on 10% of sound households. The test set estimates these as 81.0% and 9.3%, which give the 21.2%; the true rates give 19.8%. Those two rates belong to each class and carry over; precision depends on the mix and does not. The formula: sensitivity × prevalence ÷ (sensitivity × prevalence + false-alarm rate × (1 − prevalence)). In a district where 1% leak, the same flag has a precision of 8.1%. It is the design weight of Day 2 again, and the stratum weight of this session.</p></aside>
+  <aside class="notes"><p>The known cases, a test set, show first. Ask the room what share of flags are leaks, the flag's precision. Press 1: on the test set. Ask whether that share holds in the region before press 2: weighted back, it does not. Computed by labs/_tools/weights_and_extremes.py (seed offset 231) on a synthetic leak status for the 80,000 households: 3% leak, and the flag catches 80% of leaks and fires on 10% of sound households. The test set estimates these as 81.0% and 9.3%, which give the 21.2%; the true rates give 19.8%. Those two rates belong to each class and carry over; precision depends on the mix and does not. The formula: sensitivity × prevalence ÷ (sensitivity × prevalence + false-alarm rate × (1 − prevalence)). In a district where 1% leak, the same flag has a precision of 8.1%. It is the design weight of Day 2 again, and the stratum weight of this session.</p></aside>
 </section>
 
 <section class="slide" id="brief-paragraph" data-lo="LO6" data-label="The paragraph">
@@ -566,7 +566,7 @@ stats.ttest_rel(new, old)  # same t</code></pre>
 
 <section class="slide" id="capstone-questions" data-lo="LO6" data-label="The capstone">
   <div class="kicker">Your capstone</div>
-  <h2>Three questions you have not seen, each with a trap you have</h2>
+  <h2>Three new questions, each with a trap you have met</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>q1 · Meter replacement</h4><p class="small mb0">Did smart meters reduce estimated bills? 8 of 20 districts.</p></div>
     <div class="card c-cyan frag"><h4>q2 · Conservation message</h4><p class="small mb0">Did a monthly message cut consumption by at least 10 litres a day? 40 neighbourhoods, 20 by lot.</p></div>
@@ -584,7 +584,7 @@ stats.ttest_rel(new, old)  # same t</code></pre>
     <div class="opts">
       <div class="opt" data-why="Treats being invited as answering: 900 chose to reply">8.1 is unbiased for all members, since every member was invited</div>
       <div class="opt" data-ok>8.1 describes those who replied, among whom recent visitors are over-represented</div>
-      <div class="opt" data-why="A large sample shrinks sampling error, not the bias of who replied">With 900 replies the margin of error is small, so 8.1 is accurate</div>
+      <div class="opt" data-why="A large sample shrinks sampling error, not the bias of who replied">With 900 replies the interval is narrow, so 8.1 is accurate</div>
       <div class="opt" data-why="Weights fix differences explained by visits, not those within a visit group">Weighting the replies by recent visits removes every bias</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Replying depended on visiting, which is tied to satisfaction.</div>

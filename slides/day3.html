@@ -115,12 +115,12 @@
       <div class="caption">5,000 shuffles of the contractor labels.</div>
     </div>
     <ul class="bullets">
-      <li class="frag">Centred on zero, spread 0.135.</li>
+      <li class="frag">This is the <dfn>null distribution</dfn>: centred on zero, spread 0.135.</li>
       <li class="frag">Gaps of 0.295 or more, in either direction: about 31 in every 1,000 shuffles.</li>
       <li class="frag">That share is the <dfn>p-value</dfn>: 0.031.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 3.1, steps 3 and 4. The histogram and the observed gap show first. Press 1: centre and spread. Ask how often a shuffle beats 0.295 before press 2. Press 3: the name of that share. Two-sided because a gap in B's favour would have interested the contracts lead as much. The p-value counts the observed arrangement as one of the shuffles: count plus one over 5,001. Either the contractors differ, or something that happens 3 times in 100 has happened.</p></aside>
+  <aside class="notes"><p>Lab 3.1, steps 3 and 4. The histogram and the observed gap show first. Press 1: its name, the null distribution, the gaps chance alone produces when the null is true, with its centre and spread. Ask how often a shuffle beats 0.295 before press 2. Press 3: the name of that share. Two-sided because a gap in B's favour would have interested the contracts lead as much. The p-value counts the observed arrangement as one of the shuffles: count plus one over 5,001. Either the contractors differ, or something that happens 3 times in 100 has happened.</p></aside>
 </section>
 
 <section class="slide" id="classical-approximation" data-lo="LO3" data-label="The classical test">
@@ -156,7 +156,7 @@
 
 <section class="slide" id="test-says-little" data-lo="LO3" data-label="What the test settled">
   <div class="kicker">Checked against the truth</div>
-  <h2>The test was right, and it said very little</h2>
+  <h2>The test's verdict, against the truth</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">0.295</div><div class="lbl">the gap in the study of 800 responses</div></div>
     <div class="stat frag"><div class="big">0.462</div><div class="lbl">the gap in all 9,000 responses</div></div>
@@ -177,7 +177,7 @@
     <div class="opts">
       <div class="opt" data-ok>That the layout has no effect, so any 60 customers could carry the new label</div>
       <div class="opt" data-why="States the hypothesis the analyst hopes to support, which the shuffle is built to contradict">That the new layout shortens hold time for every customer</div>
-      <div class="opt" data-why="Adds a bell-curve assumption that the permutation test does not need">That hold times follow a normal distribution</div>
+      <div class="opt" data-why="Adds a bell-curve assumption that the permutation test does not need">That hold times follow a bell-shaped curve</div>
       <div class="opt" data-why="Confuses shuffling labels with resampling customers: the same 120 hold times are used in every shuffle">That the 120 customers are replaced by new ones each time</div>
     </div>
     <div class="callout tip why"><b>Why.</b> If the label does not matter, every assignment of it is as likely as the real one.</div>
@@ -465,7 +465,7 @@
     <ul class="bullets">
       <li class="frag" data-frag="e">25 districts that do not differ × 5% = 1.25 false flags expected per audit.</li>
       <li class="frag" data-frag="t">4 true discoveries, 3 false, and one planted district (D16) missed.</li>
-      <li class="frag">Each test works as designed; thirty of them are the problem.</li>
+      <li class="frag">Each test works as designed; running thirty at once is the problem of <dfn data-term="multiple comparisons|multiple testing">multiple comparisons</dfn>.</li>
     </ul>
     <table class="t small">
       <tr><th>district</th><th class="num">repairs</th><th class="num">ratio</th><th class="num">p</th><th>truth</th></tr>
@@ -478,7 +478,7 @@
       <tr><td>D28</td><td class="num">153</td><td class="num">0.87</td><td class="num">0.0355</td><td class="frag" data-frag="t"><b>no difference</b></td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Solution run of lab 3.4, steps 1 and 2, one seeded audit. The seven flags show first, with the truth column empty: ask the room how many are false alarms. Press 1: how many to expect. Press 2: the truth, and the count. Press 3: the verdict. The inspectors would visit D23, D04 and D28 for nothing. Note the sizes: two of the three false alarms are among the smallest districts in the audit, with estimated ratios as extreme as the real ones. Day 4 returns to why small groups reach both ends of a ranking.</p></aside>
+  <aside class="notes"><p>Solution run of lab 3.4, steps 1 and 2, one seeded audit. The seven flags show first, with the truth column empty: ask the room how many are false alarms. Press 1: how many to expect. Press 2: the truth, and the count. Press 3: the verdict, and its name: multiple comparisons, many tests run at once, each with its own chance of a false alarm. The inspectors would visit D23, D04 and D28 for nothing. Note the sizes: two of the three false alarms are among the smallest districts in the audit, with estimated ratios as extreme as the real ones. Day 4 returns to why small groups reach both ends of a ranking.</p></aside>
 </section>
 
 <section class="slide" id="forking-paths" data-lo="LO4" data-label="Choices after the data">
@@ -528,10 +528,10 @@ reject = multipletests(p, alpha=0.05, method="holm")[0]      # or method="fdr_bh
   <table class="t">
     <tr><th>The situation</th><th>Use</th><th>Because</th></tr>
     <tr><td>Each flag triggers a costly or embarrassing action: an inspection, a penalty</td><td><b>Holm</b></td><td>Even one false flag is expensive</td></tr>
-    <tr class="frag"><td>Flags are a first screen; each gets a cheap second look</td><td><b>Benjamini-Hochberg</b></td><td>A few false leads are acceptable; misses are not</td></tr>
-    <tr class="frag"><td>One question, one test, planned before the data</td><td>No correction</td><td>There is one test</td></tr>
+    <tr><td>Flags are a first screen; each gets a cheap second look</td><td class="frag" data-frag="r2"><b>Benjamini-Hochberg</b></td><td class="frag" data-frag="r2">A few false leads are acceptable; misses are not</td></tr>
+    <tr><td>One question, one test, planned before the data</td><td class="frag" data-frag="r3">No correction</td><td class="frag" data-frag="r3">There is one test</td></tr>
   </table>
-  <aside class="notes"><p>One situation per press; ask the room for the rule before each row shows. Many segments and many metrics in live experiments are the subject of DS-302. The stretch of lab 3.4 shuffles the district labels so that nothing differs: at least one district is flagged in 75% of audits without correction and in 3% with Holm.</p></aside>
+  <aside class="notes"><p>The three situations and the first rule show first. Before each press, read the next situation aloud and ask the room for the rule. Many segments and many metrics in live experiments are the subject of DS-302. The stretch of lab 3.4 shuffles the district labels so that nothing differs: at least one district is flagged in 75% of audits without correction and in 3% with Holm.</p></aside>
 </section>
 
 <section class="slide" id="check-correction" data-lo="LO4">
