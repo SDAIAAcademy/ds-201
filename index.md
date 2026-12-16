@@ -9,7 +9,7 @@ source: "https://sdaiaacademy.github.io/ds-201/index.html"
 
 # Statistical Inference by Simulation
 
-الاستدلال الإحصائي بالمحاكاة
+الاستنتاج الإحصائي بالمحاكاة
 
 Data Science Track · 4 teaching days + capstone day · 26 hours · Level 200
 
@@ -201,4 +201,4 @@ An inference brief on one of three synthetic questions or an approved public dat
 
 SDAIA Academy · Data Science Track · Statistical Inference by Simulation
 
-Course version 2027.4.0 · engine 1.1.1 · built 2026-12-16 · commit 6452ab8
+Course version 2027.4.0 · engine 1.1.1 · built 2026-12-16 · commit 923deec

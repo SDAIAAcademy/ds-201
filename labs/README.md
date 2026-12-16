@@ -1,6 +1,6 @@
 # Statistical Inference by Simulation: labs
 
-Hands-on notebooks for the SDAIA Academy course **DS-201 Statistical Inference by Simulation (الاستدلال الإحصائي بالمحاكاة)**. Every lab works on **a regional water utility (مرفق مياه إقليمي)**, the case organisation: a fictional utility whose whole population is on file, so every interval and every test is checked against the truth. Each lab starts from supplied files and draws its own seeded sample, so none depends on an earlier one, and each ends with a short verification note: what was checked against the truth and what was not.
+Hands-on notebooks for the SDAIA Academy course **DS-201 Statistical Inference by Simulation (الاستنتاج الإحصائي بالمحاكاة)**. Every lab works on **a regional water utility (مرفق مياه إقليمي)**, the case organisation: a fictional utility whose whole population is on file, so every interval and every test is checked against the truth. Each lab starts from supplied files and draws its own seeded sample, so none depends on an earlier one, and each ends with a short verification note: what was checked against the truth and what was not.
 
 **Nothing calls or downloads a model.** A laptop processor or a Colab CPU runtime is enough. The optional hint-only tutor is an instruction file, `tutor_instruction.md`, that you paste into an assistant your Academy has approved.
 
