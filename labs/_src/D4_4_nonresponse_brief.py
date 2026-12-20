@@ -102,7 +102,7 @@ U.keep("d4_4", "weighted", [WEIGHTED, W])
 for h in STRATA:
     print(f"{h:22s} N = {N[h]:6,}  answered = {int(rt.loc[h, 'answered']):3d}  weight = {W[h]:6.1f}")
 print(f"weighted mean: {WEIGHTED:.2f} (plain mean {NAIVE:.2f})")
-U.check(WEIGHTED > NAIVE + 0.8, "weighting by stratum moves the estimate up by most of a point")
+U.check(WEIGHTED > NAIVE + 0.8, "weighting by stratum moves the estimate up by about a point")
 
 # %% [markdown]
 # ## 3 · What the call-back adds, against the truth (5')
@@ -193,7 +193,7 @@ def my_paragraph():
             f"Weighted back to the repairs on file and corrected with a call-back of 80 non-respondents, mean satisfaction is {NUM['estimate']} out of 10 (95% interval {NUM['interval low']} to {NUM['interval high']}). "
             f"The plain mean of the answers, {NUM['plain mean']}, is far too low: the sample over-represents late repairs, and unhappy households answered more often. "
             f"The population is the households behind this year's 12,000 repairs. "
-            f"The call-back cannot rule out that the few non-respondents who still refused differ again, and the scores cannot say why a household was dissatisfied.")
+            f"The call-back reached 80 of the 259 non-respondents and cannot show how the other 179 would score, and the scores cannot say why a household was dissatisfied.")
     # END SOLUTION
 
 

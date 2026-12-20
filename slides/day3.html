@@ -510,16 +510,16 @@ reject = multipletests(p, alpha=0.05, method="holm")[0]      # or method="fdr_bh
   <div class="kicker">Promises counted</div>
   <h2>Counted over 200 audits against the planted truth</h2>
   <table class="t">
-    <tr><th>method</th><th class="num">true discoveries per audit, of 5</th><th class="num">false discoveries per audit</th><th class="num">audits with a false flag</th><th class="num">false share of all flags</th></tr>
+    <tr><th>method</th><th class="num">true discoveries per audit, of 5</th><th class="num">false discoveries per audit</th><th class="num">audits with a false flag</th><th class="num">average false share per audit</th></tr>
     <tr><td>no correction</td><td class="num">3.81</td><td class="num">1.08</td><td class="num">67%</td><td class="num">20%</td></tr>
     <tr class="frag" data-frag="b"><td>Holm</td><td class="num">2.31</td><td class="num">0.04</td><td class="num">4%</td><td class="num">2%</td></tr>
     <tr class="frag" data-frag="b"><td>Benjamini-Hochberg</td><td class="num">2.80</td><td class="num">0.13</td><td class="num">12%</td><td class="num">3%</td></tr>
   </table>
   <ul class="bullets mt">
     <li class="frag">Holm kept its promise: a false flag in 4% of audits. It pays with missed districts.</li>
-    <li class="frag">Benjamini-Hochberg kept its own: 3% of its flags were false. It finds more.</li>
+    <li class="frag">Benjamini-Hochberg kept its own: on average 3% of an audit's flags were false. It finds more.</li>
   </ul>
-  <aside class="notes"><p>Lab 3.4, step 4. The uncorrected row shows first. Press 1: the two corrections. Press 2 and 3: each promise checked. This table is the evidence for the fourth course outcome. Without correction, one flag in five sends inspectors to a district where nothing is wrong, and two audits in three contain such a flag. Which correction fits is not a statistical question: it depends on the cost of a wasted visit against the cost of a missed slow district. That choice is the contracts lead's and is written into the plan before the audit.</p></aside>
+  <aside class="notes"><p>Lab 3.4, step 4. The uncorrected row shows first. Press 1: the two corrections. Press 2 and 3: each promise checked. The last column takes each audit's share of false flags, 0 when nothing is flagged, and averages the 200 shares. This table is the evidence for the fourth course outcome. Without correction, one flag in five sends inspectors to a district where nothing is wrong, and two audits in three contain such a flag. Which correction fits is not a statistical question: it depends on the cost of a wasted visit against the cost of a missed slow district. That choice is the contracts lead's and is written into the plan before the audit.</p></aside>
 </section>
 
 <section class="slide" id="which-correction" data-lo="LO4" data-label="Which one">
@@ -538,7 +538,7 @@ reject = multipletests(p, alpha=0.05, method="holm")[0]      # or method="fdr_bh
   <div class="kicker">Checkpoint</div>
   <h2>Which correction fits the audit?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">The utility tests 40 pumping stations for abnormal energy use each month. A flagged station is shut for a two-day inspection that leaves its district on reduced pressure. Which rule should the plan name?</p>
+    <p class="lead">The utility tests 40 pumping stations for abnormal energy use each month. A flagged station is shut for two days, leaving its district on reduced pressure; a missed one is retested next month. Which rule fits?</p>
     <div class="opts">
       <div class="opt" data-why="Accepts about two false shutdowns a month: 40 tests at 5% with nothing wrong">Flag every station with p below 0.05</div>
       <div class="opt" data-why="Controls the share of false flags, which still lets a false shutdown through in many months">Benjamini-Hochberg at 5%</div>
@@ -547,7 +547,7 @@ reject = multipletests(p, alpha=0.05, method="holm")[0]      # or method="fdr_bh
     </div>
     <div class="callout tip why"><b>Why.</b> A false flag is costly for a whole district: keep the chance of even one small.</div>
   </div>
-  <aside class="notes"><p>Answer: C. If someone argues for B on the grounds that missing a failing pump is also costly, that is the right argument to have: the choice is a judgement about two costs and belongs in the plan, with its reason.</p></aside>
+  <aside class="notes"><p>Answer: C. If someone argues for B on the grounds that missing a failing pump is also costly, that is the right argument to have. Here a miss waits only until next month's test, so the false shutdown decides. In general the choice is a judgement about two costs and belongs in the plan, with its reason.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">

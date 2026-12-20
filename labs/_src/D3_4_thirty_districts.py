@@ -180,7 +180,7 @@ for m, v in runs.items():
     total = v.sum(axis=1)
     fdp = np.where(total > 0, v[:, 1] / np.maximum(total, 1), 0.0)
     rows.append([m, v[:, 0].mean(), v[:, 1].mean(), float(np.mean(v[:, 1] >= 1)), float(fdp.mean())])
-U.table(["method", "true per audit", "false per audit", "audits with a false flag", "false share of flags"], rows, fmt="{:.2f}")
+U.table(["method", "true per audit", "false per audit", "audits with a false flag", "average false share per audit"], rows, fmt="{:.2f}")
 summary = {r[0]: r[1:] for r in rows}
 U.keep("d3_4", "summary", summary)
 U.check(summary["none"][1] > 0.8 and summary["holm"][2] < 0.12 and summary["fdr_bh"][0] > summary["holm"][0],
@@ -211,7 +211,7 @@ print(f"districts with no true difference: the {len(small)} with fewer than 60 a
 U.check(spread_small > spread_large, "small districts give the most extreme estimates, by chance alone")
 
 # %% [markdown]
-# **Look at.** Two of this audit's three false alarms are small districts, and their estimates are as extreme as the planted ones. The smallest planted district sits among the noise and cannot be told apart. Day 4 explains why small groups reach both ends of any ranking, and what to do about it.
+# **Look at.** Two of this audit's three false alarms are small districts, and their estimates are as extreme as the planted ones. One planted district, D16, sits among the noise and cannot be told apart. Day 4 explains why small groups reach both ends of any ranking, and what to do about it.
 
 # %% [markdown]
 # ## ✱ Stretch · The global null by shuffling

@@ -3,7 +3,7 @@
 #
 # Day 4 · Session 2 (Relative change and small groups) · 25 min.
 #
-# The monthly report says: "Leak repairs rose 18% in D18, the largest rise in the utility." The head of customer operations wants to know whether D18 needs attention, and whether a pressure-management programme is worth buying for the whole network. You have the repairs of last year and this year for all 30 districts. You state the changes in absolute and relative terms, check them against what chance does to districts of different sizes, and price the programme by its expected value.
+# The monthly report says: "Leak repairs rose 18% in D18, one of the largest rises in the utility." The head of customer operations wants to know whether D18 needs attention, and whether a pressure-management programme is worth buying for the whole network. You have the repairs of last year and this year for all 30 districts. You state the changes in absolute and relative terms, check them against what chance does to districts of different sizes, and price the programme by its expected value.
 #
 # **AI policy.** AI-tutor: hints one step at a time, never the code.
 #

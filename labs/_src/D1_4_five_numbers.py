@@ -124,7 +124,7 @@ U.keep("d1_4", "skew", [raw_skew, log_skew])
 print(f"skewness of the hours: {raw_skew:.1f}; of their logarithms: {log_skew:.1f}")
 
 # %% [markdown]
-# **Look at.** On the log axis the bulk is nearly symmetric and the late-entry tickets stand apart on the right as a separate little group: a different process, not the tail of the same one.
+# **Look at.** On the log axis the bulk is nearly symmetric and the one late-entry ticket stands apart on the right: a different process, not the tail of the same one.
 
 # %% [markdown]
 # ## 4 · The summary by contractor, with counts (5')

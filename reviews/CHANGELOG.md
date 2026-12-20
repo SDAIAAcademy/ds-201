@@ -1,5 +1,15 @@
 # Changes
 
+## 2027.6.0 (2026-12-20)
+
+Corrections after a check of every figure and statement against the labs. No measured number, lab computation, data file or answer key changed.
+
+- Corrected, day 4: the report of `report-says` and lab 4.2 says "one of the largest rises", since D13 rose a little more than D18 in relative terms; the notes of `square-root` say that the two highest rates belong to two of the five districts of 700 households; the limit in `brief-paragraph`, lab 4.4 and its stored paragraph says that the call-back reached 80 of 259 non-respondents, since nobody who was called back refused. The check line of lab 4.4, step 2, says "about a point" (6.88 against 5.85).
+- Corrected, day 3: the last column of `count-discoveries` and of the table of lab 3.4 is the average false share per audit, and the sentence about Benjamini-Hochberg says so. In lab 3.4, step 5, the planted district that cannot be told apart is D16, not the smallest one.
+- Corrected, labs of days 1 and 2: the 1,450-hour ticket of lab 1.3 is one more ticket, not one of the twelve on file; the sample of lab 1.4 holds one late-entry ticket; checkpoint 3 of lab 2.2 says "almost never right", since the interval for the maximum was right in 1.3% of studies.
+- Corrected, documents: the answer key names `survey.csv` for the district effect of lab 2.3; the README's LO5 is the one of `course.json`.
+- Changed, checkpoints: `check-sampling-distribution` says that the true mean held all year, and `check-correction` that a missed station is retested next month, so that only the key fits. Keys and positions unchanged.
+
 ## 2027.5.0 (2026-12-20)
 
 Speaker notes only: five questions now come before their answers are on screen, or with the number they need. No slide text, lab, data or answer key changed.

@@ -215,8 +215,8 @@ U.note(f"Checked against the truth: coverage of the true mean over {STUDIES} stu
 #    <details><summary>Answer</summary>The true mean is a fixed number: it is inside or it is not. 95% describes the method over many studies, and you have just seen that even that figure has to be earned.</details>
 # 2. Why did 200 tickets help for tickets closed on time and not for the full pool?
 #    <details><summary>Answer</summary>Ordinary skew is visible in a sample of 200. A ticket that occurs once in a thousand is not: the sample has no information about it.</details>
-# 3. Why can a bootstrap interval for the maximum never be right?
-#    <details><summary>Answer</summary>No resample contains a value above the sample's own maximum, so the interval cannot extend to a larger true maximum.</details>
+# 3. Why is a bootstrap interval for the maximum almost never right?
+#    <details><summary>Answer</summary>No resample contains a value above the sample's own maximum, so the interval cannot extend to a larger true maximum. It is right only when the sample happens to hold the true maximum.</details>
 #
 # ## Carry forward
 #

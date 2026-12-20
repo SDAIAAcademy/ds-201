@@ -81,7 +81,7 @@ plt.show()
 # %% [markdown]
 # ## 2 · Add one ticket left open and recompute (6')
 #
-# One of the twelve late-entry tickets shows 1,450 hours: the crew finished in an afternoon, nobody closed the ticket for two months.
+# Suppose one more late-entry ticket shows 1,450 hours: the crew finished in an afternoon, nobody closed the ticket for two months.
 #
 # ✏️ **Exercise** · Write `with_extra(v, value)`: the `(mean, median)` of the sample with one more value appended.
 

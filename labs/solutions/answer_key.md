@@ -11,7 +11,7 @@ The population truths are also in `truth.json`.
 |---|---|---|
 | Consumption is skewed to the right: mean 470.4 litres a day, standard deviation 206.4 | `households.csv` | Lab 1.1 |
 | 12 repair tickets were closed weeks late; the mean repair time is 9.86 hours with them and 8.86 without, the median 6.5 either way | `repairs.csv`, column `status` | Labs 1.3 and 1.4 |
-| Households of one district resemble each other, so a two-stage sample holds less information than its row count suggests | `households.csv`, column `district` | Lab 2.3 |
+| Survey responses of one district resemble each other, so a two-stage sample holds less information than its row count suggests | `survey.csv`, column `district` | Lab 2.3 |
 | Contractor B is slower: median 7.3 hours against 5.9 for A (ratio 1.237 on closed tickets) | `repairs.csv` | Lab 2.4 |
 | Contractor A is rated higher: true difference in mean satisfaction 0.462 points; the threshold that matters is 0.5 | `survey.csv` | Labs 3.1 and 3.3 |
 | Five districts with a real difference in repair time: D05 (0.87), D29 (0.85) faster; D16 (1.22), D19 (1.22), D21 (1.20) slower. The other 25 do not differ | `planted_districts.json` | Lab 3.4 |
