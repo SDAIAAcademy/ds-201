@@ -54,7 +54,7 @@
       <li class="frag">Treated as two groups, the trial finds nothing.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Solution run of lab 4.1, steps 1 and 2, seed offset 171. The difference shows first; ask the room what the test will say. Press 1: its standard error and p-value. Press 2: how much households differ. Press 3: why the 5 litres disappear. Press 4: the verdict. The correlation of the two readings is 0.9986: the same water passes through both meters. The Welch test is correct for two independent samples of households; the design was not that. The analysis must follow the design.</p></aside>
+  <aside class="notes"><p>Solution run of lab 4.1, steps 1 and 2, seed offset 171. The difference shows first. The section slide has said that this analysis hides a real difference, so ask what in these 120 readings could hide 5 litres (households differ from each other by far more). Press 1: its standard error and p-value. Press 2: how much households differ. Press 3: why the 5 litres disappear. Press 4: the verdict. The correlation of the two readings is 0.9986: the same water passes through both meters. The Welch test is correct for two independent samples of households; the design was not that. The analysis must follow the design.</p></aside>
 </section>
 
 <section class="slide" id="analyse-differences" data-lo="LO5" data-label="The paired t-test">
@@ -179,7 +179,7 @@ stats.ttest_rel(new, old)  # same t</code></pre>
       <div class="stat"><div class="big">−16.80</div><div class="lbl">SAR at 60 per 1,000</div></div>
     </div>
   </div>
-  <aside class="notes"><p>Lab 4.2, step 4. The programme's price shows first. Press 1: the value per household. Ask the room to compute it before press 2. Press 3: break-even, and a low-rate district. The rate is the network's over both years: 23,817 repairs over 160,000 household-years. SAR 2.75 per household is about SAR 220,000 a year for the network, on a spend of SAR 2.4 million: a thin margin.</p></aside>
+  <aside class="notes"><p>Lab 4.2, step 4. The programme's price shows first. Press 1: the formula for the value per household. Before press 2, give the rate, 148.86 repairs per 1,000 households, and ask the room to compute the value. Press 2: the rate, rounded to 148.9, and the value. Press 3: break-even, and a low-rate district. The rate is the network's over both years: 23,817 repairs over 160,000 household-years. SAR 2.75 per household is about SAR 220,000 a year for the network, on a spend of SAR 2.4 million: a thin margin.</p></aside>
 </section>
 
 <section class="slide" id="ev-is-a-mean" data-lo="LO5" data-label="Average over outcomes">
@@ -427,7 +427,7 @@ stats.ttest_rel(new, old)  # same t</code></pre>
     <tr class="frag"><td>How much more do the utility's large households use than its small ones, <b>wherever they live</b>?</td><td>98 per person</td><td>That comparison includes where large households live</td></tr>
   </table>
   <div class="callout tip mt frag"><b>Both are right, for different questions.</b> Holding temperature fixed, 86 litres compares households of different sizes in areas equally hot.</div>
-  <aside class="notes"><p>The scheme's question shows first; ask which slope is right. Press 1: the utility-wide question. Press 2: the verdict, both are right, and what "held fixed" means. The scheme of the head of customer operations is in a mild coastal district, so the answer is 86 with its interval, 84 to 89. The 98 would have over-supplied the scheme by about 12 litres per person per day.</p></aside>
+  <aside class="notes"><p>The scheme's question shows first with its answer, 86, and the reason. Read aloud the next question, how much more the utility's large households use than its small ones, wherever they live, and ask which slope answers it. Press 1: 98, because that comparison includes where large households live. Press 2: the verdict, both are right, and what "held fixed" means. The scheme of the head of customer operations is in a mild coastal district, so the answer is 86 with its interval, 84 to 89. The 98 would have over-supplied the scheme by about 12 litres per person per day.</p></aside>
 </section>
 
 <section class="slide" id="what-regression-cannot" data-lo="LO5 LO6" data-label="Limits">

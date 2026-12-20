@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.5.0 (2026-12-20)
+
+Speaker notes only: five questions now come before their answers are on screen, or with the number they need. No slide text, lab, data or answer key changed.
+
+- Changed, day 2: `one-sample-only` names the idea that the section slide has already given and asks when 150 tickets would be a poor stand-in; the notes of `lab-2-2` ask why 200 tickets cover worse than 40, since `coverage-results` has shown the counts of step 4.
+- Changed, day 4: `unpaired-hides` asks what could hide 5 litres; `expected-value` gives the rate before asking for the value; `held-fixed` asks which slope answers the utility-wide question, since the scheme's answer is on screen from the start.
+
 ## 2027.4.0 (2026-12-16)
 
 Teaching standard of 15 Dec 2026: the course stands alone, every term is introduced before it is used, and slides reveal in speaking order.
