@@ -1,7 +1,7 @@
 ---
 course: "Statistical Inference by Simulation"
 code: "DS-201"
-version: "2027.6.0"
+version: "2027.7.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -67,7 +67,7 @@ You work as a **junior analyst**. The **head of customer operations** asks the q
 
 | Part of the course | Assistant |
 | --- | --- |
-| Quizzes and each day's first core computation | Off |
+| Each day's first core computation | Off |
 | The other lab steps and the stretch items | A tutor that hints one step at a time and never writes the simulation |
 | The capstone | Free; the result is defended live |
 

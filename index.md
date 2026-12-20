@@ -1,7 +1,7 @@
 ---
 course: "Statistical Inference by Simulation"
 code: "DS-201"
-version: "2027.6.0"
+version: "2027.7.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-201/index.html"
@@ -167,7 +167,7 @@ An inference brief on one of three synthetic questions or an approved public dat
 - FN-103 Mathematics for Machine Learning: Vectors, Gradients and Probability
 - Filters and groups a table with a dataframe library
 - Computes a mean, a standard deviation and a simple probability
-- Pre-work: about two hours on sampling and plotting, labs/P0_prework_sampling_plotting.ipynb, before the supervised entry quiz
+- Pre-work: about two hours on sampling and plotting, labs/P0_prework_sampling_plotting.ipynb, with a short self-check
 - Setup: a laptop with uv, or Google Colab. Nothing calls or downloads a model. Run 00_setup_check before Day 1; see labs/README.md.
 
 ## Sources
@@ -201,4 +201,4 @@ An inference brief on one of three synthetic questions or an approved public dat
 
 SDAIA Academy · Data Science Track · Statistical Inference by Simulation
 
-Course version 2027.6.0 · engine 1.1.2 · built 2026-12-20 · commit 7aabfe0
+Course version 2027.7.0 · engine 1.1.2 · built 2026-12-20 · commit b37f09d

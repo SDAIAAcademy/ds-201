@@ -1,7 +1,7 @@
 ---
 course: "Statistical Inference by Simulation"
 code: "DS-201"
-version: "2027.6.0"
+version: "2027.7.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -64,7 +64,7 @@ Course map: Day 4 of 4, session 1 of 4
 
 - **The trial.** 60 random households, both meters in series on one pipe for a month.
 
-#### [day4#unpaired-hides] Compare the 60 new readings with the 60 old ones
+#### [day4#unpaired-hides] Compare the 60 new readings with the 60 old
 
 *A first analysis*
 
@@ -75,7 +75,7 @@ Course map: Day 4 of 4, session 1 of 4
 | p-value | 0.87 |
 
 - Households differ by 173 litres a day; the two meters of one household by 9.1.
-- The two-group standard error is built from the 173, and the 5 litres disappear in it.
+- The two-group standard error is built from the 173, which hides the 5 litres.
 - Treated as two groups, the trial finds nothing.
 
 #### [day4#analyse-differences] Analyse the 60 differences: the paired t-test is a one-sample test on them
@@ -535,7 +535,7 @@ Correct a stratified satisfaction survey for its design and non-response, check 
 
 *Next*
 
-A two-page brief on your question, a notebook that reruns from the raw file, and an eight-minute defence of one result.
+A two-page brief, a notebook that reruns from the raw file, and an eight-minute defence of one result.
 
-- Start from `labs/capstone/README.md`: what the repository must hold, the coverage check, the rubric.
-- Commit as you work: the history and the seeded run log are part of the evidence.
+- Start from `labs/capstone/README.md`: the repository's contents, the coverage check, the rubric.
+- Commit as you work: the history and the seeded run log are evidence.

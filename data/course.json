@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T09:03:59Z",
-    "version": "2027.6.0",
-    "commit": "7aabfe0"
+    "at": "2026-12-20T13:47:42Z",
+    "version": "2027.7.0",
+    "commit": "b37f09d"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-201",
     "code": "DS-201",
-    "version": "2027.6.0",
+    "version": "2027.7.0",
     "title": "Statistical Inference by Simulation",
     "tagline": "Answer a manager's question with an estimate, an interval, a test and an effect size, each computed by simulation and checked against a known truth",
     "description": "Participants learn inference by computing it. On synthetic data from a fictional water utility whose true population is known, they draw repeated samples, build bootstrap intervals, run permutation tests beside classical ones, and report effect sizes with intervals instead of bare p-values. They see how testing 30 districts at once produces false findings and correct for it. On the last day they analyse paired measurements, state changes in absolute and relative terms with their expected value, read a confounder in a regression, and correct a survey for non-response by weighting.",
@@ -32,7 +32,7 @@
       "FN-103 Mathematics for Machine Learning: Vectors, Gradients and Probability",
       "Filters and groups a table with a dataframe library",
       "Computes a mean, a standard deviation and a simple probability",
-      "Pre-work: about two hours on sampling and plotting, labs/P0_prework_sampling_plotting.ipynb, before the supervised entry quiz",
+      "Pre-work: about two hours on sampling and plotting, labs/P0_prework_sampling_plotting.ipynb, with a short self-check",
       "Setup: a laptop with uv, or Google Colab. Nothing calls or downloads a model. Run 00_setup_check before Day 1; see labs/README.md."
     ],
     "url": "https://sdaiaacademy.github.io/ds-201/",

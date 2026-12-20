@@ -1,7 +1,7 @@
 ---
 course: "Statistical Inference by Simulation"
 code: "DS-201"
-version: "2027.6.0"
+version: "2027.7.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -15,7 +15,7 @@ Answer a manager's question with an estimate, an interval, a test and an effect 
 Participants learn inference by computing it. On synthetic data from a fictional water utility whose true population is known, they draw repeated samples, build bootstrap intervals, run permutation tests beside classical ones, and report effect sizes with intervals instead of bare p-values. They see how testing 30 districts at once produces false findings and correct for it. On the last day they analyse paired measurements, state changes in absolute and relative terms with their expected value, read a confounder in a regression, and correct a survey for non-response by weighting.
 
 - **Audience:** Practitioners. Graduates and early-career analysts who have completed the FN courses or passed the placement test, and analysts moving into data science.
-- **Prerequisites:** FN-101 Python for Data and AI Work; FN-103 Mathematics for Machine Learning: Vectors, Gradients and Probability; Filters and groups a table with a dataframe library; Computes a mean, a standard deviation and a simple probability; Pre-work: about two hours on sampling and plotting, labs/P0_prework_sampling_plotting.ipynb, before the supervised entry quiz; Setup: a laptop with uv, or Google Colab. Nothing calls or downloads a model. Run 00_setup_check before Day 1; see labs/README.md.
+- **Prerequisites:** FN-101 Python for Data and AI Work; FN-103 Mathematics for Machine Learning: Vectors, Gradients and Probability; Filters and groups a table with a dataframe library; Computes a mean, a standard deviation and a simple probability; Pre-work: about two hours on sampling and plotting, labs/P0_prework_sampling_plotting.ipynb, with a short self-check; Setup: a laptop with uv, or Google Colab. Nothing calls or downloads a model. Run 00_setup_check before Day 1; see labs/README.md.
 - **Case study:** A regional water utility: The case organisation is a fictional regional water utility whose whole population is on file: 80,000 metered households, 12,000 leak repairs by two contractors, 9,000 survey responses and 30 districts of unequal size, all synthetic and generated with a fixed seed. Because the truth is known, every interval and test in the labs is checked against it: repair times are skewed and hold twelve tickets left open for weeks, the survey has a district effect, five districts truly differ in repair time, and larger households live in hotter districts. Participants work as a junior analyst answering questions from the head of customer operations; household keys are pseudonyms and results are reported by district only.
 
 ## Outcomes
@@ -83,7 +83,7 @@ You work as a **junior analyst**. The **head of customer operations** asks the q
 
 | Part of the course | Assistant |
 | --- | --- |
-| Quizzes and each day's first core computation | Off |
+| Each day's first core computation | Off |
 | The other lab steps and the stretch items | A tutor that hints one step at a time and never writes the simulation |
 | The capstone | Free; the result is defended live |
 
@@ -1608,7 +1608,7 @@ Course map: Day 4 of 4, session 1 of 4
 
 - **The trial.** 60 random households, both meters in series on one pipe for a month.
 
-#### [day4#unpaired-hides] Compare the 60 new readings with the 60 old ones
+#### [day4#unpaired-hides] Compare the 60 new readings with the 60 old
 
 *A first analysis*
 
@@ -1619,7 +1619,7 @@ Course map: Day 4 of 4, session 1 of 4
 | p-value | 0.87 |
 
 - Households differ by 173 litres a day; the two meters of one household by 9.1.
-- The two-group standard error is built from the 173, and the 5 litres disappear in it.
+- The two-group standard error is built from the 173, which hides the 5 litres.
 - Treated as two groups, the trial finds nothing.
 
 #### [day4#analyse-differences] Analyse the 60 differences: the paired t-test is a one-sample test on them
@@ -2079,10 +2079,10 @@ Correct a stratified satisfaction survey for its design and non-response, check 
 
 *Next*
 
-A two-page brief on your question, a notebook that reruns from the raw file, and an eight-minute defence of one result.
+A two-page brief, a notebook that reruns from the raw file, and an eight-minute defence of one result.
 
-- Start from `labs/capstone/README.md`: what the repository must hold, the coverage check, the rubric.
-- Commit as you work: the history and the seeded run log are part of the evidence.
+- Start from `labs/capstone/README.md`: the repository's contents, the coverage check, the rubric.
+- Commit as you work: the history and the seeded run log are evidence.
 
 ## Capstone: Capstone: the inference brief and its defence
 

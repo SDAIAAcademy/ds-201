@@ -1,8 +1,8 @@
 # The hint-only tutor instruction
 
 Paste the text below into an assistant your Academy has approved, as its instruction, before a
-lab step marked **AI-tutor**. It is not used in steps marked **AI-off**, in quizzes or in the
-supervised checks. The capstone is AI-full: there you may use an assistant freely, and you defend
+lab step marked **AI-tutor**. It is not used in steps marked **AI-off**.
+The capstone is AI-full: there you may use an assistant freely, and you defend
 the result live without one.
 
 ```text
@@ -27,6 +27,6 @@ Rules you never break:
 8. Keep every reply under 80 words.
 ```
 
-Why hints only: the exit check and the capstone defence are done without an assistant. A
+Why hints only: the capstone defence is done without an assistant. A
 simulation you wrote yourself is one you can change when the assessor names a different
 resampling unit.

@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T09:03:59Z",
-    "version": "2027.6.0",
-    "commit": "7aabfe0"
+    "at": "2026-12-20T13:47:42Z",
+    "version": "2027.7.0",
+    "commit": "b37f09d"
   },
   "lang": "en",
   "dir": "ltr",
@@ -60,7 +60,7 @@
       "n": 6,
       "session": 0,
       "title": "Compute from one draw, then check against the truth",
-      "text": "The method Compute from one draw, then check against the truth 1 · Draw rows at random from the file, with a seed → 2 · Infer an estimate, an interval or a test, from the draw alone → 3 · Check against the whole file, over hundreds of repeats Part of the course Assistant Quizzes and each day's first core computation Off The other lab steps and the stretch items A tutor that hints one step at a time and never writes the simulation The capstone Free; the result is defended live",
+      "text": "The method Compute from one draw, then check against the truth 1 · Draw rows at random from the file, with a seed → 2 · Infer an estimate, an interval or a test, from the draw alone → 3 · Check against the whole file, over hundreds of repeats Part of the course Assistant Each day's first core computation Off The other lab steps and the stretch items A tutor that hints one step at a time and never writes the simulation The capstone Free; the result is defended live",
       "href": "../slides/day1.html#method"
     },
     {
@@ -1229,8 +1229,8 @@
       "id": "unpaired-hides",
       "n": 6,
       "session": 1,
-      "title": "Compare the 60 new readings with the 60 old ones",
-      "text": "A first analysis Compare the 60 new readings with the 60 old ones Welch two-sample test value difference, new minus old +5.0 litres a day standard error 31.6 p-value 0.87 Households differ by 173 litres a day; the two meters of one household by 9.1. The two-group standard error is built from the 173, and the 5 litres disappear in it. Treated as two groups, the trial finds nothing.",
+      "title": "Compare the 60 new readings with the 60 old",
+      "text": "A first analysis Compare the 60 new readings with the 60 old Welch two-sample test value difference, new minus old +5.0 litres a day standard error 31.6 p-value 0.87 Households differ by 173 litres a day; the two meters of one household by 9.1. The two-group standard error is built from the 173, which hides the 5 litres. Treated as two groups, the trial finds nothing.",
       "href": "../slides/day4.html#unpaired-hides"
     },
     {
@@ -1590,7 +1590,7 @@
       "n": 46,
       "session": 4,
       "title": "Capstone day",
-      "text": "Next Capstone day A two-page brief on your question, a notebook that reruns from the raw file, and an eight-minute defence of one result. Start from labs/capstone/README.md: what the repository must hold, the coverage check, the rubric. Commit as you work: the history and the seeded run log are part of the evidence.",
+      "text": "Next Capstone day A two-page brief, a notebook that reruns from the raw file, and an eight-minute defence of one result. Start from labs/capstone/README.md: the repository's contents, the coverage check, the rubric. Commit as you work: the history and the seeded run log are evidence.",
       "href": "../slides/day4.html#next"
     },
     {
