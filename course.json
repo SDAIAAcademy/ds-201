@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-201",
   "code": "DS-201",
-  "version": "2027.6.0",
+  "version": "2027.7.0",
   "lang": "en",
   "title": {
     "en": "Statistical Inference by Simulation",
@@ -23,7 +23,7 @@
     "FN-103 Mathematics for Machine Learning: Vectors, Gradients and Probability",
     "Filters and groups a table with a dataframe library",
     "Computes a mean, a standard deviation and a simple probability",
-    "Pre-work: about two hours on sampling and plotting, labs/P0_prework_sampling_plotting.ipynb, before the supervised entry quiz",
+    "Pre-work: about two hours on sampling and plotting, labs/P0_prework_sampling_plotting.ipynb, with a short self-check",
     "Setup: a laptop with uv, or Google Colab. Nothing calls or downloads a model. Run 00_setup_check before Day 1; see labs/README.md."
   ],
   "site": {

@@ -5,7 +5,7 @@
 #
 # The district performance analyst's report is going to the head of customer operations tomorrow. Eight of its sentences interpret a p-value, an interval or a standard error. You mark each one right or wrong, with a reason. Then you check two of them the way this course checks everything: by simulating studies whose truth you know, and counting.
 #
-# **AI policy.** Step 1 is AI-off: the marking is the evidence for the first outcome of the course, and the exit check asks the same without an assistant. Steps 2 to 5: AI-tutor.
+# **AI policy.** Step 1 is AI-off: the marking is the evidence for the first outcome of the course. Steps 2 to 5: AI-tutor.
 #
 # **Reference state.** `data/report_sentences.json` (the eight sentences) and `data/survey.csv`. Nothing from another lab is needed.
 #

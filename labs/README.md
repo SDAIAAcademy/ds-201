@@ -46,7 +46,7 @@ Run `00_setup_check.ipynb` once before Day 1. It imports the libraries and reads
 
 Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until you fill them in; the cell after each one then uses a stored reference result, so the rest of the notebook still runs. Complete reference versions are in `solutions/`. Cells marked **✱ Stretch** are optional. Self-checks print ✅ or ❌.
 
-**Assistant policy.** Quizzes and each day's first core computation (labs 1.1, 2.1, 3.1 and 4.1, and the marking in lab 3.2) are done without an assistant. In the other steps and the stretch items the tutor instruction may hint one step at a time; it never writes the simulation. The capstone is open to an assistant and is defended live.
+**Assistant policy.** Each day's first core computation (labs 1.1, 2.1, 3.1 and 4.1) and the marking in lab 3.2 are done without an assistant. In the other steps and the stretch items the tutor instruction may hint one step at a time; it never writes the simulation. The capstone is open to an assistant and is defended live.
 
 ## The case study: a regional water utility
 

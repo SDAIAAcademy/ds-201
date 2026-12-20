@@ -97,12 +97,12 @@ The three synthetic questions are a meter-replacement programme rolled out by di
 
 ## How the course is organised
 
-- **Pre-work:** about two hours on sampling and plotting (`labs/P0_prework_sampling_plotting.ipynb`), then a supervised entry quiz without an assistant.
+- **Pre-work:** about two hours on sampling and plotting (`labs/P0_prework_sampling_plotting.ipynb`), with a short self-check.
 - **Four teaching days:** four sessions each; every session has about 25 minutes of concepts, one checkpoint and a 25-minute lab. Every lab draws a seeded sample from a population whose truth is known and ends with a verification note.
 - **Capstone day:** an eight-minute defence of one result and four minutes of questions for each participant.
 - **Follow-up:** an inference brief on a table of the national Open Data Platform within two weeks (`labs/followup/README.md`).
-- **Assessment:** supervised entry quiz and exit check without an assistant (20%); the capstone repository on the rubric above (60%); the live defence of one result (20%). Passing needs 70% overall and at least 60% on both the capstone rubric and the supervised check. The items of the supervised checks are not in this repository; `assessments/bank.json` holds practice questions only.
-- **Assistant policy:** off for quizzes and each day's first core computation; a hint-only tutor (`labs/tutor_instruction.md`) in the other lab steps; open in the capstone, which is defended live.
+- **Assessment:** the capstone repository on the rubric above (75%); the live defence of one result (25%). Passing needs 70% overall and at least 60% on the capstone rubric. `assessments/bank.json` holds practice questions, a self-check without marks.
+- **Assistant policy:** off for each day's first core computation and the marking in lab 3.2; a hint-only tutor (`labs/tutor_instruction.md`) in the other lab steps; open in the capstone, which is defended live without an assistant.
 - **Responsible use:** the survey responses are synthetic and are handled as personal data: pseudonymised household keys, results by district or contractor only, and every brief states the population its conclusions apply to.
 
 ## Prerequisites

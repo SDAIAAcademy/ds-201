@@ -1,5 +1,15 @@
 # Changes
 
+## 2027.7.0 (2026-12-20)
+
+The course text promises only what the course has. No lab computation, data file, practice question or answer key changed.
+
+- Removed: the supervised entry quiz and exit check, which the course does not contain, from the README, the prerequisites, the pre-work notebook, lab 3.2, the tutor instruction and the notes of days 3 and 4 and the capstone day.
+- Changed, marks: the 20% of the removed check is shared between the other two parts. The capstone repository counts 75% (was 60%) and the live defence 25% (was 20%). The points inside the rubric are unchanged.
+- Changed, passing: 70% overall and at least 60% on the capstone rubric.
+- Changed, assistant policy: off for each day's first core computation and the marking in lab 3.2, and in the live defence.
+- Kept: the pre-work notebook with its five self-check questions, and the follow-up task.
+
 ## 2027.6.0 (2026-12-20)
 
 Corrections after a check of every figure and statement against the labs. No measured number, lab computation, data file or answer key changed.

@@ -3,7 +3,7 @@
 #
 # Before Day 1 · about two hours with the reading at the end.
 #
-# The course assumes you can filter and group a table, draw a random sample with a seed and plot a histogram. This notebook lets you check that on the data of the course: the case organisation, a fictional regional water utility with a synthetic population. If a part is hard, that is the part to practise before the supervised entry quiz, which is held without an assistant.
+# The course assumes you can filter and group a table, draw a random sample with a seed and plot a histogram. This notebook lets you check that on the data of the course: the case organisation, a fictional regional water utility with a synthetic population. If a part is hard, that is the part to practise before Day 1.
 #
 # **Tasks**
 # - [ ] 1 · Filter and group a table (20')
@@ -178,4 +178,4 @@ plt.show()
 #
 # One chapter on sampling from either open textbook listed in the course sources: "Statistical Inference via Data Science" (the chapter on sampling) or "Introduction to Modern Statistics" (the chapter on foundations of inference). Read for the words population, sample, parameter and statistic.
 #
-# The supervised entry quiz follows this pre-work. It is held without an assistant and its items are not in this repository.
+# The practice page of the course has more questions for every outcome, as a self-check.
