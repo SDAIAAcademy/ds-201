@@ -8,6 +8,7 @@ The course text promises only what the course has. No lab computation, data file
 - Changed, marks: the 20% of the removed check is shared between the other two parts. The capstone repository counts 75% (was 60%) and the live defence 25% (was 20%). The points inside the rubric are unchanged.
 - Changed, passing: 70% overall and at least 60% on the capstone rubric.
 - Changed, assistant policy: off for each day's first core computation and the marking in lab 3.2, and in the live defence.
+- Shortened: five lines on two slides of day 4, with the same content.
 - Kept: the pre-work notebook with its five self-check questions, and the follow-up task.
 
 ## 2027.6.0 (2026-12-20)
