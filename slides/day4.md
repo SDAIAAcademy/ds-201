@@ -1,7 +1,7 @@
 ---
 course: "Statistical Inference by Simulation"
 code: "DS-201"
-version: "2027.5.0"
+version: "2027.6.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -165,7 +165,7 @@ Analyse 60 households that had an old and a new meter fitted in series, first wr
 
 Course map: Day 4 of 4, session 2 of 4
 
-#### [day4#report-says] "Leak repairs rose 18% in D18, the largest rise in the utility"
+#### [day4#report-says] "Leak repairs rose 18% in D18, one of the largest rises in the utility"
 
 *The monthly report*
 
@@ -473,7 +473,7 @@ Course map: Day 4 of 4, session 4 of 4
 
 *The brief*
 
-- "Of **600** repairs drawn for the audit survey, the households of **341** answered. Weighted back to the repairs on file and corrected with a call-back of 80 non-respondents, mean satisfaction is **7.2** out of 10 (95% interval **7.0 to 7.5**). The plain mean of the answers, 5.9, is far too low: the sample over-represents late repairs, and unhappy households answered more often. The **population** is the households behind this year's 12,000 repairs. The call-back **cannot** rule out that the non-respondents who still refused differ again."
+- "Of **600** repairs drawn for the audit survey, the households of **341** answered. Weighted back to the repairs on file and corrected with a call-back of 80 non-respondents, mean satisfaction is **7.2** out of 10 (95% interval **7.0 to 7.5**). The plain mean of the answers, 5.9, is far too low: the sample over-represents late repairs, and unhappy households answered more often. The **population** is the households behind this year's 12,000 repairs. The call-back reached 80 of the 259 non-respondents, so their part of the estimate rests on few households, and the scores **cannot** say why a household was dissatisfied."
 
 #### [day4#limits-worth-stating] Limits worth stating fall into four kinds
 

@@ -1,7 +1,7 @@
 ---
 course: "Statistical Inference by Simulation"
 code: "DS-201"
-version: "2027.5.0"
+version: "2027.6.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -176,7 +176,7 @@ means = np.array([sample_mean(x, 50, gen)
 
 *Checkpoint*
 
-**Question:** The district performance analyst reads 50 meters each month and reports the mean. Over the year the analyst's twelve means ran from 430 to 515 litres. Which statement explains the range best?
+**Question:** The district performance analyst reads 50 meters each month and reports the mean. The true mean held at 470 all year; the twelve means ran from 430 to 515 litres. Which statement explains the range best?
 
 - A. Households use between 430 and 515 litres a day
 - B. Consumption rose and fell during the year

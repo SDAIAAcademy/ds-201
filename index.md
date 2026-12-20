@@ -1,7 +1,7 @@
 ---
 course: "Statistical Inference by Simulation"
 code: "DS-201"
-version: "2027.5.0"
+version: "2027.6.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-201/index.html"
@@ -201,4 +201,4 @@ An inference brief on one of three synthetic questions or an approved public dat
 
 SDAIA Academy · Data Science Track · Statistical Inference by Simulation
 
-Course version 2027.5.0 · engine 1.1.1 · built 2026-12-20 · commit 6baa759
+Course version 2027.6.0 · engine 1.1.2 · built 2026-12-20 · commit 7aabfe0

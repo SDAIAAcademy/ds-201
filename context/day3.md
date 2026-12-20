@@ -1,7 +1,7 @@
 ---
 course: "Statistical Inference by Simulation"
 code: "DS-201"
-version: "2027.5.0"
+version: "2027.6.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -431,14 +431,14 @@ reject = multipletests(p, alpha=0.05, method="holm")[0]      # or method="fdr_bh
 
 *Promises counted*
 
-| method | true discoveries per audit, of 5 | false discoveries per audit | audits with a false flag | false share of all flags |
+| method | true discoveries per audit, of 5 | false discoveries per audit | audits with a false flag | average false share per audit |
 | --- | --- | --- | --- | --- |
 | no correction | 3.81 | 1.08 | 67% | 20% |
 | Holm | 2.31 | 0.04 | 4% | 2% |
 | Benjamini-Hochberg | 2.80 | 0.13 | 12% | 3% |
 
 - Holm kept its promise: a false flag in 4% of audits. It pays with missed districts.
-- Benjamini-Hochberg kept its own: 3% of its flags were false. It finds more.
+- Benjamini-Hochberg kept its own: on average 3% of an audit's flags were false. It finds more.
 
 #### [day3#which-correction] The cost of a false flag decides the correction
 
@@ -454,7 +454,7 @@ reject = multipletests(p, alpha=0.05, method="holm")[0]      # or method="fdr_bh
 
 *Checkpoint*
 
-**Question:** The utility tests 40 pumping stations for abnormal energy use each month. A flagged station is shut for a two-day inspection that leaves its district on reduced pressure. Which rule should the plan name?
+**Question:** The utility tests 40 pumping stations for abnormal energy use each month. A flagged station is shut for two days, leaving its district on reduced pressure; a missed one is retested next month. Which rule fits?
 
 - A. Flag every station with p below 0.05
 - B. Benjamini-Hochberg at 5%

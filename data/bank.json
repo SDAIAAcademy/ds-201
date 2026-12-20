@@ -6,13 +6,13 @@
     "code": "DS-201",
     "title": "Statistical Inference by Simulation",
     "lang": "en",
-    "version": "2027.5.0"
+    "version": "2027.6.0"
   },
   "questions": [
     {
       "id": "check-sampling-distribution-q1",
       "type": "single",
-      "prompt": "The district performance analyst reads 50 meters each month and reports the mean. Over the year the analyst's twelve means ran from 430 to 515 litres. Which statement explains the range best?",
+      "prompt": "The district performance analyst reads 50 meters each month and reports the mean. The true mean held at 470 all year; the twelve means ran from 430 to 515 litres. Which statement explains the range best?",
       "options": [
         "Households use between 430 and 515 litres a day",
         "Consumption rose and fell during the year",
@@ -25,7 +25,7 @@
       "explanation": "Twelve means are twelve draws from the sampling distribution, whose spread for n = 50 is about 30 litres.",
       "misconceptions": [
         "Takes the spread of the means for the spread of households: single households range far wider, from 30 to over 1,500 litres",
-        "Reads sampling variation as a real change: the population mean can stay at 470 while samples of 50 move by about 30 litres",
+        "Reads sampling variation as a real change: the true mean held at 470, while means of samples of 50 move by about 30 litres",
         "",
         "Treats variation between samples as a fault: every correctly drawn sample of 50 misses by a different amount"
       ],
@@ -400,7 +400,7 @@
     {
       "id": "check-correction-q1",
       "type": "single",
-      "prompt": "The utility tests 40 pumping stations for abnormal energy use each month. A flagged station is shut for a two-day inspection that leaves its district on reduced pressure. Which rule should the plan name?",
+      "prompt": "The utility tests 40 pumping stations for abnormal energy use each month. A flagged station is shut for two days, leaving its district on reduced pressure; a missed one is retested next month. Which rule fits?",
       "options": [
         "Flag every station with p below 0.05",
         "Benjamini-Hochberg at 5%",

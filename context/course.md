@@ -1,7 +1,7 @@
 ---
 course: "Statistical Inference by Simulation"
 code: "DS-201"
-version: "2027.5.0"
+version: "2027.6.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -192,7 +192,7 @@ means = np.array([sample_mean(x, 50, gen)
 
 *Checkpoint*
 
-**Question:** The district performance analyst reads 50 meters each month and reports the mean. Over the year the analyst's twelve means ran from 430 to 515 litres. Which statement explains the range best?
+**Question:** The district performance analyst reads 50 meters each month and reports the mean. The true mean held at 470 all year; the twelve means ran from 430 to 515 litres. Which statement explains the range best?
 
 - A. Households use between 430 and 515 litres a day
 - B. Consumption rose and fell during the year
@@ -1494,14 +1494,14 @@ reject = multipletests(p, alpha=0.05, method="holm")[0]      # or method="fdr_bh
 
 *Promises counted*
 
-| method | true discoveries per audit, of 5 | false discoveries per audit | audits with a false flag | false share of all flags |
+| method | true discoveries per audit, of 5 | false discoveries per audit | audits with a false flag | average false share per audit |
 | --- | --- | --- | --- | --- |
 | no correction | 3.81 | 1.08 | 67% | 20% |
 | Holm | 2.31 | 0.04 | 4% | 2% |
 | Benjamini-Hochberg | 2.80 | 0.13 | 12% | 3% |
 
 - Holm kept its promise: a false flag in 4% of audits. It pays with missed districts.
-- Benjamini-Hochberg kept its own: 3% of its flags were false. It finds more.
+- Benjamini-Hochberg kept its own: on average 3% of an audit's flags were false. It finds more.
 
 #### [day3#which-correction] The cost of a false flag decides the correction
 
@@ -1517,7 +1517,7 @@ reject = multipletests(p, alpha=0.05, method="holm")[0]      # or method="fdr_bh
 
 *Checkpoint*
 
-**Question:** The utility tests 40 pumping stations for abnormal energy use each month. A flagged station is shut for a two-day inspection that leaves its district on reduced pressure. Which rule should the plan name?
+**Question:** The utility tests 40 pumping stations for abnormal energy use each month. A flagged station is shut for two days, leaving its district on reduced pressure; a missed one is retested next month. Which rule fits?
 
 - A. Flag every station with p below 0.05
 - B. Benjamini-Hochberg at 5%
@@ -1709,7 +1709,7 @@ Analyse 60 households that had an old and a new meter fitted in series, first wr
 
 Course map: Day 4 of 4, session 2 of 4
 
-#### [day4#report-says] "Leak repairs rose 18% in D18, the largest rise in the utility"
+#### [day4#report-says] "Leak repairs rose 18% in D18, one of the largest rises in the utility"
 
 *The monthly report*
 
@@ -2017,7 +2017,7 @@ Course map: Day 4 of 4, session 4 of 4
 
 *The brief*
 
-- "Of **600** repairs drawn for the audit survey, the households of **341** answered. Weighted back to the repairs on file and corrected with a call-back of 80 non-respondents, mean satisfaction is **7.2** out of 10 (95% interval **7.0 to 7.5**). The plain mean of the answers, 5.9, is far too low: the sample over-represents late repairs, and unhappy households answered more often. The **population** is the households behind this year's 12,000 repairs. The call-back **cannot** rule out that the non-respondents who still refused differ again."
+- "Of **600** repairs drawn for the audit survey, the households of **341** answered. Weighted back to the repairs on file and corrected with a call-back of 80 non-respondents, mean satisfaction is **7.2** out of 10 (95% interval **7.0 to 7.5**). The plain mean of the answers, 5.9, is far too low: the sample over-represents late repairs, and unhappy households answered more often. The **population** is the households behind this year's 12,000 repairs. The call-back reached 80 of the 259 non-respondents, so their part of the estimate rests on few households, and the scores **cannot** say why a household was dissatisfied."
 
 #### [day4#limits-worth-stating] Limits worth stating fall into four kinds
 

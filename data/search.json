@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:38:32Z",
-    "version": "2027.5.0",
-    "commit": "6baa759"
+    "at": "2026-12-20T09:03:59Z",
+    "version": "2027.6.0",
+    "commit": "7aabfe0"
   },
   "lang": "en",
   "dir": "ltr",
@@ -141,7 +141,7 @@
       "n": 15,
       "session": 1,
       "title": "Which sentence describes a sampling distribution?",
-      "text": "Checkpoint Which sentence describes a sampling distribution? The district performance analyst reads 50 meters each month and reports the mean. Over the year the analyst's twelve means ran from 430 to 515 litres. Which statement explains the range best? Households use between 430 and 515 litres a day Consumption rose and fell during the year Means of samples of 50 scatter by about 30 litres around the truth Some of the monthly samples were drawn incorrectly",
+      "text": "Checkpoint Which sentence describes a sampling distribution? The district performance analyst reads 50 meters each month and reports the mean. The true mean held at 470 all year; the twelve means ran from 430 to 515 litres. Which statement explains the range best? Households use between 430 and 515 litres a day Consumption rose and fell during the year Means of samples of 50 scatter by about 30 litres around the truth Some of the monthly samples were drawn incorrectly",
       "href": "../slides/day1.html#check-sampling-distribution"
     },
     {
@@ -1131,7 +1131,7 @@
       "n": 37,
       "session": 4,
       "title": "Counted over 200 audits against the planted truth",
-      "text": "Promises counted Counted over 200 audits against the planted truth method true discoveries per audit, of 5 false discoveries per audit audits with a false flag false share of all flags no correction 3.81 1.08 67% 20% Holm 2.31 0.04 4% 2% Benjamini-Hochberg 2.80 0.13 12% 3% Holm kept its promise: a false flag in 4% of audits. It pays with missed districts. Benjamini-Hochberg kept its own: 3% of its flags were false. It finds more.",
+      "text": "Promises counted Counted over 200 audits against the planted truth method true discoveries per audit, of 5 false discoveries per audit audits with a false flag average false share per audit no correction 3.81 1.08 67% 20% Holm 2.31 0.04 4% 2% Benjamini-Hochberg 2.80 0.13 12% 3% Holm kept its promise: a false flag in 4% of audits. It pays with missed districts. Benjamini-Hochberg kept its own: on average 3% of an audit's flags were false. It finds more.",
       "href": "../slides/day3.html#count-discoveries"
     },
     {
@@ -1149,7 +1149,7 @@
       "n": 39,
       "session": 4,
       "title": "Which correction fits the audit?",
-      "text": "Checkpoint Which correction fits the audit? The utility tests 40 pumping stations for abnormal energy use each month. A flagged station is shut for a two-day inspection that leaves its district on reduced pressure. Which rule should the plan name? Flag every station with p below 0.05 Benjamini-Hochberg at 5% Holm at 5% Test only the stations that look abnormal on the chart",
+      "text": "Checkpoint Which correction fits the audit? The utility tests 40 pumping stations for abnormal energy use each month. A flagged station is shut for two days, leaving its district on reduced pressure; a missed one is retested next month. Which rule fits? Flag every station with p below 0.05 Benjamini-Hochberg at 5% Holm at 5% Test only the stations that look abnormal on the chart",
       "href": "../slides/day3.html#check-correction"
     },
     {
@@ -1301,8 +1301,8 @@
       "id": "report-says",
       "n": 14,
       "session": 2,
-      "title": "\"Leak repairs rose 18% in D18, the largest rise in the utility\"",
-      "text": "The monthly report \"Leak repairs rose 18% in D18, the largest rise in the utility\" district households repairs, last year → this year change per 1,000 households D18 700 107 → 126 +19, +18% +27.1 D17 10,079 1,451 → 1,530 +79, +5% +7.8 Which changed more depends on the unit; neither unit says whether anything changed.",
+      "title": "\"Leak repairs rose 18% in D18, one of the largest rises in the utility\"",
+      "text": "The monthly report \"Leak repairs rose 18% in D18, one of the largest rises in the utility\" district households repairs, last year → this year change per 1,000 households D18 700 107 → 126 +19, +18% +27.1 D17 10,079 1,451 → 1,530 +79, +5% +7.8 Which changed more depends on the unit; neither unit says whether anything changed.",
       "href": "../slides/day4.html#report-says"
     },
     {
@@ -1536,7 +1536,7 @@
       "n": 40,
       "session": 4,
       "title": "The brief's paragraph: estimate, interval, response, population, limits",
-      "text": "The brief The brief's paragraph: estimate, interval, response, population, limits \"Of 600 repairs drawn for the audit survey, the households of 341 answered. Weighted back to the repairs on file and corrected with a call-back of 80 non-respondents, mean satisfaction is 7.2 out of 10 (95% interval 7.0 to 7.5). The plain mean of the answers, 5.9, is far too low: the sample over-represents late repairs, and unhappy households answered more often. The population is the households behind this year's 12,000 repairs. The call-back cannot rule out that the non-respondents who still refused differ again.\"",
+      "text": "The brief The brief's paragraph: estimate, interval, response, population, limits \"Of 600 repairs drawn for the audit survey, the households of 341 answered. Weighted back to the repairs on file and corrected with a call-back of 80 non-respondents, mean satisfaction is 7.2 out of 10 (95% interval 7.0 to 7.5). The plain mean of the answers, 5.9, is far too low: the sample over-represents late repairs, and unhappy households answered more often. The population is the households behind this year's 12,000 repairs. The call-back reached 80 of the 259 non-respondents, so their part of the estimate rests on few households, and the scores cannot say why a household was dissatisfied.\"",
       "href": "../slides/day4.html#brief-paragraph"
     },
     {

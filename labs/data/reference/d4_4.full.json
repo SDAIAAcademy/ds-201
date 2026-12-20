@@ -32,7 +32,7 @@
    ]
   }
  ],
- "paragraph": "Of 600 repairs drawn for the audit survey, half from repairs that missed the 24-hour standard, the households of 341 answered. Weighted back to the repairs on file and corrected with a call-back of 80 non-respondents, mean satisfaction is 7.2 out of 10 (95% interval 7.0 to 7.5). The plain mean of the answers, 5.9, is far too low: the sample over-represents late repairs, and unhappy households answered more often. The population is the households behind this year's 12,000 repairs. The call-back cannot rule out that the few non-respondents who still refused differ again, and the scores cannot say why a household was dissatisfied.",
+ "paragraph": "Of 600 repairs drawn for the audit survey, half from repairs that missed the 24-hour standard, the households of 341 answered. Weighted back to the repairs on file and corrected with a call-back of 80 non-respondents, mean satisfaction is 7.2 out of 10 (95% interval 7.0 to 7.5). The plain mean of the answers, 5.9, is far too low: the sample over-represents late repairs, and unhappy households answered more often. The population is the households behind this year's 12,000 repairs. The call-back reached 80 of the 259 non-respondents, so their part of the estimate rests on few households, and the scores cannot say why a household was dissatisfied.",
  "response_table": {
   "answered": {
    "met the standard": 124,
