@@ -193,7 +193,7 @@ def my_paragraph():
             f"Weighted back to the repairs on file and corrected with a call-back of 80 non-respondents, mean satisfaction is {NUM['estimate']} out of 10 (95% interval {NUM['interval low']} to {NUM['interval high']}). "
             f"The plain mean of the answers, {NUM['plain mean']}, is far too low: the sample over-represents late repairs, and unhappy households answered more often. "
             f"The population is the households behind this year's 12,000 repairs. "
-            f"The call-back reached 80 of the 259 non-respondents and cannot show how the other 179 would score, and the scores cannot say why a household was dissatisfied.")
+            f"The call-back reached 80 of the 259 non-respondents, so their part of the estimate rests on few households, and the scores cannot say why a household was dissatisfied.")
     # END SOLUTION
 
 
